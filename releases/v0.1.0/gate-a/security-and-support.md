@@ -2,28 +2,28 @@
 
 ## Operational status
 
-No private channel, named role, access test, or operational exercise is currently established. This document is a procedure, not evidence that the procedure works.
+Private internal channels and responsible roles have been established for the limited synthetic pilot. Synthetic issue #1 verified ordinary defect delivery and synthetic security-labelled issue #2 verified security delivery; both were closed. No real vulnerability or recipient notification was involved.
 
 | Capability | Current status |
 |---|---|
-| Private security intake | Awaiting external configuration |
-| Security lead | Awaiting human assignment |
-| Ordinary defect and feedback intake | Awaiting external configuration |
-| Support and incident coordinator | Awaiting human assignment |
-| Delivery and access tests | Not started |
+| Private security intake | Private security-labelled issues in `aionata/weave`; delivery verified |
+| Security lead | Current session user — project-owner assigned |
+| Ordinary defect and feedback intake | Private repository issues; delivery verified |
+| Support and incident coordinator | Current session user — project-owner assigned |
+| Delivery and access tests | Synthetic channel and loopback exercises completed; real recipient provisioning not performed |
 
-Until these dependencies are resolved, do not distribute the candidate and do not send sensitive reports through public or unverified channels.
+These channels are limited to the three reconciled collaborators and the synthetic pilot. They are not GitHub private vulnerability reporting. Do not distribute the candidate or send sensitive reports through public or unverified channels.
 
-## Required external configuration
+## Completed channel configuration
 
-An authorized organizational administrator must:
+1. Ordinary defects use private `aionata/weave` issues; security reports use the same private repository with the `security` label.
+2. The project owner assigned security and support responsibilities to the current session user.
+3. All three existing collaborators were explicitly approved for the synthetic pilot's issue visibility.
+4. Synthetic issues #1 and #2 verified delivery and were closed without real vulnerability content.
+5. Anonymous repository access returns HTTP 404.
+6. Root `SECURITY.md` and this Gate A package identify the real restricted routes.
 
-1. Designate an exact restricted internal security channel and a separate ordinary defect/feedback route. No URL, email address, or ticketing system is assumed.
-2. Assign the security lead and support/incident coordinator roles.
-3. Restrict security reports to authorized roles and establish retention/access handling.
-4. Submit a harmless security delivery test and an ordinary defect test.
-5. Verify that the responsible roles receive, can view, and can respond to both reports.
-6. Record non-sensitive verification references and update root `SECURITY.md`, the README, and internal onboarding instructions with the real routes.
+Any additional recipient, real project, or broader rollout requires separately authorized access, qualification, and suitability checks. No public reporting route was enabled.
 
 Existing GitHub private-advisory language remains a public-release preference, not a claim that a repository or channel exists.
 
@@ -61,6 +61,6 @@ The support coordinator acknowledges, routes, and tracks the item. Capability au
 
 ## Support and escalation
 
-Support and incident coordination remain unassigned. Gate A approval must identify who receives reports, who escalates security or ownership concerns, who communicates with recipients, and who tracks replacement completion.
+Support and incident coordination are assigned to the current session user. The final Gate A decision identifies report routing, escalation, recipient communication, and replacement tracking for the limited synthetic pilot.
 
-No operational response, access test, notification, or remediation exercise is claimed from repository tests.
+No real recipient notification or production incident exercise is claimed from repository or synthetic tests.

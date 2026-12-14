@@ -2,11 +2,13 @@
 
 ## Current state
 
-The repository has no Git HEAD, no commits, and no configured remote. No immutable reviewed source identity has been established. No commit, tag, remote, visibility change, or permission change is authorized by this preparation phase.
+The approved candidate source was frozen at reviewed, signed-off commit `8aa990712597443303a3d0a830fd9c138cf03925` in the private `aionata/weave` repository. The source snapshot and its SHA-256 are retained in the qualification package. Remote `main` was verified at that commit during qualification.
 
-## Required human prerequisite
+The earlier no-HEAD/no-remote state has been resolved through explicitly authorized operations. Later documentation commits have distinct source identities and do not rebind the existing candidate.
 
-Aionata Labs product governance must approve the private source location, and an authorized owner must perform the initial source-freeze Git operations. The responsible role and private repository location are pending. This phase stops before those operations.
+## Authorization record
+
+Aionata Labs product governance approved the private source location and the authorized owner performed the initial source-freeze operations. Any subsequent content change requires a new reviewed commit, candidate build, and evidence binding before distribution. No tag, public release, or recipient distribution is implied.
 
 ## Source-freeze procedure
 

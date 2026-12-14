@@ -12,19 +12,19 @@ Only people at Aionata Labs are in the initial audience. External contributors a
 
 ## Decision-rights matrix
 
-All personal assignments below remain pending. An existing role statement is not a named assignment.
+The project owner explicitly assigned the Gate A operational roles below to the current session user for the limited synthetic pilot. Phase 3D was read-only verification, not independent human or organizational review. Role assignments do not authorize distribution.
 
 | Role | Responsibility | Current assignment |
 |---|---|---|
-| Aionata Labs product governance | Approve internal audience, organizational adoption policy, and Gate B/C policy changes | Institutional role identified; accountable decision-maker pending |
-| WEAVE release maintainer | Freeze reviewed source, approve scoped releases, and authorize distribution through recorded approval | Role identified in existing records; Gate A assignee pending |
+| Aionata Labs product governance | Approve internal audience, organizational adoption policy, and Gate B/C policy changes | Current session user — project-owner assigned for the synthetic pilot |
+| WEAVE release maintainer | Freeze reviewed source, approve scoped releases, and authorize distribution through recorded approval | Current session user — project-owner assigned for the synthetic pilot |
 | Capability author | Prepare reusable implementation, evidence, provenance, and review responses | Assigned per internal proposal; no publishing rights |
-| Registry curator | Control canonical IDs, registry/catalog inclusion, dependency and version review | Pending |
-| Security lead | Operate private intake, triage, escalation, remediation coordination, and withdrawal recommendation | Pending |
-| IP/confidentiality reviewer | Review authorship, redistribution rights, notices, confidentiality, and takedowns | Pending; existing owner declaration is not a new Gate A assignment |
-| Host/platform qualification owner | Maintain the evidence matrix and recommend supported combinations | Pending |
-| Internal distribution operator | Provision and revoke artifact access, maintain recipient and distribution records | Pending |
-| Support and incident coordinator | Coordinate defect intake, user support, notification, and replacement tracking | Pending |
+| Registry curator | Control canonical IDs, registry/catalog inclusion, dependency and version review | Current session user — project-owner assigned for the synthetic pilot |
+| Security lead | Operate private intake, triage, escalation, remediation coordination, and withdrawal recommendation | Current session user — project-owner assigned for the synthetic pilot |
+| IP/confidentiality reviewer | Review authorship, redistribution rights, notices, confidentiality, and takedowns | Current session user — project-owner assigned; existing owner declaration remains separate |
+| Host/platform qualification owner | Maintain the evidence matrix and recommend supported combinations | Current session user — project-owner assigned for the synthetic pilot |
+| Internal distribution operator | Provision and revoke artifact access, maintain recipient and distribution records | Current session user — project-owner assigned for the synthetic pilot |
+| Support and incident coordinator | Coordinate defect intake, user support, notification, and replacement tracking | Current session user — project-owner assigned for the synthetic pilot |
 
 Roles may be combined for the small rollout only when the approval record identifies the combination. Security-sensitive and release changes retain independent review appropriate to their risk.
 

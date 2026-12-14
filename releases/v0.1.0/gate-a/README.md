@@ -1,8 +1,10 @@
-# WEAVE v0.1.0 Gate A preparation
+# WEAVE v0.1.0 Gate A status
 
-WEAVE by Aionata Labs is being prepared for a controlled internal rollout to contributors working across Aionata Labs projects. This package does not authorize distribution, public release, external contributions, or unrestricted publishing.
+WEAVE by Aionata Labs has a recorded human decision: **APPROVED — LIMITED SYNTHETIC PILOT**. This is not approval for general internal rollout, real-project adoption, public release, external contributions, or unrestricted publishing.
 
-## Preparation package
+This checklist supersedes the earlier Phase 3B preparation-time view. Historical execution and operational records were not rewritten.
+
+## Preparation and evidence package
 
 - [Governance and decision rights](governance.md)
 - [Source freeze and evidence binding](source-freeze.md)
@@ -12,28 +14,37 @@ WEAVE by Aionata Labs is being prepared for a controlled internal rollout to con
 - [Host and operating-system scope](support-scope.md)
 - [Gate A approval template](approval-record.md)
 
-The current execution record is [../evidence/gate-a-current.json](../evidence/gate-a-current.json). The static candidate manifest is [../manifest.json](../manifest.json). Candidate integrity evidence is not artifact authenticity or proof of origin.
+The current execution record is [../evidence/gate-a-current.json](../evidence/gate-a-current.json). The static candidate manifest is [../manifest.json](../manifest.json). Current operational evidence and the final decision are retained in the separate qualification package under `phase3e/`. Candidate integrity evidence is not artifact authenticity or proof of origin.
 
-## Readiness checklist
+## Current readiness checklist
 
 | Item | Status |
 |---|---|
 | Internal participation and decision-rights model | Verified complete. |
 | Gate A procedures and approval template | Verified complete. |
 | Evidence generator uses actual execution records | Verified complete. |
-| Current working-tree candidate build and test evidence | Verified complete. |
-| Named Gate A role assignments | Awaiting human assignment. |
-| Reviewed immutable source identity | Awaiting human assignment. |
-| Audience-specific host/OS support decision | Awaiting human assignment. |
-| Private security and defect channels | Awaiting external configuration. |
-| Recipient group and controlled artifact storage | Awaiting external configuration. |
-| Reporting, access, revocation, and withdrawal procedures | Implemented but not operationally tested. |
-| Operational exercises | Not started. |
-| Final Gate A approval | Awaiting human assignment. |
+| Frozen candidate build and test evidence for commit `8aa990712597443303a3d0a830fd9c138cf03925` | Verified complete. |
+| Named Gate A role assignments | Verified complete. |
+| Reviewed immutable source identity for the approved candidate | Verified complete. |
+| Audience-specific host/OS support decision | Verified complete. |
+| Private security and defect channels | Verified complete. |
+| Authorized recipient group | Verified complete. |
+| Controlled artifact storage | Awaiting external configuration. |
+| Reporting, access, revocation, and withdrawal procedures | Verified complete. |
+| Synthetic operational exercises | Verified complete. |
+| Final Gate A approval for the limited synthetic pilot | Verified complete. |
 | Candidate distribution | Not started. |
 
-## Current recommendation
+The authorized audience is limited to the three reconciled existing accounts for the synthetic billing pilot. Qualification is limited to Kimi Code 2.10.0 on macOS 26.5.2 arm64 with `weave.design.find-usage` 1.0.0. No additional project, recipient, host, or platform is approved.
 
-CONDITIONALLY READY FOR PHASE 3C, subject to repository validation and completion of this preparation package. Phase 3C must resolve the human and external dependencies rather than treating this documentation as operational evidence.
+Private security-labelled issues are not GitHub private vulnerability reporting. Synthetic exercises do not establish real recipient provisioning, revocation, or notification. Previously downloaded copies cannot be remotely recalled.
 
-No candidate has been distributed and no organizational approval is recorded here.
+## Source and candidate boundary
+
+The approved candidate remains bound to source commit `8aa990712597443303a3d0a830fd9c138cf03925` and SHA-256 `6080970acf9c77cfb4096fe7ec9391b77072442349c79351083402be4df4317a`.
+
+Later documentation updates create a new source HEAD and do not make the existing candidate current for that HEAD. A new candidate identity and qualification cycle are required before treating any changed source as a release baseline. The recorded candidate itself was not modified.
+
+## Distribution boundary
+
+Candidate distribution has not started and remains prohibited until a separate explicit distribution authorization is given. The Gate A decision alone does not authorize uploading, publishing, or transferring the candidate.

@@ -1,6 +1,6 @@
 # Controlled distribution, withdrawal, and replacement
 
-No distribution channel, recipient membership, artifact storage, access change, or recipient provisioning has been configured. Candidate distribution is not authorized.
+The private `aionata/weave` repository and its three existing collaborators are approved for the limited synthetic pilot. Private release assets are the approved distribution method, but no release, upload, recipient notification, or candidate distribution has occurred. Final distribution requires separate explicit authorization.
 
 ## Channel options
 
@@ -10,11 +10,11 @@ No distribution channel, recipient membership, artifact storage, access change, 
 | Existing restricted organizational artifact storage | **Fallback:** appropriate when existing IAM, logging, retention, and revocation can be verified |
 | Manual controlled transfer | **Small-group fallback:** acceptable only for a very small group using an approved private channel, recipient records, and the same withdrawal controls |
 
-The repository currently has no remote, and actual organizational storage availability is unknown. No public links, public buckets, public publisher accounts, personal accounts, or unrestricted marketplaces are permitted.
+The configured remote is the verified private `aionata/weave` repository. Release-asset storage is approved as a method but has not been created or used. No public links, public buckets, public publisher accounts, personal accounts, or unrestricted marketplaces are permitted.
 
 ## Recipient and access control
 
-The intended audience is Aionata Labs contributors working across internal projects. Exact recipient membership is **Awaiting human assignment** and group provisioning is **Awaiting external configuration**.
+The intended audience is Aionata Labs contributors working across internal projects, but this approval is limited to the synthetic billing pilot. Exact authorized membership is `NasigariJitesh`, `santoshvarma4u`, and `pradeepp159817`. Existing access remains unchanged; additional recipients require separate authorization.
 
 The internal distribution operator and organizational administrator must:
 
@@ -76,4 +76,4 @@ Transaction recovery does not roll back an installed release to an earlier versi
 - Withdrawal notification exercise using synthetic candidate identifiers.
 - Replacement exercise demonstrating recipient instructions and tracking.
 
-These exercises are **Not started**. Repository tests do not establish their operational success.
+Synthetic channel, loopback access, withdrawal, replacement, and notification-preparation exercises are complete and recorded in the external qualification package. No real recipient provisioning, revocation, or notification was performed. Repository tests alone are not operational evidence.

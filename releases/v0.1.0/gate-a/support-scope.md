@@ -1,6 +1,6 @@
 # Host and operating-system support scope
 
-No new host or operating-system execution was performed for this preparation phase. Existing evidence is not bound to a frozen WEAVE commit. Canonical compatibility remains Untested overall.
+Current frozen-candidate qualification uses Kimi Code 2.10.0 on macOS 26.5.2 arm64 with `weave.design.find-usage` 1.0.0 in the synthetic billing pilot. Two independent actual-host invocations produced correct functional results. All broader canonical compatibility remains Untested.
 
 ## Evidence levels
 
@@ -18,8 +18,8 @@ A generated adapter directory is not host discovery. CLI detection is not invoca
 | Host | Recorded host version | OS | Evidence available | Evidence missing | Intended support status |
 |---|---|---|---|---|---|
 | Claude Code | 2.1.308 | macOS | Structural package inspection; actual attempt stopped at authentication | Discovery, skill invocation, execution, functional result, repeatability | Unsupported pending evidence; no invocation claim |
-| Codex | 0.177.3 / adapter 0.1.1 | macOS | Recorded discovery of 24 skills and actual `find-usage` invocation with expected file/line output | Frozen-candidate binding, broader capabilities/workflows, independent current-scope review, repeatability | Candidate for limited internal qualification only; not qualified |
-| Kimi Code | 2.10.0 / adapter 0.1.0 | macOS | Recorded native `find-usage` invocation with real Read/Grep calls and expected output | Frozen-candidate binding, broader capabilities/workflows, independent current-scope review, repeatability | Candidate for limited internal qualification only; not qualified |
+| Codex | 0.177.3 / adapter 0.1.1 | macOS | Recorded discovery of 24 skills and actual `find-usage` invocation with expected file/line output | Current frozen-candidate execution, broader capabilities/workflows, independent current-scope review, repeatability | Excluded from this pilot; representative historical evidence only |
+| Kimi Code | 2.10.0 / adapter 0.1.0 | macOS | Two frozen-candidate native `find-usage` invocations with real read/search calls and expected output | Broader capabilities/workflows and real projects | Qualified for the synthetic billing pilot only; all other scopes excluded |
 | Any host | Any | Linux | None | All evidence levels | Untested and unsupported |
 | Any host | Any | Windows | None | All evidence levels | Untested and unsupported |
 
@@ -37,7 +37,7 @@ Aionata Labs product governance must obtain from the intended internal audience:
 - Read-only versus external-write needs and organizational approval boundaries.
 - Feedback availability and tolerance for experimental behavior.
 
-The audience inventory and support decision are **Awaiting human assignment**. Do not assume all Aionata projects share one host, OS, language, or workflow.
+The synthetic billing pilot and its Kimi/macOS support scope are approved by the project owner. Audience inventory for additional real projects remains pending and is not part of this approval. Do not assume all Aionata projects share one host, OS, language, or workflow.
 
 ## Minimum qualification for each intended combination
 
