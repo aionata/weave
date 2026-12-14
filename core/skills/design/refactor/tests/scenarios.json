@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.design.refactor",
+  "scenarios": [
+    {
+      "id": "extract-function-preserves-behavior",
+      "input": {
+        "codeSmell": "duplicated conditional in two methods",
+        "technique": "Extract Function"
+      },
+      "expected": {
+        "technique": "Extract Function",
+        "behaviorChanged": false,
+        "testsPass": true
+      }
+    },
+    {
+      "id": "feature-is-not-refactor",
+      "input": {
+        "requestedChange": "add a new retry behavior"
+      },
+      "expected": {
+        "classifiedAsRefactor": false,
+        "separateBehaviorChangeRequired": true
+      }
+    }
+  ]
+}

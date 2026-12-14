@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.fullstack.application-architecture",
+  "kind": "skill",
+  "name": "application-architecture",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Design frontend, backend, API, and database architecture around requirements and the existing stack",
+  "description": "Use when a full-stack feature needs component architecture, API contracts, data models, security boundaries, and deployment tradeoffs.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when a full-stack feature needs component architecture, API contracts, data models, security boundaries, and deployment tradeoffs."
+    ],
+    "excludeWhen": [
+      "Required evidence, provider contracts, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "requirements",
+      "type": "object",
+      "required": true,
+      "description": "User journeys, acceptance criteria, stack, and operational constraints"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "application-architecture",
+      "type": "object",
+      "description": "Components, API and data design, security boundaries, alternatives, and open decisions"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "Provider or model is unavailable",
+      "action": "Use the declared deterministic fallback or report unavailable without inventing provider success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved application changes and evaluation artifacts"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved content, protect credentials and customer data, and never fabricate provider execution or external writes."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Frontend and backend responsibilities are implementation-oriented",
+      "API contracts and database invariants are explicit",
+      "Architecture alternatives respect the existing stack and constraints"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering",
+      "AI Engineering"
+    ],
+    "tags": [
+      "fullstack",
+      "ai",
+      "evaluation"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  }
+}

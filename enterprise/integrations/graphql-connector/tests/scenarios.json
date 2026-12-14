@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.integration.scenarios/v1",
+  "integrationId": "weave.integration.graphql-connector",
+  "scenarios": [
+    {
+      "id": "fake-provider-contract",
+      "operation": "graphql.query",
+      "input": {
+        "request": "synthetic"
+      },
+      "expected": {
+        "providerExecuted": false,
+        "contractVerified": true
+      }
+    }
+  ]
+}

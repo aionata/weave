@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "aet.performance.baseline/v1",
+  "date": "2026-12-12",
+  "platform": "macOS 26.5.2 arm64",
+  "node": "20.19.4",
+  "python": "3.14.7",
+  "aetCommit": null,
+  "metrics": {
+    "cliStartupRegistryLoad": {
+      "iterations": 5,
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMs": 77.209,
+      "minMs": 72.183,
+      "maxMs": 165.233,
+      "meanMs": 94.574,
+      "allPassed": true
+    },
+    "registryGeneration": {
+      "iterations": 5,
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMs": 1451.054,
+      "minMs": 1339.298,
+      "maxMs": 1608.606,
+      "meanMs": 1460.334,
+      "allPassed": true
+    },
+    "workflowExecution": {
+      "forge-mvp": {
+        "iterations": 5,
+        "exitCodes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medianMs": 45.864,
+        "minMs": 41.834,
+        "maxMs": 76.738,
+        "meanMs": 51.784,
+        "allPassed": true
+      },
+      "enterprise-discovery": {
+        "iterations": 5,
+        "exitCodes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medianMs": 43.329,
+        "minMs": 43.17,
+        "maxMs": 45.368,
+        "meanMs": 44.096,
+        "allPassed": true
+      },
+      "enterprise-evaluation": {
+        "iterations": 5,
+        "exitCodes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medianMs": 44.187,
+        "minMs": 43.527,
+        "maxMs": 49.392,
+        "meanMs": 45.138,
+        "allPassed": true
+      }
+    },
+    "installation": {
+      "iterations": 5,
+      "medianMs": 107.587,
+      "minMs": 104.28,
+      "maxMs": 118.119,
+      "allPassed": true
+    },
+    "update": {
+      "iterations": 5,
+      "medianMs": 114.099,
+      "minMs": 104.815,
+      "maxMs": 128.725,
+      "allPassed": true
+    },
+    "generatedPackages": {
+      "claude-code": {
+        "files": 318,
+        "bytes": 746674,
+        "generation": "passed",
+        "skillDiscovery": "UNTESTED"
+      },
+      "codex": {
+        "files": 318,
+        "bytes": 746694,
+        "generation": "passed",
+        "skillDiscovery": "UNTESTED"
+      },
+      "kimi-code": {
+        "files": 317,
+        "bytes": 749342,
+        "generation": "passed",
+        "skillDiscovery": "UNTESTED"
+      }
+    }
+  },
+  "hostExecutionPerformance": {
+    "claude-code": "UNAVAILABLE authentication",
+    "codex": "UNAVAILABLE host/model incompatibility",
+    "kimi-code": "UNAVAILABLE no model"
+  },
+  "tokenUsage": "UNAVAILABLE for successful host workloads; Claude failed before tokens, other hosts did not execute",
+  "contextLoading": "UNTESTED",
+  "optimizationPerformed": false,
+  "note": "Five-run local baseline; not a cross-host or production benchmark"
+}

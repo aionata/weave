@@ -1,0 +1,7 @@
+{
+  "measuredElapsedMilliseconds": 1.797,
+  "providerCostUsd": 0,
+  "estimatedInputTokens": 33,
+  "estimatedOutputTokens": 11,
+  "notes": "Elapsed time is measured locally; token counts are rough estimates, not provider metering."
+}

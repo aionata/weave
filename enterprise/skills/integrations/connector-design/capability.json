@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.integration.connector-design",
+  "kind": "skill",
+  "name": "connector-design",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Design REST/GraphQL connector contracts, OAuth/service authentication, data mappings, and extension points",
+  "description": "Use when an enterprise API needs connector discovery, API contracts, authentication scopes, data mappings, and reusable extension points.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when an enterprise API needs connector discovery, API contracts, authentication scopes, data mappings, and reusable extension points."
+    ],
+    "excludeWhen": [
+      "Required API contracts, credentials, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "api-spec",
+      "type": "object",
+      "required": true,
+      "description": "Provider operations, base URL, authentication, mappings, and webhook contracts"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "connector-design",
+      "type": "object",
+      "description": "API contracts, authentication, mappings, permissions, and extension points"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Provider or credentials are unavailable",
+      "action": "Use fake transport for contract tests and report live behavior unverified"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved connector changes and test artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic provider data, declare credential names without values, protect customer information, and never infer production integration success from fake tests."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "API operations and contracts are explicit",
+      "Authentication and data mappings contain no secret values",
+      "Extension points do not claim unimplemented vendor support"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "integration",
+      "connector",
+      "api"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "summary": {
+    "total": 4,
+    "delivered": 2,
+    "in_transit": 1,
+    "delayed": 1
+  },
+  "notification": {
+    "status": "mocked",
+    "externalDelivery": false
+  },
+  "syntheticData": true,
+  "integration": {
+    "localJson": "real-local-integration",
+    "notifications": "mocked-external-integration"
+  }
+}

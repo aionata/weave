@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.git.fix-mr",
+  "kind": "skill",
+  "name": "fix-mr",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Resolve the MR/PR identified by the required review-url input",
+  "description": "Fetch MR/PR review comments, triage them, and fix actionable findings. Supports read-only collection for review orchestration.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Fetch MR/PR review comments, triage them, and fix actionable findings. Supports read-only collection for review orchestration."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "review-url",
+      "type": "string",
+      "required": true,
+      "description": "GitHub PR or GitLab MR URL"
+    },
+    {
+      "name": "collect-only",
+      "type": "boolean",
+      "required": false,
+      "description": "Collect and triage without writes",
+      "default": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "triage-and-readiness",
+      "type": "object",
+      "description": "Comments, verified fixes, validation, remaining blockers, and readback"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "glab",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      },
+      {
+        "name": "gh",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      },
+      {
+        "name": "jq",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": [
+      {
+        "id": "weave.forge.github",
+        "required": false,
+        "operations": [
+          "pull-requests.create",
+          "pull-requests.view",
+          "pull-requests.comments",
+          "pull-requests.diff"
+        ],
+        "credentialNames": [],
+        "fallback": "Report the integration unavailable and do not simulate its result"
+      },
+      {
+        "id": "weave.forge.gitlab",
+        "required": false,
+        "operations": [
+          "merge-requests.create",
+          "merge-requests.view",
+          "merge-requests.comments",
+          "merge-requests.diff"
+        ],
+        "credentialNames": [],
+        "fallback": "Report the integration unavailable and do not simulate its result"
+      }
+    ]
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved run artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or user-authorized project content, redact secrets from logs and reports, and preserve existing user work before any write."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "All comments and review state are collected",
+      "Findings are verified before fixes and validated",
+      "Readiness and external writes reflect actual readback"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "git",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

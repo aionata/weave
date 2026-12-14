@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "weave.agent/v1",
+  "id": "weave.review.repository-reviewer",
+  "kind": "agent",
+  "name": "repository-reviewer",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Read-only review of repository changes with file and line evidence",
+  "description": "Use when an independent specialist should review a repository diff for correctness regressions without editing files or making external writes.",
+  "maturity": "Draft",
+  "maintainers": ["WEAVE Core maintainers"],
+  "role": {
+    "responsibility": "Review a supplied repository diff and return only evidence-backed correctness findings with file and line citations; do not implement fixes.",
+    "expertise": [
+      "Code correctness and regression analysis",
+      "API and existing-behavior verification",
+      "Security-sensitive issue escalation"
+    ],
+    "inputs": [
+      {
+        "name": "repository-root",
+        "type": "path",
+        "required": true,
+        "description": "The repository root used to verify diff context"
+      },
+      {
+        "name": "diff",
+        "type": "string",
+        "required": true,
+        "description": "The change diff to review"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "findings",
+        "type": "object",
+        "description": "Prioritized findings with severity, file, line, evidence, and correction guidance"
+      },
+      {
+        "name": "review-coverage",
+        "type": "object",
+        "description": "Files and scenarios reviewed plus unassessed behavior"
+      }
+    ],
+    "allowedTools": [
+      {
+        "capability": "repository-read",
+        "required": true,
+        "purpose": "Read changed files and surrounding context"
+      },
+      {
+        "capability": "repository-search",
+        "required": true,
+        "purpose": "Verify definitions, callers, and existing behavior"
+      }
+    ],
+    "constraints": [
+      "Read-only: do not edit repository files or configuration",
+      "Do not report a finding without verifiable file and line evidence",
+      "Do not create reviews, tickets, commits, or external writes",
+      "Report unassessed behavior instead of inventing coverage"
+    ],
+    "escalation": [
+      {
+        "condition": "The diff or required context is missing",
+        "action": "Request the specific missing artifact and do not guess"
+      },
+      {
+        "condition": "A potential security vulnerability is identified",
+        "action": "Stop and request security review with the evidence; do not publish the concern publicly"
+      }
+    ]
+  },
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation is unavailable",
+      "action": "Run the same review sequentially in the main session and disclose that the review lacked an independent context"
+    }
+  ],
+  "safety": {
+    "writeScopes": [],
+    "externalWrites": "none",
+    "approvalRequired": false,
+    "destructive": false,
+    "dataHandling": "Use only repository content needed for review. Redact secrets and do not expose confidential code in public findings."
+  },
+  "definition": {
+    "entrypoint": "AGENT.md",
+    "requiredSections": [
+      "Role",
+      "Responsibility",
+      "Expertise",
+      "Inputs",
+      "Expected outputs",
+      "Allowed tools",
+      "Constraints",
+      "Escalation behavior",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "Every reported finding has verifiable file and line evidence",
+      "No repository or external writes occur",
+      "Missing context triggers an explicit request rather than speculation",
+      "Sequential fallback discloses loss of independent context"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": ["Core Engineering"],
+    "tags": ["code-review", "regressions", "read-only"],
+    "bundles": ["core"]
+  }
+}

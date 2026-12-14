@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.enterprise.api-to-reusable-connector",
+  "kind": "workflow",
+  "name": "api-to-reusable-connector",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Build and test a reusable REST/GraphQL connector from an API specification",
+  "description": "Use when an enterprise API needs reusable connector contracts, authentication, mappings, reliability, contract tests, and handover without hardcoded credentials.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "An API specification includes provider, base URL, authentication, operations, mappings, webhook, and GraphQL contracts"
+    ],
+    "excludeWhen": [
+      "Required contracts are missing or unapproved live provider writes are requested"
+    ],
+    "inputs": [
+      {
+        "name": "spec",
+        "type": "path",
+        "required": true,
+        "description": "Synthetic or approved API specification"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for connector artifacts"
+      }
+    ]
+  },
+  "preconditions": [
+    "The specification includes name, base URL, authentication, operations, mappings, webhook, and GraphQL contracts",
+    "The output directory is approved and contains no existing connector artifacts",
+    "No live provider call is required for acceptance"
+  ],
+  "stages": [
+    {
+      "id": "api-discovery",
+      "type": "capability",
+      "capability": {
+        "id": "weave.integration.connector-design",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "spec",
+          "source": "spec"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "discovery",
+          "source": "01-discovery.md"
+        }
+      ],
+      "onFailure": "Stop without inventing provider operations"
+    },
+    {
+      "id": "contract-auth",
+      "type": "capability",
+      "capability": {
+        "id": "weave.integration.connector-design",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "discovery",
+          "source": "01-discovery.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "contract-auth",
+          "source": "02-contract-auth.md"
+        }
+      ],
+      "onFailure": "Stop without credentials or unapproved scopes"
+    },
+    {
+      "id": "data-mapping",
+      "type": "capability",
+      "capability": {
+        "id": "weave.integration.connector-design",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "contract-auth",
+          "source": "02-contract-auth.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "data-mapping",
+          "source": "03-data-mapping.json"
+        }
+      ],
+      "onFailure": "Stop on invalid mappings"
+    },
+    {
+      "id": "connector-implementation",
+      "type": "capability",
+      "capability": {
+        "id": "weave.integration.connector-reliability",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "data-mapping",
+          "source": "03-data-mapping.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "implementation",
+          "source": "04-implementation.json"
+        }
+      ],
+      "onFailure": "Report adapter failure without provider success claims"
+    },
+    {
+      "id": "retries-rate-limits",
+      "type": "capability",
+      "capability": {
+        "id": "weave.integration.connector-reliability",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "implementation",
+          "source": "04-implementation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reliability",
+          "source": "05-reliability.json"
+        }
+      ],
+      "onFailure": "Stop unsafe retries and report write behavior"
+    },
+    {
+      "id": "contract-tests",
+      "type": "capability",
+      "capability": {
+        "id": "weave.integration.connector-reliability",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "reliability",
+          "source": "05-reliability.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "contract-tests",
+          "source": "06-contract-tests.json"
+        }
+      ],
+      "onFailure": "Publish test failures and stop handover"
+    },
+    {
+      "id": "handover",
+      "type": "capability",
+      "capability": {
+        "id": "weave.integration.connector-design",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "contract-tests",
+          "source": "06-contract-tests.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "handover",
+          "source": "07-handover.md"
+        }
+      ],
+      "onFailure": "Keep handover pending and document unverified provider behavior"
+    },
+    {
+      "id": "approve-connector",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "contract-tests",
+          "source": "06-contract-tests.json"
+        },
+        {
+          "name": "handover",
+          "source": "07-handover.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "08-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Approve connector contract or request changes",
+        "evidence": [
+          "Named reviewer and timestamp",
+          "Authentication and mapping contracts",
+          "Fake-provider tests and live-provider limitations"
+        ]
+      },
+      "onFailure": "Leave approval pending and do not infer production integration"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "api-discovery",
+      "action": "Stop without inventing provider operations"
+    },
+    {
+      "stage": "contract-auth",
+      "action": "Stop without credentials or unapproved scopes"
+    },
+    {
+      "stage": "data-mapping",
+      "action": "Stop on invalid mappings"
+    },
+    {
+      "stage": "connector-implementation",
+      "action": "Report adapter failure without provider success claims"
+    },
+    {
+      "stage": "retries-rate-limits",
+      "action": "Stop unsafe retries and report write behavior"
+    },
+    {
+      "stage": "contract-tests",
+      "action": "Publish test failures and stop handover"
+    },
+    {
+      "stage": "handover",
+      "action": "Keep handover pending and document unverified provider behavior"
+    },
+    {
+      "stage": "approve-connector",
+      "action": "Leave approval pending and do not infer production integration"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-discovery.md",
+      "02-contract-auth.md",
+      "03-data-mapping.json",
+      "04-implementation.json",
+      "05-reliability.json",
+      "06-contract-tests.json",
+      "07-handover.md",
+      "08-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "discovery",
+      "type": "object",
+      "description": "Provider operations and contracts"
+    },
+    {
+      "name": "contract-auth",
+      "type": "object",
+      "description": "Authentication and permission contracts"
+    },
+    {
+      "name": "data-mapping",
+      "type": "object",
+      "description": "Provider-to-canonical mappings"
+    },
+    {
+      "name": "implementation",
+      "type": "object",
+      "description": "Connector implementation and fake-provider results"
+    },
+    {
+      "name": "reliability",
+      "type": "object",
+      "description": "Retry and write behavior"
+    },
+    {
+      "name": "contract-tests",
+      "type": "object",
+      "description": "Executed contract tests"
+    },
+    {
+      "name": "handover",
+      "type": "object",
+      "description": "Extension points and limitations"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "Approved, changes requested, or pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.integration.connector-design",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.integration.connector-reliability",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.generate-tests",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the manual workflow procedure without generating validation metadata"
+      }
+    ],
+    "integrations": [
+      {
+        "id": "weave.integration.rest-connector",
+        "required": true,
+        "operations": [
+          "http.request",
+          "data.map",
+          "webhook.verify",
+          "contract.test"
+        ],
+        "credentialNames": [
+          "API_OAUTH_TOKEN",
+          "WEBHOOK_SIGNING_SECRET"
+        ],
+        "fallback": "Use fake transport and report live provider unverified"
+      },
+      {
+        "id": "weave.integration.graphql-connector",
+        "required": true,
+        "operations": [
+          "graphql.query",
+          "graphql.mutation",
+          "contract.test"
+        ],
+        "credentialNames": [
+          "API_OAUTH_TOKEN"
+        ],
+        "fallback": "Use fake transport and report live provider unverified"
+      }
+    ]
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Provider or credentials are unavailable",
+      "action": "Use fake transport for contract tests and report production behavior unverified"
+    },
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved connector output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic provider data, declare credential names without values, protect customer information, and never infer production integration success from fake tests."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All 8 stages produce durable artifacts or an explicit pending result",
+      "REST/GraphQL contracts and authentication contain no secret values",
+      "Retries are idempotent-only and contract tests execute",
+      "Validation states fake-provider success is not production verification"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "integration",
+      "connector",
+      "workflow"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md"
+  ]
+}

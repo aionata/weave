@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.testing.tdd-make-it-pass",
+  "kind": "skill",
+  "name": "tdd-make-it-pass",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Make the one red test pass with the minimum production code, and write it so the review agents have nothing to find.",
+  "description": "GREEN phase of the TDD loop \u2014 write the minimum production code to pass the one failing test from tdd-failing-test, without editing the test. Use when the user says \"make it pass\", \"make the test green\", or invokes /tdd:tdd-make-it-pass. Pairs with tdd-failing-test and tdd-refactor.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "GREEN phase of the TDD loop \u2014 write the minimum production code to pass the one failing test from tdd-failing-test, without editing the test. Use when the user says \"make it pass\", \"make the test green\", or invokes /tdd:tdd-make-it-pass. Pairs with tdd-failing-test and tdd-refactor."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "failing-test",
+      "type": "object",
+      "required": true,
+      "description": "The intended red test and exact failure evidence"
+    },
+    {
+      "name": "production-context",
+      "type": "object",
+      "required": true,
+      "description": "Existing production conventions and constraints"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "minimal-implementation",
+      "type": "object",
+      "description": "Minimum production change and actual green evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved production changes and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Preserve the failing test and existing behavior; implement only the approved minimum change."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Production change is the minimum needed for the test",
+      "Failing test remains byte-identical",
+      "Targeted test and relevant checks actually run and pass"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "testing",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.context.context-audit",
+  "kind": "skill",
+  "name": "context-audit",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Audit a repository's whole context surface against context-engineering theory, then report findings and draft proposed edits for the user to approve. Use four independent reviewers\u2014one per principle dimension\u2014and merge their findings into a",
+  "description": "Audit a repository's entire context surface \u2014 root and nested CLAUDE.md, AGENTS.md/GEMINI.md, skills, and memory \u2014 against context-engineering theory (the six context types and the static-vs-dynamic tradeoff). Use whenever the user wants to evaluate, review, lint, clean up, or shrink a CLAUDE.md or any agent instruction file; asks whether their context is bloated, stale, contradictory, or well-structured; wants to know what belongs in static context vs. a skill/reference/memory; or mentions \"context engineering\", \"context audit\", \"is my CLAUDE.md any good\", \"trim my instructions\", or \"what should I extract from CLAUDE.md\". Reports findings and drafts proposed edits for approval \u2014 it never rewrites files on its own.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Audit a repository's entire context surface \u2014 root and nested CLAUDE.md, AGENTS.md/GEMINI.md, skills, and memory \u2014 against context-engineering theory (the six context types and the static-vs-dynamic tradeoff). Use whenever the user wants to evaluate, review, lint, clean up, or shrink a CLAUDE.md or any agent instruction file; asks whether their context is bloated, stale, contradictory, or well-structured; wants to know what belongs in static context vs. a skill/reference/memory; or mentions \"context engineering\", \"context audit\", \"is my CLAUDE.md any good\", \"trim my instructions\", or \"what should I extract from CLAUDE.md\". Reports findings and drafts proposed edits for approval \u2014 it never rewrites files on its own."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "context-root",
+      "type": "path",
+      "required": true,
+      "description": "Repository or context root to inspect"
+    },
+    {
+      "name": "scope",
+      "type": "string-array",
+      "required": false,
+      "description": "Specific instruction, skill, memory, or configuration paths to include"
+    },
+    {
+      "name": "review-mode",
+      "type": "string",
+      "required": false,
+      "description": "Delegated or sequential review, defaulting to available host capability"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "audit-report",
+      "type": "object",
+      "description": "Prioritized, deduplicated findings with file/line evidence and clean dimensions"
+    },
+    {
+      "name": "proposed-edits",
+      "type": "object",
+      "description": "Before/after extraction proposals awaiting explicit approval"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved audit reports and user-approved edits"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Preserve source files and secrets. Read only the selected context surface and do not edit global skill bodies without explicit approval."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [
+    "references/coherence-agent.md",
+    "references/coverage-agent.md",
+    "references/extraction-agent.md",
+    "references/placement-agent.md"
+  ],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "All six context types are evaluated for static/dynamic placement",
+      "Every review dimension covers the selected scope and evidence",
+      "Proposed edits require approval and sequential independence limitations are disclosed"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "context",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

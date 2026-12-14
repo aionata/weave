@@ -1,0 +1,25 @@
+{
+  "name": "CustomerSync",
+  "baseUrl": "https://api.example.test",
+  "auth": {
+    "type": "oauth2-bearer",
+    "credentialEnv": "API_OAUTH_TOKEN",
+    "scopes": ["customers:read", "customers:write"]
+  },
+  "operations": [
+    {"id": "getCustomer", "method": "GET", "path": "/customers/C1", "idempotent": true},
+    {"id": "createCustomer", "method": "POST", "path": "/customers", "idempotent": false}
+  ],
+  "mapping": {
+    "id": "customer.id",
+    "displayName": "customer.name"
+  },
+  "webhook": {
+    "algorithm": "hmac-sha256",
+    "secretEnv": "WEBHOOK_SIGNING_SECRET"
+  },
+  "graphql": {
+    "query": "query Customer($id: ID!) { customer(id: $id) { id name } }",
+    "operationName": "Customer"
+  }
+}

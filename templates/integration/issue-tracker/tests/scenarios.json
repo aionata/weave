@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "weave.integration.scenarios/v1",
+  "integrationId": "weave.issues.tracker",
+  "scenarios": [
+    {
+      "id": "read-issue-success",
+      "description": "A read returns the actual fake-provider issue state",
+      "operation": "issues.get",
+      "input": {"issue-id": "DEMO-1"},
+      "fakeProvider": {"issue": {"id": "DEMO-1", "state": "open"}},
+      "expected": {"issue": {"id": "DEMO-1", "state": "open"}}
+    },
+    {
+      "id": "missing-credentials",
+      "description": "Missing token stops the call without simulated data",
+      "operation": "issues.get",
+      "input": {"issue-id": "DEMO-1"},
+      "expected": {"calledProvider": false, "error": "missing-credentials"}
+    },
+    {
+      "id": "approved-comment-readback",
+      "description": "An approved comment succeeds only when readback matches the approved text",
+      "operation": "issues.add-comment",
+      "input": {"issue-id": "DEMO-1", "comment-body": "Approved synthetic comment"},
+      "approval": true,
+      "fakeProvider": {"readbackBody": "Approved synthetic comment"},
+      "expected": {"posted": true, "readbackVerified": true}
+    },
+    {
+      "id": "comment-readback-mismatch",
+      "description": "A mismatched readback is reported as failure and not retried automatically",
+      "operation": "issues.add-comment",
+      "input": {"issue-id": "DEMO-1", "comment-body": "Approved synthetic comment"},
+      "approval": true,
+      "fakeProvider": {"readbackBody": "Different text"},
+      "expected": {"posted": false, "readbackVerified": false, "automaticRetries": 0}
+    }
+  ]
+}

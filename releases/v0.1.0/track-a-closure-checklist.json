@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "weave.track-a.release-closure/v1",
+  "release": "0.1.0",
+  "status": "IN_PROGRESS",
+  "checklist": [
+    {
+      "id": "ownership-evidence",
+      "title": "Ownership evidence accepted for all included assets",
+      "status": "PASSED",
+      "evidence": "docs/release/ownership/ownership-declaration.md"
+    },
+    {
+      "id": "public-asset-set",
+      "title": "Public release asset set approved",
+      "status": "PASSED",
+      "evidence": "docs/release/ownership/public-asset-set.json"
+    },
+    {
+      "id": "root-licensing",
+      "title": "Root licensing and attribution resolved",
+      "status": "PASSED",
+      "evidence": "LICENSE"
+    },
+    {
+      "id": "security-reporting",
+      "title": "Private security-reporting destination verified",
+      "status": "BLOCKED_NO_REPORTING_REPOSITORY",
+      "evidence": "docs/security/reporting-destination-status.md"
+    },
+    {
+      "id": "cli-independent-review",
+      "title": "High-severity CLI findings independently reviewed",
+      "status": "PENDING"
+    },
+    {
+      "id": "claude-execution",
+      "title": "Claude Code skill execution verified",
+      "status": "BLOCKED_AUTHENTICATION"
+    },
+    {
+      "id": "codex-execution",
+      "title": "Codex Code skill execution verified",
+      "status": "EVIDENCE_COLLECTED_PENDING_INDEPENDENT_REVIEW",
+      "evidence": "tests/host-execution/codex/weave-qualified-results.json"
+    },
+    {
+      "id": "kimi-execution",
+      "title": "Kimi Code skill execution verified",
+      "status": "EVIDENCE_COLLECTED_PENDING_INDEPENDENT_REVIEW",
+      "evidence": "tests/host-execution/kimi/weave-qualified-results.json"
+    },
+    {
+      "id": "platform-scope",
+      "title": "Platform support scope explicitly approved",
+      "status": "PENDING"
+    },
+    {
+      "id": "cross-host-acceptance",
+      "title": "Cross-host acceptance completed or limitations formally accepted",
+      "status": "PENDING"
+    },
+    {
+      "id": "frozen-commit",
+      "title": "Frozen commit created and evidence regenerated",
+      "status": "PENDING"
+    },
+    {
+      "id": "independent-review",
+      "title": "Independent release review completed",
+      "status": "PENDING"
+    },
+    {
+      "id": "maintainer-signoff",
+      "title": "Maintainer approval signed",
+      "status": "INTENT_DECLARED_FINAL_SIGNOFF_PENDING",
+      "evidence": "releases/v0.1.0/signoff/approval-record.md"
+    }
+  ]
+}

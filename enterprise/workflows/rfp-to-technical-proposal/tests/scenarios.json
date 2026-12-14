@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.enterprise.rfp-to-technical-proposal",
+  "scenarios": [
+    {
+      "id": "synthetic",
+      "input": {
+        "rfp": "examples/enterprise/rfp-to-technical-proposal/rfp.json"
+      },
+      "expected": {
+        "status": "PROPOSAL_DRAFT_AWAITING_APPROVAL",
+        "externalWrites": false
+      }
+    }
+  ]
+}

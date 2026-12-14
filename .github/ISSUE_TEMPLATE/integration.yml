@@ -1,0 +1,10 @@
+name: Integration proposal
+description: Propose a credential-safe external integration contract
+title: "[Integration]: "
+labels: [integration, needs-review]
+body:
+  - {type: textarea, id: purpose, attributes: {label: Purpose, operations, data handling, external writes, and examples}, validations: {required: true}}
+  - {type: textarea, id: dependencies, attributes: {label: Authentication, credential names, least privilege, tools, and fallback}, validations: {required: true}}
+  - {type: textarea, id: tests, attributes: {label: Fake-provider success/failure tests and actual results; no secrets}, validations: {required: true}}
+  - {type: textarea, id: compatibility, attributes: {label: Host/provider versions, executed evidence, and limitations}, validations: {required: true}}
+  - {type: checkboxes, id: ownership, options: [{label: I confirm licensing, ownership, provenance, and confidentiality details are supplied, required: true}]}

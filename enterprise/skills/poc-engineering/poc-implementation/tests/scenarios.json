@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.poc.poc-implementation",
+  "scenarios": [
+    {
+      "id": "local-and-mocked-integrations",
+      "input": {
+        "scope": "DeliveryETA summary and notification"
+      },
+      "expected": {
+        "localIntegrationExecuted": true,
+        "externalProviderExecuted": false,
+        "testsExecuted": true
+      }
+    }
+  ]
+}

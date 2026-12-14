@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.review.review-for-regressions",
+  "scenarios": [
+    {
+      "id": "verified-regression-finding",
+      "input": {
+        "change": "rename public method",
+        "unchangedCaller": "src/caller.ts:42"
+      },
+      "expected": {
+        "findingCount": 1,
+        "evidence": [
+          "src/caller.ts:42"
+        ],
+        "severity": "high"
+      }
+    },
+    {
+      "id": "unverified-finding-omitted",
+      "input": {
+        "suspectedIssue": "possible timeout",
+        "evidenceAvailable": false
+      },
+      "expected": {
+        "findingCount": 0,
+        "unassessedDisclosed": true
+      }
+    }
+  ]
+}

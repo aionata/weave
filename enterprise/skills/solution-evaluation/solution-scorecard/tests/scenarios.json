@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.evaluation.solution-scorecard",
+  "scenarios": [
+    {
+      "id": "measured-scorecard",
+      "input": {
+        "dataset": "DocRoute correctness and latency cases"
+      },
+      "expected": {
+        "measured": true,
+        "failuresPublished": true,
+        "productionCertified": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "overallStatus": "passed",
+  "expectedSummary": {
+    "total": 4,
+    "delivered": 2,
+    "in_transit": 1,
+    "delayed": 1
+  },
+  "actualSummary": {
+    "total": 4,
+    "delivered": 2,
+    "in_transit": 1,
+    "delayed": 1
+  },
+  "unitTestsPassed": true,
+  "notificationMocked": true,
+  "productionReadinessEvaluated": false
+}

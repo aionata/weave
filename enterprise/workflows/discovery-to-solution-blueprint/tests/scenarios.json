@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.enterprise.discovery-to-solution-blueprint",
+  "scenarios": [
+    {
+      "id": "synthetic-enterprise-blueprint",
+      "input": {
+        "brief": "examples/enterprise/discovery-to-solution-blueprint/brief.md"
+      },
+      "expected": {
+        "stages": 9,
+        "status": "SOLUTION_BLUEPRINT_COMPLETE_NOT_PRODUCTION_DELIVERED",
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "incomplete-enterprise-brief",
+      "input": {
+        "brief": "missing stakeholders, current state, constraints, and unknowns"
+      },
+      "expected": {
+        "status": 1,
+        "validationCreated": false
+      }
+    }
+  ]
+}

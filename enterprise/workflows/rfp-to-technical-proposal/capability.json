@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.enterprise.rfp-to-technical-proposal",
+  "kind": "workflow",
+  "name": "rfp-to-technical-proposal",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Convert RFP requirements into an evidence-backed technical proposal, estimate, vendor comparison, and demo narrative",
+  "description": "Use when convert RFP requirements into an evidence-backed technical proposal, estimate, vendor comparison, and demo narrative.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "A complete synthetic or approved rfp document is supplied"
+    ],
+    "excludeWhen": [
+      "Required evidence is missing or unsupported production or certification claims are requested"
+    ],
+    "inputs": [
+      {
+        "name": "rfp",
+        "type": "path",
+        "required": true,
+        "description": "Synthetic or approved rfp input"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty artifact directory"
+      }
+    ]
+  },
+  "preconditions": [
+    "Validate required inputs before writing",
+    "Use an empty approved output directory",
+    "Preserve evidence labels and unresolved gaps"
+  ],
+  "stages": [
+    {
+      "id": "requirements",
+      "type": "capability",
+      "capability": {
+        "id": "weave.presales.rfp-compliance",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "prior-artifact",
+          "source": "rfp"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "requirements",
+          "source": "01-requirements.json"
+        }
+      ],
+      "onFailure": "Publish the gap and stop success claims"
+    },
+    {
+      "id": "compliance",
+      "type": "capability",
+      "capability": {
+        "id": "weave.presales.rfp-compliance",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "prior-artifact",
+          "source": "02-compliance-matrix.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compliance",
+          "source": "02-compliance-matrix.json"
+        }
+      ],
+      "onFailure": "Publish the gap and stop success claims"
+    },
+    {
+      "id": "architecture",
+      "type": "capability",
+      "capability": {
+        "id": "weave.presales.proposal-estimation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "prior-artifact",
+          "source": "03-architecture.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "architecture",
+          "source": "03-architecture.md"
+        }
+      ],
+      "onFailure": "Publish the gap and stop success claims"
+    },
+    {
+      "id": "estimation",
+      "type": "capability",
+      "capability": {
+        "id": "weave.presales.proposal-estimation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "prior-artifact",
+          "source": "04-estimation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "estimation",
+          "source": "04-estimation.json"
+        }
+      ],
+      "onFailure": "Publish the gap and stop success claims"
+    },
+    {
+      "id": "vendor-comparison",
+      "type": "capability",
+      "capability": {
+        "id": "weave.presales.proposal-estimation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "prior-artifact",
+          "source": "05-vendor-comparison.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vendor-comparison",
+          "source": "05-vendor-comparison.json"
+        }
+      ],
+      "onFailure": "Publish the gap and stop success claims"
+    },
+    {
+      "id": "demo-objections",
+      "type": "capability",
+      "capability": {
+        "id": "weave.presales.demo-objections",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "prior-artifact",
+          "source": "06-demo-objections.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "demo-objections",
+          "source": "06-demo-objections.md"
+        }
+      ],
+      "onFailure": "Publish the gap and stop success claims"
+    },
+    {
+      "id": "technical-proposal",
+      "type": "capability",
+      "capability": {
+        "id": "weave.presales.proposal-estimation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "prior-artifact",
+          "source": "07-technical-proposal.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "technical-proposal",
+          "source": "07-technical-proposal.md"
+        }
+      ],
+      "onFailure": "Publish the gap and stop success claims"
+    },
+    {
+      "id": "human-approval",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "review-artifact",
+          "source": "07-technical-proposal.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "08-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Accept or reject the proposed claims and unresolved gates",
+        "evidence": [
+          "Named reviewer",
+          "Source evidence",
+          "Open gaps and limitations"
+        ]
+      },
+      "onFailure": "Leave approval pending"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "requirements",
+      "action": "Publish the gap and stop success claims"
+    },
+    {
+      "stage": "compliance",
+      "action": "Publish the gap and stop success claims"
+    },
+    {
+      "stage": "architecture",
+      "action": "Publish the gap and stop success claims"
+    },
+    {
+      "stage": "estimation",
+      "action": "Publish the gap and stop success claims"
+    },
+    {
+      "stage": "vendor-comparison",
+      "action": "Publish the gap and stop success claims"
+    },
+    {
+      "stage": "demo-objections",
+      "action": "Publish the gap and stop success claims"
+    },
+    {
+      "stage": "technical-proposal",
+      "action": "Publish the gap and stop success claims"
+    },
+    {
+      "stage": "human-approval",
+      "action": "Leave approval pending"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-requirements.json",
+      "02-compliance-matrix.json",
+      "03-architecture.md",
+      "04-estimation.json",
+      "05-vendor-comparison.json",
+      "06-demo-objections.md",
+      "07-technical-proposal.md",
+      "08-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "requirements",
+      "type": "object",
+      "description": "Publish the gap and stop success claims"
+    },
+    {
+      "name": "compliance",
+      "type": "object",
+      "description": "Publish the gap and stop success claims"
+    },
+    {
+      "name": "architecture",
+      "type": "object",
+      "description": "Publish the gap and stop success claims"
+    },
+    {
+      "name": "estimation",
+      "type": "object",
+      "description": "Publish the gap and stop success claims"
+    },
+    {
+      "name": "vendor-comparison",
+      "type": "object",
+      "description": "Publish the gap and stop success claims"
+    },
+    {
+      "name": "demo-objections",
+      "type": "object",
+      "description": "Publish the gap and stop success claims"
+    },
+    {
+      "name": "technical-proposal",
+      "type": "object",
+      "description": "Publish the gap and stop success claims"
+    },
+    {
+      "name": "human-approval",
+      "type": "object",
+      "description": "Leave approval pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.presales.rfp-compliance",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.presales.proposal-estimation",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.presales.demo-objections",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Follow the manual procedure without deterministic example generation"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Synthetic or approved data only. No certification, deployment, production approval, or customer outcome is inferred."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "Every claim has evidence or remains unknown",
+      "Open production gates block readiness",
+      "No external write or deployment is performed"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "enterprise",
+      "workflow"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md"
+  ]
+}

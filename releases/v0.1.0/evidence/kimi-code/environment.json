@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "aet.host.environment/v1",
+  "host": "kimi-code",
+  "hostVersion": "2.10.0",
+  "binary": "/Users/jiteshnasigari/.kimi-code/bin/kimi",
+  "installationSource": "https://code.kimi.ai/kimi-code/install.sh",
+  "installerChecksumVerified": true,
+  "installerModifiedProfile": true,
+  "os": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "node": "v20.19.4",
+  "nodeRequirementForNpm": "22.19.0+; native installer used instead",
+  "aetVersion": "0.1.0",
+  "aetCommit": null,
+  "aetCommitStatus": "BLOCKED_NO_AET_COMMITS",
+  "installedEdition": "Selected Core, Forge and Enterprise capabilities with resolved dependencies",
+  "installationMethod": "AET CLI .kimi-code/skills plus kimi --skills-dir",
+  "workspace": "/Users/jiteshnasigari/Drive/personal/repos/toolkit/AET/tests/host-execution/kimi-code/installation/workspace",
+  "kimiCodeHome": "Default ~/.kimi-code for existing OAuth model/session data; AET skills isolated with --skills-dir",
+  "authentication": "Existing managed:kimi-code OAuth provider; no login or credential change",
+  "configurationChanges": [
+    "User .profile PATH entry added by official installer"
+  ],
+  "permissions": {
+    "agentFile": "installation/read-only-agent.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ]
+  },
+  "installedCapabilities": {
+    "aet.design.find-usage": "1.0.0",
+    "aet.testing.tdd-failing-test": "1.0.0",
+    "aet.testing.tdd-make-it-pass": "1.0.0",
+    "aet.testing.tdd-refactor": "1.0.0",
+    "aet.git.git-pr-diff": "1.0.0",
+    "aet.testing.clean-changed-files": "1.0.0",
+    "aet.review.review-for-regressions": "1.0.0",
+    "aet.review.review-your-work": "1.0.0",
+    "aet.context.context-audit": "1.0.0",
+    "aet.quality.python-lint-fix": "1.0.0",
+    "aet.product.product-idea-to-mvp": "1.0.0",
+    "aet.discovery.problem-validation": "1.0.0",
+    "aet.requirements.product-requirements": "1.0.0",
+    "aet.product.mvp-architecture": "1.0.0",
+    "aet.product.release-analytics": "1.0.0",
+    "aet.quality.qa-plan": "1.0.0",
+    "aet.enterprise.discovery-to-solution-blueprint": "1.0.0",
+    "aet.enterprise.discovery-analysis": "1.0.0",
+    "aet.enterprise.requirements-feasibility": "1.0.0",
+    "aet.architecture.solution-blueprint": "1.0.0",
+    "aet.architecture.architecture-decisions": "1.0.0",
+    "aet.design.review-design-doc": "1.0.0",
+    "aet.testing.generate-tests": "1.0.0",
+    "aet.enterprise.problem-to-poc": "1.0.0",
+    "aet.poc.poc-scope": "1.0.0",
+    "aet.poc.poc-implementation": "1.0.0",
+    "aet.poc.poc-evaluation-handover": "1.0.0"
+  },
+  "installationVerified": true,
+  "discoveryStatus": "PASSED_NATIVE_SKILL_COMMAND",
+  "executionStatus": "REPRESENTATIVE_FIND_USAGE_PASSED_PENDING_REVIEW",
+  "documentation": [
+    "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html",
+    "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html",
+    "https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/data-locations.html"
+  ],
+  "executionEvidence": "qualified-results.json",
+  "defaultModel": "kimi-code/k3.1-pro"
+}

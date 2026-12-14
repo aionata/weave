@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.ai.automation-pattern-selection",
+  "scenarios": [
+    {
+      "id": "deterministic-rules-first",
+      "input": {
+        "brief": "DocRoute complete supplier and amount rules"
+      },
+      "expected": {
+        "selectedPattern": "deterministic workflow",
+        "agentsSelected": false
+      }
+    }
+  ]
+}

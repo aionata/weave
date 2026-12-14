@@ -1,0 +1,545 @@
+{
+  "schemaVersion": "weave.forge.catalog/v1",
+  "edition": "FORGE",
+  "status": "PARTIAL_IMPLEMENTATION",
+  "date": "2026-12-12",
+  "coreRegistry": "core/registry.json",
+  "reuseRules": [
+    "Core capabilities are referenced by ID and version range, never copied",
+    "PROPOSED_NEW_BUILD entries are gap analysis, not implemented skills",
+    "Every workflow keeps human approval, actual execution evidence, and unavailable dependencies explicit",
+    "Organization-specific source candidates and operational runtimes are excluded"
+  ],
+  "categories": [
+    {
+      "id": "project-discovery",
+      "name": "Project discovery",
+      "coreCapabilities": [
+        "weave.context.context-audit",
+        "weave.design.find-usage",
+        "weave.design.review-design-doc"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.discovery.client-brief-analysis",
+          "responsibility": "Analyze a client brief and separate facts, assumptions, unknowns, and decisions",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.discovery.clarification-questions",
+          "responsibility": "Produce prioritized clarification questions and acceptance inputs",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.discovery.scope-estimation",
+          "responsibility": "Estimate scope and effort with explicit assumptions instead of invented dates or costs",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.discovery.problem-validation",
+          "responsibility": "Validate the problem, users, current alternatives, and desired outcomes",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "requirements-specifications",
+      "name": "Requirements and specifications",
+      "coreCapabilities": [
+        "weave.design.review-design-doc",
+        "weave.design.design-patterns",
+        "weave.design.find-usage"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.requirements.prd",
+          "responsibility": "Create a product requirements document with traceable decisions",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.requirements.personas-journeys",
+          "responsibility": "Define personas and current/future user journeys",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.requirements.functional-nfr",
+          "responsibility": "Specify functional and non-functional requirements with measurable thresholds",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.requirements.mvp-prioritization",
+          "responsibility": "Prioritize MVP scope using value, risk, effort, and evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.requirements.user-story-acceptance",
+          "responsibility": "Write user stories with testable acceptance criteria",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "product-engineering",
+      "name": "Product engineering",
+      "coreCapabilities": [
+        "weave.testing.incremental-development",
+        "weave.design.design-patterns",
+        "weave.testing.tdd-failing-test",
+        "weave.testing.tdd-make-it-pass",
+        "weave.testing.tdd-refactor"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.product.architecture",
+          "responsibility": "Design product architecture from requirements and existing stack constraints",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.product.mvp-scope",
+          "responsibility": "Define a coherent MVP with independently valuable outcomes",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.product.analytics-plan",
+          "responsibility": "Plan product analytics, events, success metrics, and experiment evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.product.release-plan",
+          "responsibility": "Plan release slices, readiness, rollout, and post-release learning",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "frontend-engineering",
+      "name": "Frontend engineering",
+      "coreCapabilities": [
+        "weave.design.find-usage",
+        "weave.testing.generate-tests",
+        "weave.quality.qa-plan"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.frontend.architecture",
+          "responsibility": "Design frontend components, state, data flow, and rendering around the existing stack",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.frontend.implementation",
+          "responsibility": "Implement accessible, responsive user interfaces with project-native components",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.frontend.accessibility",
+          "responsibility": "Validate keyboard, screen-reader, contrast, focus, and error behavior",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.frontend.design-system",
+          "responsibility": "Create or apply design tokens and reusable component conventions",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "backend-api-engineering",
+      "name": "Backend and API engineering",
+      "coreCapabilities": [
+        "weave.design.find-usage",
+        "weave.design.refactor",
+        "weave.review.review-for-regressions",
+        "weave.testing.incremental-development"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.backend.architecture",
+          "responsibility": "Design backend modules, boundaries, data flow, and operational behavior",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.backend.api-contracts",
+          "responsibility": "Define and implement API contracts, validation, errors, versioning, and compatibility",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.backend.authentication-authorization",
+          "responsibility": "Implement authentication, authorization, sessions, and service permissions",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.backend.background-jobs",
+          "responsibility": "Implement jobs, queues, scheduling, retries, idempotency, and throttling",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.backend.caching",
+          "responsibility": "Design caching, invalidation, consistency, and performance tradeoffs",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "database-engineering",
+      "name": "Database engineering",
+      "coreCapabilities": [
+        "weave.review.review-for-regressions",
+        "weave.design.find-usage",
+        "weave.testing.generate-tests"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.database.schema-design",
+          "responsibility": "Design schemas, invariants, keys, relations, and ownership boundaries",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.database.migrations",
+          "responsibility": "Plan safe migrations, backfills, locks, rollback, and recovery",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.database.query-performance",
+          "responsibility": "Analyze indexes, queries, connection pools, and scaling bottlenecks",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.database.data-safety",
+          "responsibility": "Define backups, retention, privacy, and restore verification",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "ai-application-engineering",
+      "name": "AI application engineering",
+      "coreCapabilities": [
+        "weave.testing.incremental-development",
+        "weave.testing.generate-tests",
+        "weave.design.review-design-doc"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.ai.feasibility",
+          "responsibility": "Evaluate whether deterministic software, rules, LLMs, or agents fit the problem",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.llm-integration",
+          "responsibility": "Implement provider integrations, structured output, retries, and fallback behavior",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.rag",
+          "responsibility": "Implement retrieval, ingestion, grounding, citations, and retrieval evaluation",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.tool-calling",
+          "responsibility": "Design tool contracts, permissions, validation, and failure recovery",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.evaluation",
+          "responsibility": "Create evaluation datasets, thresholds, failure analysis, and regression gates",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.cost-latency",
+          "responsibility": "Measure and optimize cost, latency, throughput, and model choice",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "testing-qa",
+      "name": "Testing and QA",
+      "coreCapabilities": [
+        "weave.testing.clean-changed-files",
+        "weave.testing.incremental-development",
+        "weave.testing.test-output-to-logfile",
+        "weave.testing.fix-test-contexts",
+        "weave.testing.generate-tests",
+        "weave.testing.tdd-failing-test",
+        "weave.testing.tdd-make-it-pass",
+        "weave.testing.tdd-refactor",
+        "weave.quality.qa-plan",
+        "weave.review.review-your-work"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.testing.strategy",
+          "responsibility": "Create risk-based unit, integration, E2E, and regression strategies",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.testing.e2e",
+          "responsibility": "Implement browser end-to-end scenarios with deterministic fixtures",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.testing.coverage-evaluation",
+          "responsibility": "Evaluate behavioral coverage and untested risk instead of line-count vanity",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.testing.regression-gates",
+          "responsibility": "Define CI evidence, failure handling, and regression acceptance gates",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "coreCapabilities": [
+        "weave.review.review-for-regressions",
+        "weave.quality.snyk-js",
+        "weave.git.git-commit"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.security.application-review",
+          "responsibility": "Review authentication, authorization, input validation, and runtime security",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.security.threat-model",
+          "responsibility": "Create threat models, trust boundaries, abuse cases, and mitigations",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.security.secrets-supply-chain",
+          "responsibility": "Review secrets, dependencies, provenance, and supply-chain risk",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.security.secure-defaults",
+          "responsibility": "Establish secure configuration, logging, headers, cookies, and least privilege",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "platform-devops",
+      "name": "Platform and DevOps",
+      "coreCapabilities": [
+        "weave.platform.dockerfile-guidelines",
+        "weave.git.create-mr",
+        "weave.testing.clean-changed-files"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.platform.infrastructure-design",
+          "responsibility": "Design environments, infrastructure, boundaries, and deployment topology",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.platform.ci-pipeline",
+          "responsibility": "Implement CI stages, caches, artifacts, and quality gates",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.platform.environment-configuration",
+          "responsibility": "Manage environment configuration, secrets, and promotion boundaries",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.platform.observability",
+          "responsibility": "Instrument logs, metrics, traces, alerts, and operational evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "deployment-reliability",
+      "name": "Deployment and reliability",
+      "coreCapabilities": [
+        "weave.testing.clean-changed-files",
+        "weave.testing.test-output-to-logfile",
+        "weave.git.create-mr",
+        "weave.review.review-for-regressions"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.deployment.planning",
+          "responsibility": "Plan deployment stages, approvals, artifacts, and environment promotion",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.deployment.rollback-recovery",
+          "responsibility": "Define rollback triggers, recovery, compatibility, and verification",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.deployment.readiness",
+          "responsibility": "Evaluate readiness evidence, release ancestry, and operational gaps",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.deployment.runbooks",
+          "responsibility": "Create operational runbooks, alerts, ownership, and handover",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "client-delivery-documentation",
+      "name": "Client delivery and documentation",
+      "coreCapabilities": [
+        "weave.design.review-design-doc",
+        "weave.quality.qa-plan",
+        "weave.testing.test-output-to-logfile"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.delivery.estimation-proposal",
+          "responsibility": "Create estimates and proposals with scope, assumptions, and exclusions",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.delivery.documentation",
+          "responsibility": "Write setup, architecture, operation, and user documentation",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.delivery.demo-package",
+          "responsibility": "Package reproducible demos with real-versus-simulated labels",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.delivery.client-handover",
+          "responsibility": "Deliver credentials ownership, decisions, support boundaries, and handover evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    }
+  ],
+  "flagshipWorkflows": [
+    {
+      "id": "client-brief-to-production-delivery",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "brief analysis",
+        "clarification",
+        "requirements and NFRs",
+        "scope and estimation",
+        "architecture",
+        "scaffolding",
+        "implementation planning",
+        "TDD delivery",
+        "review and QA",
+        "deployment planning",
+        "documentation and client handover"
+      ],
+      "sampleProject": "examples/forge/client-brief-to-production-delivery",
+      "validation": "examples/forge/client-brief-to-production-delivery/validation.json"
+    },
+    {
+      "id": "product-idea-to-mvp",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "idea and problem validation",
+        "user research",
+        "product requirements",
+        "MVP scope",
+        "architecture",
+        "development",
+        "testing",
+        "release",
+        "analytics"
+      ],
+      "sampleProject": "examples/forge/product-idea-to-mvp",
+      "validation": "examples/forge/product-idea-to-mvp/validation.json"
+    },
+    {
+      "id": "ai-feature-development",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "feasibility and pattern selection",
+        "solution architecture",
+        "implementation",
+        "evaluation",
+        "cost and latency review",
+        "release"
+      ],
+      "sampleProject": "examples/forge/ai-feature-development",
+      "validation": "examples/forge/ai-feature-development/validation.json"
+    }
+  ],
+  "implementedCapabilities": [
+    {
+      "id": "weave.discovery.client-brief-analysis",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/consulting/client-brief-analysis"
+    },
+    {
+      "id": "weave.discovery.scope-estimation",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/consulting/scope-estimation"
+    },
+    {
+      "id": "weave.delivery.delivery-planning",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/consulting/delivery-planning"
+    },
+    {
+      "id": "weave.delivery.client-handover",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/consulting/client-handover"
+    },
+    {
+      "id": "weave.discovery.problem-validation",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/product/problem-validation"
+    },
+    {
+      "id": "weave.requirements.product-requirements",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/product/product-requirements"
+    },
+    {
+      "id": "weave.product.mvp-architecture",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/product/mvp-architecture"
+    },
+    {
+      "id": "weave.product.release-analytics",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/product/release-analytics"
+    },
+    {
+      "id": "weave.fullstack.application-architecture",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/fullstack/application-architecture"
+    },
+    {
+      "id": "weave.fullstack.backend-reliability",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/fullstack/backend-reliability"
+    },
+    {
+      "id": "weave.ai.llm-integration",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/ai-application-engineering/llm-integration"
+    },
+    {
+      "id": "weave.ai.rag-evaluation",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "forge/skills/ai-application-engineering/rag-evaluation"
+    }
+  ],
+  "implementationEvidence": {
+    "testsPassed": 52,
+    "productionDelivered": false,
+    "deploymentExecuted": false
+  },
+  "flagshipDemo": {
+    "id": "queueless",
+    "status": "EXECUTED_DEMO_NOT_PRODUCTION_DELIVERED",
+    "path": "examples/forge/queueless",
+    "execution": "examples/forge/queueless/execution.json",
+    "checksPassed": 10,
+    "capabilitiesInvoked": 13
+  }
+}

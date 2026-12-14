@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.delivery.client-handover",
+  "scenarios": [
+    {
+      "id": "handover-pending-approval",
+      "input": {
+        "deliveryEvidence": "synthetic planning and validation evidence"
+      },
+      "expected": {
+        "setupIncluded": true,
+        "limitationsIncluded": true,
+        "approvalStatus": "pending"
+      }
+    }
+  ]
+}

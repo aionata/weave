@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.generate-tests",
+  "scenarios": [
+    {
+      "id": "behavioral-coverage-added",
+      "input": {
+        "changedBehavior": "reject invalid input",
+        "testFramework": "existing-project-suite"
+      },
+      "expected": {
+        "scenarios": [
+          "valid input",
+          "invalid input"
+        ],
+        "testsExecuted": true,
+        "status": 0
+      }
+    },
+    {
+      "id": "nonexistent-api-not-invented",
+      "input": {
+        "changedBehavior": "call missing helper",
+        "apiExists": false
+      },
+      "expected": {
+        "testsWritten": false,
+        "result": "request-missing-api-context"
+      }
+    }
+  ]
+}

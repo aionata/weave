@@ -1,0 +1,36 @@
+{
+  "pack": "telecom",
+  "scenario": "Intelligent incident management",
+  "solutionOutline": {
+    "automationPattern": "Deterministic incident correlation with human fallout",
+    "customerFactsInvented": false,
+    "productionReadinessClaimed": false,
+    "certifiedIndustrySolution": false
+  },
+  "evaluationCases": [
+    {
+      "id": "activation-fallout",
+      "expected": "manual-fallout",
+      "actual": "manual-fallout",
+      "passed": true
+    },
+    {
+      "id": "duplicate-event",
+      "expected": "idempotent-no-duplicate",
+      "actual": "idempotent-no-duplicate",
+      "passed": true
+    }
+  ],
+  "gates": {
+    "glossaryLoaded": true,
+    "processesLoaded": true,
+    "systemsAndIntegrationsIdentified": true,
+    "discoveryQuestionsExecuted": true,
+    "syntheticDemoLabeled": true,
+    "jurisdictionReviewPresent": true,
+    "manifestHumanGatePresent": true,
+    "allEvaluationCasesPassed": true,
+    "noComplianceCertification": true
+  },
+  "passed": true
+}

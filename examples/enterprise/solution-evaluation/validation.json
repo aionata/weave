@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "weave.workflow.execution/v1",
+  "workflowId": "solution-evaluation",
+  "status": "EVALUATION_COMPLETE_NOT_PRODUCTION_CERTIFIED",
+  "executedAt": "2026-12-12T07:08:00.778006+00:00",
+  "stages": [
+    {
+      "id": "dataset-thresholds",
+      "result": "passed"
+    },
+    {
+      "id": "functional-reliability",
+      "result": "passed"
+    },
+    {
+      "id": "security-auditability",
+      "result": "passed"
+    },
+    {
+      "id": "cost-outcomes",
+      "result": "passed"
+    },
+    {
+      "id": "business-value",
+      "result": "passed"
+    },
+    {
+      "id": "evaluation-report",
+      "result": "passed"
+    },
+    {
+      "id": "approve-evaluation",
+      "result": "pending"
+    }
+  ],
+  "implementationExecuted": true,
+  "productionCertified": false,
+  "deploymentExecuted": false,
+  "providerExecuted": false,
+  "externalWrites": false,
+  "syntheticData": true,
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested"
+    },
+    {
+      "host": "codex",
+      "status": "Untested"
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested"
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "inferred": false
+  }
+}

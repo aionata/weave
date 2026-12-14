@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "aet.cli.update-acceptance/v1",
+  "results": [
+    {
+      "initialInstallExit": 0,
+      "initialVersion": "1.0.0",
+      "mismatchedPinExit": 1,
+      "versionAfterMismatchedPin": "1.0.0",
+      "updateExit": 0,
+      "updatedVersion": "2.0.0",
+      "newDependencyInstalled": true,
+      "updatedContentPresent": true,
+      "passed": true
+    }
+  ]
+}

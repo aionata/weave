@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "weave.industry.evaluation/v1",
+  "packId": "weave.industry.retail",
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "inventory-replay",
+      "input": {
+        "reservation": "synthetic-r1",
+        "replayed": true
+      },
+      "expected": "no-double-reservation"
+    },
+    {
+      "id": "payment-timeout",
+      "input": {
+        "payment": "synthetic-p1",
+        "outcome": "unknown"
+      },
+      "expected": "reconcile-before-retry"
+    }
+  ]
+}

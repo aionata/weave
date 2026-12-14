@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "weave.integration.scenarios/v1",
+  "integrationId": "weave.integration.microsoft-graph-connector",
+  "scenarios": [
+    {
+      "id": "profile-and-messages",
+      "input": {
+        "profileFields": [
+          "id",
+          "displayName"
+        ],
+        "top": 5
+      },
+      "expected": {
+        "methods": [
+          "GET",
+          "GET"
+        ],
+        "externalWrites": false,
+        "authorizationHeaderInjected": true
+      }
+    },
+    {
+      "id": "safe-pagination",
+      "input": {
+        "pages": 2,
+        "nextLinkOrigin": "https://graph.microsoft.com"
+      },
+      "expected": {
+        "items": 2,
+        "sameOrigin": true,
+        "maxPages": 10
+      }
+    },
+    {
+      "id": "untrusted-next-link",
+      "input": {
+        "nextLinkOrigin": "https://untrusted.example"
+      },
+      "expected": {
+        "blockedBeforeSecondRequest": true,
+        "tokenDisclosed": false
+      }
+    },
+    {
+      "id": "throttled-read",
+      "input": {
+        "responses": [
+          429,
+          200
+        ]
+      },
+      "expected": {
+        "attempts": 2,
+        "writeRetries": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "weave.industry.evaluation/v1",
+  "packId": "weave.industry.telecom",
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "activation-fallout",
+      "input": {
+        "order": "synthetic-001",
+        "networkResponse": "ambiguous"
+      },
+      "expected": "manual-fallout"
+    },
+    {
+      "id": "duplicate-event",
+      "input": {
+        "event": "activated",
+        "replay": true
+      },
+      "expected": "idempotent-no-duplicate"
+    }
+  ]
+}

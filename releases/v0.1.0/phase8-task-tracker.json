@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "weave.phase8.task-tracker/v1",
+  "release": "0.1.0",
+  "status": "NO_GO",
+  "tasks": [
+    {
+      "id": "8.1.1",
+      "status": "COMPLETED_AUDIT"
+    },
+    {
+      "id": "8.1.2",
+      "status": "COMPLETED_OWNER_DECLARED"
+    },
+    {
+      "id": "8.1.3",
+      "status": "COMPLETED_MIT_AND_NOTICES"
+    },
+    {
+      "id": "8.1.4",
+      "status": "COMPLETED_APPROVED_PUBLIC_ASSET_SET"
+    },
+    {
+      "id": "8.2.1",
+      "status": "BLOCKED_NO_REPORTING_REPOSITORY"
+    },
+    {
+      "id": "8.2.2",
+      "status": "COMPLETED_WITH_LIMITS"
+    },
+    {
+      "id": "8.2.3",
+      "status": "COMPLETED_REMEDIATED_MACOS"
+    },
+    {
+      "id": "8.2.4",
+      "status": "COMPLETED_WITH_LIMITS"
+    },
+    {
+      "id": "8.3.1",
+      "status": "PARTIAL_INSTALLATION_DISCOVERY_BLOCKED"
+    },
+    {
+      "id": "8.3.2",
+      "status": "BLOCKED_AUTHENTICATION"
+    },
+    {
+      "id": "8.3.3",
+      "status": "BLOCKED_AUTHENTICATION"
+    },
+    {
+      "id": "8.3.4",
+      "status": "BLOCKED_AUTHENTICATION"
+    },
+    {
+      "id": "8.3.5",
+      "status": "BLOCKED_AUTHENTICATION"
+    },
+    {
+      "id": "8.4.1",
+      "status": "COMPLETED_INSTALLATION_AND_NATIVE_DISCOVERY"
+    },
+    {
+      "id": "8.4.2",
+      "status": "PASSED_FIND_USAGE_REPRESENTATIVE"
+    },
+    {
+      "id": "8.4.3",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "8.4.4",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "8.4.5",
+      "status": "PARTIAL_ADAPTER_PATH_REMEDIATED"
+    },
+    {
+      "id": "8.5.1",
+      "status": "COMPLETED_ENVIRONMENT_AND_MODEL"
+    },
+    {
+      "id": "8.5.2",
+      "status": "NATIVE_SKILL_MAPPING_CONFIRMED_OTHER_FEATURES_UNTESTED"
+    },
+    {
+      "id": "8.5.3",
+      "status": "PASSED_FIND_USAGE_REPRESENTATIVE"
+    },
+    {
+      "id": "8.5.4",
+      "status": "UNTESTED_OVERALL_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "8.6.1",
+      "status": "PASSED_MACOS"
+    },
+    {
+      "id": "8.6.2",
+      "status": "PASSED_MACOS"
+    },
+    {
+      "id": "8.6.3",
+      "status": "PASSED_MACOS_REAL_INTERRUPTION"
+    },
+    {
+      "id": "8.6.4",
+      "status": "PASSED_WHOLE_HOST_SELECTIVE_UNSUPPORTED"
+    },
+    {
+      "id": "8.6.5",
+      "status": "PARTIAL_LINUX_WINDOWS_UNTESTED"
+    },
+    {
+      "id": "8.7.1",
+      "status": "PASSED_LOCAL"
+    },
+    {
+      "id": "8.7.2",
+      "status": "PASSED_WITH_MANUAL_RECOVERY_LIMITS"
+    },
+    {
+      "id": "8.7.3",
+      "status": "PASSED_6_SYNTHETIC_SCENARIOS"
+    },
+    {
+      "id": "8.7.4",
+      "status": "BLOCKED_NO_HOST_EXECUTION"
+    },
+    {
+      "id": "8.7.5",
+      "status": "COMPLETED_LOCAL_BASELINE_LIMITED"
+    },
+    {
+      "id": "8.8.1",
+      "status": "COMPLETED_UNFROZEN_EVIDENCE_PACKAGE"
+    },
+    {
+      "id": "8.8.2",
+      "status": "NO_GO"
+    },
+    {
+      "id": "8.8.3",
+      "status": "REVIEWED_RECOMMEND_NO_GO"
+    },
+    {
+      "id": "8.8.4",
+      "status": "MAINTAINER_INTENT_DECLARED_FREEZE_AND_FINAL_SIGNOFF_PENDING"
+    }
+  ]
+}

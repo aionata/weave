@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.platform.dockerfile-guidelines",
+  "kind": "skill",
+  "name": "dockerfile-guidelines",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "When creating or modifying Dockerfiles, follow these guidelines:",
+  "description": "Review and improve Dockerfiles for build caching, reproducibility, runtime safety, and maintainable production images. Use when creating or reviewing a Dockerfile.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Apply general Dockerfile best practices. Use when creating or modifying Dockerfiles to improve layer caching, reproducibility, and runtime behavior."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "dockerfile",
+      "type": "path",
+      "required": true,
+      "description": "Dockerfile path or content to review"
+    },
+    {
+      "name": "runtime-context",
+      "type": "object",
+      "required": false,
+      "description": "Base image, application runtime, build system, and deployment constraints"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "recommendations",
+      "type": "object",
+      "description": "Prioritized caching, reproducibility, and runtime changes with Dockerfile evidence"
+    },
+    {
+      "name": "verification",
+      "type": "object",
+      "description": "Actual build, lint, and runtime checks plus unverified limitations"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "node",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "npm",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "docker",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved Dockerfile changes and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Preserve user build configuration and never copy credentials, tokens, SSH keys, or unnecessary secrets into images."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Dependency manifests precede install steps for cache efficiency",
+      "Floating base tags and missing version pins produce findings",
+      "Runtime uses non-root where compatible and never embeds secrets"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "platform",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

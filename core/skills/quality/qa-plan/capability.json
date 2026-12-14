@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.quality.qa-plan",
+  "kind": "skill",
+  "name": "qa-plan",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "$ARGUMENTS",
+  "description": "Generate a manual QA test plan from code changes, written for QA engineers to execute in a browser",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Generate a manual QA test plan from code changes, written for QA engineers to execute in a browser"
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "change-diff",
+      "type": "object",
+      "required": true,
+      "description": "Exact change diff and affected source context"
+    },
+    {
+      "name": "application-url",
+      "type": "string",
+      "required": false,
+      "description": "Browser-accessible test environment when available"
+    },
+    {
+      "name": "output-destination",
+      "type": "path",
+      "required": false,
+      "description": "Approved location for the QA plan"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "browser-qa-plan",
+      "type": "object",
+      "description": "Browser-only preconditions, actions, expected results, and coverage"
+    },
+    {
+      "name": "unverified-assumptions",
+      "type": "object",
+      "description": "Missing access, unexecuted checks, and assumptions requiring QA confirmation"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "glab",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      },
+      {
+        "name": "gh",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      },
+      {
+        "name": "curl",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved QA plan output only"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": false,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved test data and do not expose production credentials, customer data, or hidden system details in the plan."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Plan maps changed behavior to browser-observable steps",
+      "No terminal instructions or invented browser execution appear",
+      "Missing access and untested assumptions are explicit"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "quality",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

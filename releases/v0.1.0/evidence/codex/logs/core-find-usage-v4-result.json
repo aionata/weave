@@ -1,0 +1,9 @@
+{
+  "hostVersion": "0.177.3",
+  "adapterVersion": "0.1.1",
+  "exitCode": 0,
+  "timedOut": false,
+  "durationSeconds": 10.807,
+  "lastMessageExists": true,
+  "log": "tests/host-execution/codex/logs/core-find-usage-v4.jsonl"
+}

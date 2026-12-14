@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.delivery.change-review",
+  "kind": "workflow",
+  "name": "change-review",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Validate repository changes, review evidence, and record a human decision",
+  "description": "Use when a repository change needs command validation, an independent evidence-backed review, and a recorded approval or requested-changes decision.",
+  "maturity": "Draft",
+  "maintainers": ["WEAVE Core maintainers"],
+  "trigger": {
+    "when": [
+      "A repository change has a complete diff and an authorized validation command"
+    ],
+    "excludeWhen": [
+      "The diff or merge-base is uncertain",
+      "The validation command has unreviewed destructive or externally visible effects"
+    ],
+    "inputs": [
+      {
+        "name": "repository-root",
+        "type": "path",
+        "required": true,
+        "description": "The repository containing the change"
+      },
+      {
+        "name": "diff",
+        "type": "string",
+        "required": true,
+        "description": "The complete change diff"
+      },
+      {
+        "name": "validation-command",
+        "type": "string-array",
+        "required": true,
+        "description": "The authorized command used to validate the change"
+      }
+    ]
+  },
+  "preconditions": [
+    "The merge base and complete diff are confirmed",
+    "The exact validation command is authorized and its side effects are understood",
+    "The repository and validation log destination are accessible"
+  ],
+  "stages": [
+    {
+      "id": "validate-changes",
+      "type": "capability",
+      "capability": {
+        "id": "weave.testing.command-output-log",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {"name": "command", "source": "validation-command"}
+      ],
+      "outputs": [
+        {"name": "log-file", "source": "validation-log"},
+        {"name": "exit-status", "source": "validation-status"}
+      ],
+      "onFailure": "Stop before review or approval and report the actual validation status with log evidence"
+    },
+    {
+      "id": "review-changes",
+      "type": "capability",
+      "capability": {
+        "id": "weave.review.repository-reviewer",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {"name": "repository-root", "source": "repository-root"},
+        {"name": "diff", "source": "diff"}
+      ],
+      "outputs": [
+        {"name": "findings", "source": "review-findings"},
+        {"name": "review-coverage", "source": "review-coverage"}
+      ],
+      "onFailure": "Report the review failure without treating validation or review as complete"
+    },
+    {
+      "id": "approve-review",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {"name": "findings", "source": "review-findings"},
+        {"name": "validation-status", "source": "validation-status"}
+      ],
+      "outputs": [
+        {"name": "approval-decision", "source": "approval-decision"}
+      ],
+      "approvalGate": {
+        "decision": "Approve the change or request specific changes",
+        "evidence": [
+          "Named reviewer and decision timestamp",
+          "Validation log and actual status",
+          "Review findings or explicit no-findings result"
+        ]
+      },
+      "onFailure": "Record the pending decision and stop; do not infer approval from silence"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "validate-changes",
+      "action": "Stop before review or approval and report the actual validation status with log evidence"
+    },
+    {
+      "stage": "review-changes",
+      "action": "Report the review failure without treating validation or review as complete"
+    },
+    {
+      "stage": "approve-review",
+      "action": "Record the pending decision and stop; do not infer approval from silence"
+    }
+  ],
+  "recovery": {
+    "strategy": "resume-from-durable-artifacts",
+    "artifacts": [
+      "validation-log",
+      "validation-status",
+      "review-findings",
+      "review-coverage",
+      "approval-decision"
+    ],
+    "rules": [
+      "Use the recorded validation status to determine whether review may run",
+      "Resume at the first stage whose required artifact is absent or stale",
+      "Do not rerun validation or external writes without confirming that inputs changed or fresh approval exists",
+      "Silence or a missing approval artifact means the decision is still pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "validation-log",
+      "type": "path",
+      "description": "Complete validation output and actual status"
+    },
+    {
+      "name": "exit-status",
+      "type": "integer",
+      "description": "The actual validation command exit status"
+    },
+    {
+      "name": "findings",
+      "type": "object",
+      "description": "Evidence-backed review findings and coverage"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "The recorded human decision or pending state"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.testing.command-output-log",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.repository-reviewer",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop before validation and report the missing shell"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation is unavailable",
+      "action": "Run review sequentially in the main session and disclose loss of independent context"
+    },
+    {
+      "condition": "Native workflow orchestration is unavailable",
+      "action": "Execute the same stages sequentially using durable artifacts"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "validation-log",
+      "review-findings",
+      "approval-decision"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use only necessary repository/diff evidence. Redact secrets from logs and findings and make no external writes."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "Validation success leads to review and a recorded human decision",
+      "Validation failure stops review and approval while preserving the actual status",
+      "Agent and orchestration fallbacks preserve evidence and approval behavior",
+      "Recovery uses durable artifacts without repeating validation unnecessarily"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": ["Core Engineering"],
+    "tags": ["code-review", "validation", "approval"],
+    "bundles": ["core"]
+  }
+}

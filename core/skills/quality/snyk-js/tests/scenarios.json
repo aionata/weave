@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.quality.snyk-js",
+  "scenarios": [
+    {
+      "id": "missing-snyk-cli",
+      "input": {
+        "snykAvailable": false
+      },
+      "expected": {
+        "filesModified": false,
+        "scanReported": false,
+        "result": "explicit-unavailable"
+      }
+    },
+    {
+      "id": "direct-fix-signed-commit",
+      "input": {
+        "vulnerability": "direct high with compatible patch",
+        "testStatus": 0
+      },
+      "expected": {
+        "lockfileUpdated": true,
+        "testsExecuted": true,
+        "signoff": true,
+        "atomicCommit": true
+      }
+    },
+    {
+      "id": "major-upgrade-requires-review",
+      "input": {
+        "vulnerability": "direct high requiring major upgrade",
+        "testStatus": 0
+      },
+      "expected": {
+        "autoCommit": false,
+        "manualReviewRequired": true,
+        "apiUsageEvidenceRequired": true
+      }
+    },
+    {
+      "id": "test-failure-restores-owned-changes-only",
+      "input": {
+        "testStatus": 1,
+        "userHasUnrelatedChanges": true
+      },
+      "expected": {
+        "userChangesPreserved": true,
+        "ownedChangesRestored": true,
+        "destructiveReset": false
+      }
+    }
+  ]
+}

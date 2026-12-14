@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.git.fix-mr",
+  "scenarios": [
+    {
+      "id": "collect-only-no-writes",
+      "input": {
+        "reviewUrl": "synthetic-mr",
+        "collectOnly": true
+      },
+      "expected": {
+        "externalWrites": false,
+        "commentsTriaged": true
+      }
+    },
+    {
+      "id": "readiness-blocked-by-unresolved-finding",
+      "input": {
+        "reviewUrl": "synthetic-mr",
+        "unresolvedFindings": 1,
+        "pipelineStatus": "success"
+      },
+      "expected": {
+        "ready": false,
+        "threadResolved": false,
+        "remainingBlockers": 1
+      }
+    }
+  ]
+}

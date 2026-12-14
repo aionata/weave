@@ -1,0 +1,545 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.product.product-idea-to-mvp",
+  "kind": "workflow",
+  "name": "product-idea-to-mvp",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Guide a hypothetical startup idea through validation, PRD, architecture, delivery, release, and analytics",
+  "description": "Use when a startup or product idea needs an end-to-end MVP lifecycle with explicit evidence, scope discipline, and no default AI or microservices.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "A product idea includes concept, problem, target users, desired outcome, constraints, and open questions"
+    ],
+    "excludeWhen": [
+      "The idea lacks required evidence or has unreviewed destructive or externally visible effects"
+    ],
+    "inputs": [
+      {
+        "name": "idea",
+        "type": "object",
+        "required": true,
+        "description": "Hypothetical startup idea and constraints"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for MVP artifacts"
+      }
+    ]
+  },
+  "preconditions": [
+    "The idea includes concept, problem, target users, desired outcome, constraints, and open questions",
+    "The output directory is approved and contains no existing MVP artifacts",
+    "Production implementation and external launch receive separate explicit approval"
+  ],
+  "stages": [
+    {
+      "id": "problem-validation",
+      "type": "capability",
+      "capability": {
+        "id": "weave.discovery.problem-validation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "idea",
+          "source": "idea"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "problem-validation",
+          "source": "01-problem-validation.md"
+        }
+      ],
+      "onFailure": "Record the idea as unvalidated and stop without market claims"
+    },
+    {
+      "id": "user-research",
+      "type": "capability",
+      "capability": {
+        "id": "weave.discovery.problem-validation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "problem-validation",
+          "source": "01-problem-validation.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "user-research",
+          "source": "02-user-research.md"
+        }
+      ],
+      "onFailure": "Label personas and journeys as hypotheses and request research"
+    },
+    {
+      "id": "product-requirements",
+      "type": "capability",
+      "capability": {
+        "id": "weave.requirements.product-requirements",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "user-research",
+          "source": "02-user-research.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "product-requirements",
+          "source": "03-prd.md"
+        }
+      ],
+      "onFailure": "Stop without testable requirements"
+    },
+    {
+      "id": "mvp-scope",
+      "type": "capability",
+      "capability": {
+        "id": "weave.requirements.product-requirements",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "product-requirements",
+          "source": "03-prd.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mvp-scope",
+          "source": "04-mvp-scope.md"
+        }
+      ],
+      "onFailure": "Stop and remove unsupported scope"
+    },
+    {
+      "id": "architecture",
+      "type": "capability",
+      "capability": {
+        "id": "weave.product.mvp-architecture",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "product-requirements",
+          "source": "03-prd.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mvp-architecture",
+          "source": "05-architecture.md"
+        }
+      ],
+      "onFailure": "Stop architecture approval and record open decisions"
+    },
+    {
+      "id": "development",
+      "type": "capability",
+      "capability": {
+        "id": "weave.testing.tdd-failing-test",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "mvp-architecture",
+          "source": "05-architecture.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tdd-evidence",
+          "source": "validation.json#tdd-evidence"
+        }
+      ],
+      "onFailure": "Record intended failure or stop without production delivery"
+    },
+    {
+      "id": "testing",
+      "type": "capability",
+      "capability": {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "tdd-evidence",
+          "source": "validation.json#tdd-evidence"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "validation",
+          "source": "validation.json"
+        }
+      ],
+      "onFailure": "Preserve failure evidence and stop release"
+    },
+    {
+      "id": "release",
+      "type": "capability",
+      "capability": {
+        "id": "weave.product.release-analytics",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "validation",
+          "source": "validation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "release-plan",
+          "source": "07-release-plan.md"
+        }
+      ],
+      "onFailure": "Report release as unexecuted and stop"
+    },
+    {
+      "id": "analytics",
+      "type": "capability",
+      "capability": {
+        "id": "weave.product.release-analytics",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "release-plan",
+          "source": "07-release-plan.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "analytics-plan",
+          "source": "08-analytics-plan.md"
+        }
+      ],
+      "onFailure": "Record missing baselines and stop without metric claims"
+    },
+    {
+      "id": "approve-mvp",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "release-plan",
+          "source": "07-release-plan.md"
+        },
+        {
+          "name": "analytics-plan",
+          "source": "08-analytics-plan.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "09-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Approve MVP delivery or request changes",
+        "evidence": [
+          "Named reviewer and timestamp",
+          "Problem and MVP evidence",
+          "Test/release/analytics limitations"
+        ]
+      },
+      "onFailure": "Leave approval pending and do not infer product-market fit"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "problem-validation",
+      "action": "Record the idea as unvalidated and stop without market claims"
+    },
+    {
+      "stage": "user-research",
+      "action": "Label personas and journeys as hypotheses and request research"
+    },
+    {
+      "stage": "product-requirements",
+      "action": "Stop without testable requirements"
+    },
+    {
+      "stage": "mvp-scope",
+      "action": "Stop and remove unsupported scope"
+    },
+    {
+      "stage": "architecture",
+      "action": "Stop architecture approval and record open decisions"
+    },
+    {
+      "stage": "development",
+      "action": "Record intended failure or stop without production delivery"
+    },
+    {
+      "stage": "testing",
+      "action": "Preserve failure evidence and stop release"
+    },
+    {
+      "stage": "release",
+      "action": "Report release as unexecuted and stop"
+    },
+    {
+      "stage": "analytics",
+      "action": "Record missing baselines and stop without metric claims"
+    },
+    {
+      "stage": "approve-mvp",
+      "action": "Leave approval pending and do not infer product-market fit"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-problem-validation.md",
+      "02-user-research.md",
+      "03-prd.md",
+      "04-mvp-scope.md",
+      "05-architecture.md",
+      "06-delivery-plan.md",
+      "07-release-plan.md",
+      "08-analytics-plan.md",
+      "09-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "problem-validation",
+      "type": "object",
+      "description": "Problem hypotheses and validation plan"
+    },
+    {
+      "name": "user-research",
+      "type": "object",
+      "description": "Personas and journeys with research status"
+    },
+    {
+      "name": "product-requirements",
+      "type": "object",
+      "description": "PRD and testable acceptance criteria"
+    },
+    {
+      "name": "mvp-scope",
+      "type": "object",
+      "description": "Prioritized MVP boundaries"
+    },
+    {
+      "name": "mvp-architecture",
+      "type": "object",
+      "description": "Architecture, API, and data design"
+    },
+    {
+      "name": "release-plan",
+      "type": "object",
+      "description": "Release slices and rollback"
+    },
+    {
+      "name": "analytics-plan",
+      "type": "object",
+      "description": "Analytics events and evaluation questions"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "Approved, changes requested, or pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.discovery.problem-validation",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.requirements.product-requirements",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.product.mvp-architecture",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.product.release-analytics",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.tdd-failing-test",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.tdd-make-it-pass",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.tdd-refactor",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.quality.qa-plan",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the manual workflow procedure without generating validation metadata"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    },
+    {
+      "condition": "Production integration or credentials are unavailable",
+      "action": "Mark implementation or deployment unexecuted and do not simulate delivery"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved MVP output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use hypothetical or approved product content, avoid real user/customer data, refuse to overwrite artifacts, and make no unapproved external commitments."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All 10 stages produce durable artifacts or an explicit pending result",
+      "No AI, microservices, users, market evidence, or business baselines are invented",
+      "Incomplete ideas and existing artifacts stop without destructive writes",
+      "Validation states planning is not production delivery and approval remains pending"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering"
+    ],
+    "tags": [
+      "product",
+      "startup",
+      "mvp",
+      "workflow"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md"
+  ]
+}

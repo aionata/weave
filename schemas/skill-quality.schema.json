@@ -1,0 +1,734 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:weave:schema:skill-quality:v1",
+  "title": "WEAVE skill quality evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "skillId",
+    "skillVersion",
+    "evaluationDate",
+    "evaluator",
+    "publicDistribution",
+    "criteria",
+    "overallScore",
+    "maturity",
+    "gates",
+    "findings",
+    "environments",
+    "compatibility",
+    "regressions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "weave.skill.quality/v1"
+    },
+    "skillId": {
+      "$ref": "#/$defs/stableId"
+    },
+    "skillVersion": {
+      "$ref": "#/$defs/semver"
+    },
+    "evaluationDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "evaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "role",
+        "independent"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent": {
+          "type": "boolean"
+        }
+      }
+    },
+    "publicDistribution": {
+      "type": "boolean"
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "$ref": "#/$defs/criterion"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "correctness"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "completeness"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "clarity"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "scope-discipline"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "reusability"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "portability"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "dependency-documentation"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "security"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "output-quality"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "dimension": {
+                "const": "reproducibility"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "overallScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "maturity": {
+      "enum": [
+        "Draft",
+        "Reviewed",
+        "Validated",
+        "Verified"
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structuralValidation",
+        "requiredReviews",
+        "dependenciesResolved",
+        "safetyApproved",
+        "automatedScenarios",
+        "redistributionApproved",
+        "noBlockingFindings"
+      ],
+      "properties": {
+        "structuralValidation": {
+          "type": "boolean"
+        },
+        "requiredReviews": {
+          "type": "boolean"
+        },
+        "dependenciesResolved": {
+          "type": "boolean"
+        },
+        "safetyApproved": {
+          "type": "boolean"
+        },
+        "automatedScenarios": {
+          "type": "boolean"
+        },
+        "redistributionApproved": {
+          "type": "boolean"
+        },
+        "noBlockingFindings": {
+          "type": "boolean"
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "area",
+          "description",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "blocker",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved",
+              "accepted"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "host",
+          "hostVersion",
+          "adapterVersion",
+          "os",
+          "executedAt",
+          "scenarios",
+          "limitations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "host": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "hostVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "adapterVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "os": {
+            "type": "string",
+            "minLength": 1
+          },
+          "executedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scenarios": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "result",
+                "evidence"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "result": {
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "blocked"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "compatibility": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compatibility"
+      }
+    },
+    "regressions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "affectedVersions",
+          "failedScenario",
+          "previousMaturity",
+          "newMaturity",
+          "status",
+          "remediation"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "affectedVersions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/semver"
+            },
+            "minItems": 1
+          },
+          "failedScenario": {
+            "type": "string",
+            "minLength": 1
+          },
+          "previousMaturity": {
+            "enum": [
+              "Draft",
+              "Reviewed",
+              "Validated",
+              "Verified"
+            ]
+          },
+          "newMaturity": {
+            "enum": [
+              "Draft",
+              "Reviewed",
+              "Validated",
+              "Verified"
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "remediation": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "deprecation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deprecated",
+        "replacedBy",
+        "notice",
+        "affectedDependents"
+      ],
+      "properties": {
+        "deprecated": {
+          "type": "boolean"
+        },
+        "replacedBy": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/stableId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affectedDependents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "migrationDate": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "maturity": {
+            "enum": [
+              "Reviewed",
+              "Validated",
+              "Verified"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "overallScore": {
+            "minimum": 60
+          },
+          "evaluator": {
+            "properties": {
+              "independent": {
+                "const": true
+              }
+            }
+          },
+          "gates": {
+            "properties": {
+              "structuralValidation": {
+                "const": true
+              },
+              "requiredReviews": {
+                "const": true
+              },
+              "noBlockingFindings": {
+                "const": true
+              }
+            }
+          },
+          "criteria": {
+            "items": {
+              "properties": {
+                "score": {
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "maturity": {
+            "enum": [
+              "Validated",
+              "Verified"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "overallScore": {
+            "minimum": 75
+          },
+          "gates": {
+            "properties": {
+              "dependenciesResolved": {
+                "const": true
+              },
+              "automatedScenarios": {
+                "const": true
+              }
+            }
+          },
+          "criteria": {
+            "items": {
+              "properties": {
+                "score": {
+                  "minimum": 2
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "maturity": {
+            "const": "Verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "overallScore": {
+            "minimum": 90
+          },
+          "gates": {
+            "properties": {
+              "safetyApproved": {
+                "const": true
+              },
+              "redistributionApproved": {
+                "const": true
+              }
+            }
+          },
+          "criteria": {
+            "items": {
+              "properties": {
+                "score": {
+                  "minimum": 3
+                }
+              }
+            }
+          },
+          "environments": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "scenarios": {
+                  "items": {
+                    "properties": {
+                      "result": {
+                        "const": "passed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "publicDistribution": {
+            "const": true
+          },
+          "maturity": {
+            "enum": [
+              "Validated",
+              "Verified"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "gates": {
+            "properties": {
+              "redistributionApproved": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]+)+$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "score",
+        "evidence",
+        "findings"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "correctness",
+            "completeness",
+            "clarity",
+            "scope-discipline",
+            "reusability",
+            "portability",
+            "dependency-documentation",
+            "security",
+            "output-quality",
+            "reproducibility"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "status",
+        "hostVersions",
+        "adapterVersion",
+        "evidenceEnvironmentIds"
+      ],
+      "properties": {
+        "host": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "status": {
+          "enum": [
+            "Verified",
+            "Partial",
+            "Unsupported",
+            "Untested"
+          ]
+        },
+        "hostVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "adapterVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidenceEnvironmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "Verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "hostVersions": {
+            "minItems": 1
+          },
+          "adapterVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceEnvironmentIds": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}

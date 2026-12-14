@@ -1,0 +1,26 @@
+name: Validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: packages/validator/package-lock.json
+      - run: npm --prefix packages/validator ci
+      - run: npm --prefix packages/validator test
+      - run: npm --prefix packages/validator run build
+      - run: node packages/validator/dist/packages/registry/src/cli.js
+      - run: git diff --exit-code -- registry.json catalogs
+      - run: python3 scripts/release/validate-generated.py
+      - run: python3 industry-packs/scripts/validate-packs.py
+      - run: python3 scripts/security/scan-secrets.py
+      - run: python3 scripts/release/check-licenses.py

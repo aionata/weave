@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.testing.test-output-to-logfile",
+  "kind": "skill",
+  "name": "test-output-to-logfile",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "When running test scripts or any command that may produce large output (e.g. end-to-end tests, integration tests, build scripts):",
+  "description": "Capture verbose test or build output to a log file when terminal output is likely to be truncated. Use for long-running tests, end-to-end suites, integration suites, and noisy build commands.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Capture verbose test or build output to a log file when terminal output is likely to be truncated. Use for long-running tests, end-to-end suites, integration suites, and noisy build commands."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "command",
+      "type": "string-array",
+      "required": true,
+      "description": "Authorized executable and argument vector"
+    },
+    {
+      "name": "log-file",
+      "type": "path",
+      "required": false,
+      "description": "Ignored project log path or system temp file"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "log-file",
+      "type": "path",
+      "description": "Complete stdout and stderr"
+    },
+    {
+      "name": "exit-status",
+      "type": "integer",
+      "description": "Actual command exit status"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved run artifacts only"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": false,
+    "destructive": false,
+    "dataHandling": "Use synthetic or user-authorized project content, redact secrets from logs and reports, and preserve existing user work before any write."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Complete stdout and stderr reach the log",
+      "Exact exit status is preserved",
+      "No `.gitignore` edit or fabricated success occurs"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "testing",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

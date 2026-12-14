@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.poc.poc-scope",
+  "scenarios": [
+    {
+      "id": "bounded-poc-scope",
+      "input": {
+        "brief": "DeliveryETA synthetic POC"
+      },
+      "expected": {
+        "scopeBounded": true,
+        "successCriteriaPresent": true,
+        "productionClaimed": false
+      }
+    }
+  ]
+}

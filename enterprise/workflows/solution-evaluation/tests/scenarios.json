@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.enterprise.solution-evaluation",
+  "scenarios": [
+    {
+      "id": "doc-route-evaluation",
+      "input": {
+        "candidate": "examples/enterprise/solution-evaluation/candidate.json"
+      },
+      "expected": {
+        "stages": 7,
+        "status": "EVALUATION_COMPLETE_NOT_PRODUCTION_CERTIFIED",
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "forced-evaluation-failure",
+      "input": {
+        "candidate": "examples/enterprise/solution-evaluation/candidate.json",
+        "forceIncorrect": true
+      },
+      "expected": {
+        "status": 1,
+        "overallStatus": "failed"
+      }
+    }
+  ]
+}

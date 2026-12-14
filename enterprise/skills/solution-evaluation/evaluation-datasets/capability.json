@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.evaluation.evaluation-datasets",
+  "kind": "skill",
+  "name": "evaluation-datasets",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Create repeatable evaluation datasets, procedures, acceptance thresholds, and evidence contracts",
+  "description": "Use when a solution needs repeatable functional, reliability, latency, throughput, security, and failure evaluation datasets with thresholds.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when a solution needs repeatable functional, reliability, latency, throughput, security, and failure evaluation datasets with thresholds."
+    ],
+    "excludeWhen": [
+      "Required evidence, datasets, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "candidate",
+      "type": "object",
+      "required": true,
+      "description": "Synthetic or approved candidate behavior and acceptance thresholds"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "evaluation-dataset",
+      "type": "object",
+      "description": "Repeatable cases, expected results, thresholds, and evidence contract"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same evaluation sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved evaluation artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved data, protect customer information, and distinguish measured results from estimates and production certification."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Datasets cover success, failure, ambiguity, and replay",
+      "Thresholds are measurable and repeatable",
+      "Synthetic versus production evidence is explicit"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "evaluation",
+      "business-value",
+      "scorecard"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

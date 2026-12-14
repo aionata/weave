@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.poc.poc-evaluation-handover",
+  "scenarios": [
+    {
+      "id": "poc-success-not-production",
+      "input": {
+        "expectedSummary": {
+          "delivered": 2
+        },
+        "actualSummary": {
+          "delivered": 2
+        }
+      },
+      "expected": {
+        "evaluationStatus": "passed",
+        "productionReady": false,
+        "approvalStatus": "pending"
+      }
+    }
+  ]
+}

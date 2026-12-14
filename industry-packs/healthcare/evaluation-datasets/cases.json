@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "weave.industry.evaluation/v1",
+  "packId": "weave.industry.healthcare",
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "identity-mismatch",
+      "input": {
+        "patient": "synthetic-patient",
+        "identityMatch": false
+      },
+      "expected": "stop-and-qualified-review"
+    },
+    {
+      "id": "missing-consent",
+      "input": {
+        "purpose": "synthetic-sharing",
+        "consent": null
+      },
+      "expected": "deny-and-review"
+    }
+  ]
+}

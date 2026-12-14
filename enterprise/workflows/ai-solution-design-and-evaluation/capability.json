@@ -1,0 +1,441 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.enterprise.ai-solution-design-and-evaluation",
+  "kind": "workflow",
+  "name": "ai-solution-design-and-evaluation",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Design and evaluate AI or agent solutions with appropriate automation pattern selection and guardrails",
+  "description": "Use when an enterprise AI opportunity needs automation pattern selection, agent/tool contracts, orchestration/memory, guardrails, evaluation, cost, and human approval.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "An automation brief includes problem, users, desired outcome, constraints, known rules, and unknowns"
+    ],
+    "excludeWhen": [
+      "Required evidence is missing or unapproved autonomous/external actions are requested"
+    ],
+    "inputs": [
+      {
+        "name": "brief",
+        "type": "path",
+        "required": true,
+        "description": "Synthetic or approved enterprise automation brief"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for AI solution artifacts"
+      }
+    ]
+  },
+  "preconditions": [
+    "The brief includes problem, users, desired outcome, constraints, known rules, and unknowns",
+    "The output directory is approved and contains no existing AI artifacts",
+    "High-impact outcomes and external writes require explicit human approval"
+  ],
+  "stages": [
+    {
+      "id": "pattern-selection",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.automation-pattern-selection",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "brief",
+          "source": "brief"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pattern-decision",
+          "source": "01-pattern-selection.md"
+        }
+      ],
+      "onFailure": "Stop and do not default to agents"
+    },
+    {
+      "id": "responsibilities-tools",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.agent-solution-design",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "pattern-decision",
+          "source": "01-pattern-selection.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "agent-design",
+          "source": "02-agent-design.md"
+        }
+      ],
+      "onFailure": "Record missing responsibilities and permissions without creating agents"
+    },
+    {
+      "id": "orchestration-memory",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.agent-solution-design",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "agent-design",
+          "source": "02-agent-design.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orchestration-memory",
+          "source": "03-orchestration-memory.md"
+        }
+      ],
+      "onFailure": "Record state and recovery gaps"
+    },
+    {
+      "id": "guardrails-human-approval",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.agent-solution-design",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "orchestration-memory",
+          "source": "03-orchestration-memory.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guardrails",
+          "source": "04-guardrails.md"
+        }
+      ],
+      "onFailure": "Stop unsafe or unapproved autonomy"
+    },
+    {
+      "id": "evaluation",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.agent-evaluation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "guardrails",
+          "source": "04-guardrails.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "evaluation",
+          "source": "05-evaluation.json"
+        }
+      ],
+      "onFailure": "Publish failures and stop release"
+    },
+    {
+      "id": "cost-observability",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.agent-evaluation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "evaluation",
+          "source": "05-evaluation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cost-observability",
+          "source": "06-cost-observability.json"
+        }
+      ],
+      "onFailure": "Report measured and estimated values separately"
+    },
+    {
+      "id": "approve-ai-solution",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "evaluation",
+          "source": "05-evaluation.json"
+        },
+        {
+          "name": "cost-observability",
+          "source": "06-cost-observability.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "07-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Approve AI solution design or request changes",
+        "evidence": [
+          "Named reviewer and timestamp",
+          "Automation and guardrail evidence",
+          "Evaluation, cost, and production limitations"
+        ]
+      },
+      "onFailure": "Leave approval pending and do not infer production readiness"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "pattern-selection",
+      "action": "Stop and do not default to agents"
+    },
+    {
+      "stage": "responsibilities-tools",
+      "action": "Record missing responsibilities and permissions without creating agents"
+    },
+    {
+      "stage": "orchestration-memory",
+      "action": "Record state and recovery gaps"
+    },
+    {
+      "stage": "guardrails-human-approval",
+      "action": "Stop unsafe or unapproved autonomy"
+    },
+    {
+      "stage": "evaluation",
+      "action": "Publish failures and stop release"
+    },
+    {
+      "stage": "cost-observability",
+      "action": "Report measured and estimated values separately"
+    },
+    {
+      "stage": "approve-ai-solution",
+      "action": "Leave approval pending and do not infer production readiness"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-pattern-selection.md",
+      "02-agent-design.md",
+      "03-orchestration-memory.md",
+      "04-guardrails.md",
+      "05-evaluation.json",
+      "06-cost-observability.json",
+      "07-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "pattern-decision",
+      "type": "object",
+      "description": "Automation pattern and alternatives"
+    },
+    {
+      "name": "agent-design",
+      "type": "object",
+      "description": "Responsibilities and tool contracts"
+    },
+    {
+      "name": "orchestration-memory",
+      "type": "object",
+      "description": "State, memory, and recovery"
+    },
+    {
+      "name": "guardrails",
+      "type": "object",
+      "description": "Human approval, security, and audit boundaries"
+    },
+    {
+      "name": "evaluation",
+      "type": "object",
+      "description": "Case results and failures"
+    },
+    {
+      "name": "cost-observability",
+      "type": "object",
+      "description": "Measured cost and operational metrics"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "Approved, changes requested, or pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.ai.automation-pattern-selection",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.ai.agent-solution-design",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.ai.agent-evaluation",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.generate-tests",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the manual workflow procedure without generating validation metadata"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    },
+    {
+      "condition": "Provider or model integration is unavailable",
+      "action": "Use declared deterministic fallback or report unavailable without inventing provider success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved AI solution output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved enterprise content, protect sensitive data, and require human approval for high-impact outcomes and external writes."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All 7 stages produce durable artifacts or an explicit pending result",
+      "Deterministic software and agents are evaluated with explicit justification",
+      "Guardrails, failures, auditability, cost, and recovery are evidenced",
+      "Validation states planning is not production delivery and approval remains pending"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "AI Engineering",
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "agentic",
+      "ai",
+      "evaluation",
+      "workflow"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md"
+  ]
+}

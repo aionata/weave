@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.enterprise.solution-evaluation",
+  "kind": "workflow",
+  "name": "solution-evaluation",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Evaluate solution correctness, reliability, security, cost, and business value with explicit evidence labels",
+  "description": "Use when a solution needs repeatable evaluation, acceptance thresholds, security/auditability, cost, business outcomes, ROI/TCO, and approval evidence.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "A candidate includes dataset, thresholds, reliability, security, and business assumptions"
+    ],
+    "excludeWhen": [
+      "Required evidence is missing or production certification is requested without production tests"
+    ],
+    "inputs": [
+      {
+        "name": "candidate",
+        "type": "path",
+        "required": true,
+        "description": "Synthetic or approved solution candidate"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for evaluation artifacts"
+      }
+    ]
+  },
+  "preconditions": [
+    "The candidate includes dataset, thresholds, reliability, security, and business assumptions",
+    "The output directory is approved and contains no existing evaluation artifacts",
+    "Measured and estimated evidence labels are preserved"
+  ],
+  "stages": [
+    {
+      "id": "dataset-thresholds",
+      "type": "capability",
+      "capability": {
+        "id": "weave.evaluation.evaluation-datasets",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "candidate",
+          "source": "candidate"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dataset",
+          "source": "01-dataset.json"
+        }
+      ],
+      "onFailure": "Stop without measurable cases and thresholds"
+    },
+    {
+      "id": "functional-reliability",
+      "type": "capability",
+      "capability": {
+        "id": "weave.evaluation.solution-scorecard",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "dataset",
+          "source": "01-dataset.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "functional-reliability",
+          "source": "02-functional-reliability.json"
+        }
+      ],
+      "onFailure": "Publish failed thresholds and stop success claims"
+    },
+    {
+      "id": "security-auditability",
+      "type": "capability",
+      "capability": {
+        "id": "weave.evaluation.solution-scorecard",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "functional-reliability",
+          "source": "02-functional-reliability.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "security-auditability",
+          "source": "03-security-auditability.json"
+        }
+      ],
+      "onFailure": "Stop without security or escalation evidence"
+    },
+    {
+      "id": "cost-outcomes",
+      "type": "capability",
+      "capability": {
+        "id": "weave.evaluation.solution-scorecard",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "security-auditability",
+          "source": "03-security-auditability.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cost-outcomes",
+          "source": "04-cost-outcomes.json"
+        }
+      ],
+      "onFailure": "Report measured and unmeasured outcomes separately"
+    },
+    {
+      "id": "business-value",
+      "type": "capability",
+      "capability": {
+        "id": "weave.evaluation.business-value-analysis",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "cost-outcomes",
+          "source": "04-cost-outcomes.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "business-value",
+          "source": "05-business-value.json"
+        }
+      ],
+      "onFailure": "Stop without invented ROI or TCO inputs"
+    },
+    {
+      "id": "evaluation-report",
+      "type": "capability",
+      "capability": {
+        "id": "weave.evaluation.solution-scorecard",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "business-value",
+          "source": "05-business-value.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "evaluation-report",
+          "source": "06-evaluation-report.md"
+        }
+      ],
+      "onFailure": "Publish incomplete evidence and recommendations"
+    },
+    {
+      "id": "approve-evaluation",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "evaluation-report",
+          "source": "06-evaluation-report.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "07-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Accept evaluation evidence or request changes",
+        "evidence": [
+          "Named reviewer and timestamp",
+          "Measured execution and failed thresholds",
+          "Estimated business inputs and production limitations"
+        ]
+      },
+      "onFailure": "Leave approval pending and do not infer production certification"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "dataset-thresholds",
+      "action": "Stop without measurable cases and thresholds"
+    },
+    {
+      "stage": "functional-reliability",
+      "action": "Publish failed thresholds and stop success claims"
+    },
+    {
+      "stage": "security-auditability",
+      "action": "Stop without security or escalation evidence"
+    },
+    {
+      "stage": "cost-outcomes",
+      "action": "Report measured and unmeasured outcomes separately"
+    },
+    {
+      "stage": "business-value",
+      "action": "Stop without invented ROI or TCO inputs"
+    },
+    {
+      "stage": "evaluation-report",
+      "action": "Publish incomplete evidence and recommendations"
+    },
+    {
+      "stage": "approve-evaluation",
+      "action": "Leave approval pending and do not infer production certification"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-dataset.json",
+      "02-functional-reliability.json",
+      "03-security-auditability.json",
+      "04-cost-outcomes.json",
+      "05-business-value.json",
+      "06-evaluation-report.md",
+      "07-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "dataset",
+      "type": "object",
+      "description": "Repeatable cases and thresholds"
+    },
+    {
+      "name": "functional-reliability",
+      "type": "object",
+      "description": "Measured correctness, latency, throughput, and failures"
+    },
+    {
+      "name": "security-auditability",
+      "type": "object",
+      "description": "Security, audit, and escalation evidence"
+    },
+    {
+      "name": "cost-outcomes",
+      "type": "object",
+      "description": "Measured cost and unmeasured outcomes"
+    },
+    {
+      "name": "business-value",
+      "type": "object",
+      "description": "Estimated TCO, savings, and build-versus-buy recommendation"
+    },
+    {
+      "name": "evaluation-report",
+      "type": "object",
+      "description": "Evidence and recommendations"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "Accepted, changes requested, or pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.evaluation.evaluation-datasets",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.evaluation.solution-scorecard",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.evaluation.business-value-analysis",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.generate-tests",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the manual workflow procedure without generating validation metadata"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved evaluation output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved data, protect customer information, and distinguish measured results from estimates and production certification."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All 7 stages produce durable artifacts or an explicit pending result",
+      "Correctness, latency, throughput, security, and escalation are measured or explicitly unavailable",
+      "Estimated business inputs are not presented as measured ROI",
+      "Validation states evaluation is not production certification and approval remains pending"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "evaluation",
+      "business-value",
+      "workflow"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md"
+  ]
+}

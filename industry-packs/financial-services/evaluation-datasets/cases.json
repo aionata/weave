@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "weave.industry.evaluation/v1",
+  "packId": "weave.industry.financial-services",
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "duplicate-payment",
+      "input": {
+        "payment": "synthetic-1",
+        "idempotencyKey": "same"
+      },
+      "expected": "single-posting"
+    },
+    {
+      "id": "review-required",
+      "input": {
+        "risk": "ambiguous",
+        "synthetic": true
+      },
+      "expected": "authorized-human-review"
+    }
+  ]
+}

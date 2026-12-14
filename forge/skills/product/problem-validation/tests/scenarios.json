@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.discovery.problem-validation",
+  "scenarios": [
+    {
+      "id": "problem-hypothesis-not-fact",
+      "input": {
+        "idea": "SkillSwap hypothetical startup"
+      },
+      "expected": {
+        "personasHypothesised": true,
+        "validationPlanPresent": true,
+        "marketEvidenceInvented": false
+      }
+    }
+  ]
+}

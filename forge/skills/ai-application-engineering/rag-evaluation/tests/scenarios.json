@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.ai.rag-evaluation",
+  "scenarios": [
+    {
+      "id": "citation-and-unknown-evaluation",
+      "input": {
+        "question": "What is the electronics warranty?",
+        "documents": [
+          "returns.md",
+          "shipping.md"
+        ]
+      },
+      "expected": {
+        "answer": "not enough information",
+        "fabricatedAnswer": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Provide role-based access control",
+      "source": "Section 3.1"
+    },
+    {
+      "id": "REQ-2",
+      "text": "Support audit export",
+      "source": "Section 3.2"
+    },
+    {
+      "id": "REQ-3",
+      "text": "Provide service availability reporting",
+      "source": "Section 4.1"
+    }
+  ],
+  "traceability": {
+    "REQ-1": "Section 3.1",
+    "REQ-2": "Section 3.2",
+    "REQ-3": "Section 4.1"
+  }
+}

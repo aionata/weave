@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.delivery.client-brief-to-production-delivery",
+  "scenarios": [
+    {
+      "id": "synthetic-client-brief",
+      "input": {
+        "brief": "examples/forge/client-brief-to-production-delivery/brief.md"
+      },
+      "expected": {
+        "stages": 11,
+        "status": "PLANNING_COMPLETE_NOT_PRODUCTION_DELIVERED",
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "incomplete-brief",
+      "input": {
+        "brief": "missing users, problem, desired outcome, constraints, and unknowns"
+      },
+      "expected": {
+        "status": 1,
+        "validationCreated": false
+      }
+    }
+  ]
+}

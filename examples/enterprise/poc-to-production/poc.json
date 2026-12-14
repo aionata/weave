@@ -1,0 +1,21 @@
+{
+  "name": "DocRoute synthetic POC",
+  "synthetic": true,
+  "poc": {"demoPassed": true, "integrations": "mocked", "data": "synthetic"},
+  "controls": {
+    "authentication": "OIDC design",
+    "authorization": "role-based policy",
+    "encryption": "TLS and encrypted storage design",
+    "capacityTargetPerSecond": 100,
+    "deploymentStrategy": "rolling",
+    "dashboards": ["request latency", "error rate"],
+    "alerts": ["error budget", "queue depth"],
+    "owner": "Synthetic operations team",
+    "onCall": "Synthetic escalation rota"
+  },
+  "evidence": {
+    "loadTest": {"executed": false, "report": null},
+    "rollbackTest": {"executed": false, "report": null},
+    "securityReview": {"executed": false, "report": null}
+  }
+}

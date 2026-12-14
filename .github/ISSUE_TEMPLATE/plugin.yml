@@ -1,0 +1,10 @@
+name: Plugin proposal
+description: Propose a generated host plugin or composition change
+title: "[Plugin]: "
+labels: [plugin, needs-review]
+body:
+  - {type: textarea, id: purpose, attributes: {label: Purpose, scope, selected capabilities, and examples}, validations: {required: true}}
+  - {type: textarea, id: dependencies, attributes: {label: Dependencies, versions, permissions, and fallbacks}, validations: {required: true}}
+  - {type: textarea, id: tests, attributes: {label: Generation, installation, update, removal, and recovery tests}, validations: {required: true}}
+  - {type: textarea, id: compatibility, attributes: {label: Host versions, execution evidence, and limitations}, validations: {required: true}}
+  - {type: checkboxes, id: ownership, options: [{label: I confirm licensing, ownership, provenance, and confidentiality details are supplied, required: true}]}

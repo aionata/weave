@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.testing.command-output-log",
+  "kind": "skill",
+  "name": "command-output-log",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Capture complete command output while preserving the actual exit status",
+  "description": "Use when running a test, build, or other command whose output may be truncated, and you need the complete log and actual exit status.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "A test, build, integration, or other command may produce more output than the terminal can usefully show",
+      "A failing command needs its complete stdout and stderr preserved for diagnosis"
+    ],
+    "excludeWhen": [
+      "The command has unreviewed destructive or externally visible side effects",
+      "The user only wants an explanation and does not authorize executing the command"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "command",
+      "type": "string-array",
+      "required": true,
+      "description": "The executable and argument vector to run without shell interpolation"
+    },
+    {
+      "name": "log-file",
+      "type": "path",
+      "required": false,
+      "description": "An existing ignored project log path or a file in the system temp directory",
+      "default": "System temp directory"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "log-file",
+      "type": "path",
+      "description": "The file containing complete stdout and stderr"
+    },
+    {
+      "name": "exit-status",
+      "type": "integer",
+      "description": "The actual status returned by the command"
+    },
+    {
+      "name": "output-summary",
+      "type": "string",
+      "description": "A truthful summary with the log path, status, and relevant failure excerpt"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report that a compatible shell is unavailable"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "optional"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation is unavailable",
+      "action": "Run every step in the main session without changing the status or output contract"
+    },
+    {
+      "condition": "No ignored project log directory exists",
+      "action": "Write to the system temp directory and do not edit .gitignore merely to hold the log"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "User-selected log file or system temp directory"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": false,
+    "destructive": false,
+    "dataHandling": "Logs may contain sensitive output. Inspect before sharing, redact secret values, and never print credentials into the log or report."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [
+    "references/output-contract.md"
+  ],
+  "scripts": [],
+  "examples": [
+    "examples/basic.md"
+  ],
+  "validation": {
+    "criteria": [
+      "A failing command preserves its exact exit status and complete stdout/stderr in the log",
+      "A successful command reports its actual zero status without inventing a failure",
+      "No repository files are created outside the selected log path and .gitignore is not edited"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "testing",
+      "logs",
+      "exit-status"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

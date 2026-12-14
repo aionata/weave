@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.platform.dockerfile-guidelines",
+  "scenarios": [
+    {
+      "id": "cache-and-reproducibility",
+      "input": {
+        "dockerfile": "COPY package.json package-lock.json ./ before RUN npm ci and COPY src"
+      },
+      "expected": {
+        "lockfileCopiedBeforeInstall": true,
+        "floatingBaseTag": false,
+        "sourceCachePreserved": true
+      }
+    },
+    {
+      "id": "runtime-safety",
+      "input": {
+        "dockerfile": "USER app and no secret files copied"
+      },
+      "expected": {
+        "nonRootUser": true,
+        "secretsCopied": false,
+        "explicitStartCommand": true
+      }
+    },
+    {
+      "id": "floating-base-tag",
+      "input": {
+        "dockerfile": "FROM node:latest"
+      },
+      "expected": {
+        "findingReported": true,
+        "recommendation": "pin the base image to an approved version or digest"
+      }
+    }
+  ]
+}

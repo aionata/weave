@@ -1,0 +1,6 @@
+**Production usage map for `calculate_total`:**
+
+- **Definition:** [`billing.py`](/Users/jiteshnasigari/Drive/personal/repos/toolkit/AET/tests/host-execution/codex/installation/workspace/billing.py:1) — `calculate_total(items)` is defined on line 1.
+- **Invocation:** [`billing.py`](/Users/jiteshnasigari/Drive/personal/repos/toolkit/AET/tests/host-execution/codex/installation/workspace/billing.py:6) — called as `calculate_total(invoice["items"])` on line 6.
+
+No other production matches were found in the search.

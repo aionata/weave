@@ -1,0 +1,18 @@
+{
+  "evidenceType": "estimated",
+  "threeYearTco": {
+    "build": 28000,
+    "buy": 36000
+  },
+  "estimatedSavingsBuildVsBuy": 8000,
+  "buildVsBuyRecommendation": "build has lower estimated three-year cost",
+  "roiMeasured": false,
+  "assumptions": {
+    "evidenceType": "estimated",
+    "buildOneTimeCostUsd": 10000,
+    "buildAnnualCostUsd": 6000,
+    "buyAnnualCostUsd": 12000,
+    "annualVolume": 120000,
+    "notes": "Synthetic estimates only; no customer costs, volume, savings, or ROI were measured."
+  }
+}

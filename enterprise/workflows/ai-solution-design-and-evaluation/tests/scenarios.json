@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.enterprise.ai-solution-design-and-evaluation",
+  "scenarios": [
+    {
+      "id": "deterministic-doc-route",
+      "input": {
+        "brief": "examples/enterprise/ai-solution-design-and-evaluation/brief.md"
+      },
+      "expected": {
+        "stages": 7,
+        "status": "AI_SOLUTION_DESIGN_COMPLETE_NOT_PRODUCTION_DELIVERED",
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "forced-evaluation-failure",
+      "input": {
+        "brief": "examples/enterprise/ai-solution-design-and-evaluation/brief.md",
+        "forceIncorrect": true
+      },
+      "expected": {
+        "status": 1,
+        "overallStatus": "failed"
+      }
+    }
+  ]
+}

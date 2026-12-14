@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.poc.poc-scope",
+  "kind": "skill",
+  "name": "poc-scope",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Define POC scope, exclusions, success criteria, evaluation thresholds, and production boundaries",
+  "description": "Use when a proof of concept needs bounded scope, exclusions, measurable success criteria, and explicit production-readiness limits.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when a proof of concept needs bounded scope, exclusions, measurable success criteria, and explicit production-readiness limits."
+    ],
+    "excludeWhen": [
+      "Required scope, evidence, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "poc-brief",
+      "type": "object",
+      "required": true,
+      "description": "Problem, users, desired outcome, constraints, success criteria, and unknowns"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "poc-scope",
+      "type": "object",
+      "description": "Scope, exclusions, success criteria, and production boundaries"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "External provider is unavailable",
+      "action": "Use the declared mock and label provider behavior unverified"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved POC changes and evaluation artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved data, label mocked integrations, protect customer information, and never infer production readiness from POC success."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Scope and exclusions are explicit",
+      "Success criteria require measurable evidence",
+      "Production readiness is outside the POC claim"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "poc",
+      "evaluation",
+      "handover"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

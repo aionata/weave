@@ -1,0 +1,17 @@
+{
+  "securityControls": {
+    "authentication": "OIDC design",
+    "authorization": "role-based policy",
+    "encryption": "TLS and encrypted storage design"
+  },
+  "capacityTargetPerSecond": 100,
+  "securityReview": {
+    "executed": false,
+    "report": null
+  },
+  "loadTest": {
+    "executed": false,
+    "report": null
+  },
+  "certified": false
+}

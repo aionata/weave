@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "weave.integration/v1",
+  "id": "weave.integration.microsoft-graph-connector",
+  "kind": "integration",
+  "name": "microsoft-graph-connector",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Read-only Microsoft Graph connector for profiles, messages, safe pagination, and contract tests",
+  "description": "Use when an enterprise solution needs read-only Microsoft Graph profile or message access with OAuth bearer injection, bounded retries, and origin-restricted pagination.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "provider": {
+    "name": "Microsoft Graph",
+    "category": "microsoft-365-api",
+    "vendorNeutral": false
+  },
+  "operations": [
+    {
+      "id": "graph.users.get",
+      "description": "Read the current user profile with selected fields",
+      "required": true,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Synthetic or approved read request parameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual Graph response or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Credentials or Microsoft Graph are unavailable",
+          "action": "Report the operation unavailable; fake transport is contract-test evidence only"
+        }
+      ]
+    },
+    {
+      "id": "graph.messages.list",
+      "description": "Read a bounded page of current-user messages",
+      "required": false,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Synthetic or approved read request parameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual Graph response or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Credentials or Microsoft Graph are unavailable",
+          "action": "Report the operation unavailable; fake transport is contract-test evidence only"
+        }
+      ]
+    },
+    {
+      "id": "graph.pagination.follow",
+      "description": "Follow bounded same-origin @odata.nextLink collection pages",
+      "required": false,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Synthetic or approved read request parameters"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual Graph response or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Credentials or Microsoft Graph are unavailable",
+          "action": "Report the operation unavailable; fake transport is contract-test evidence only"
+        }
+      ]
+    }
+  ],
+  "authentication": {
+    "type": "oauth2",
+    "credentialNames": [
+      "MICROSOFT_GRAPH_ACCESS_TOKEN"
+    ],
+    "scopes": [
+      "User.Read",
+      "Mail.Read"
+    ]
+  },
+  "configuration": {
+    "defaultBaseUrl": "https://graph.microsoft.com/v1.0",
+    "baseUrlEnv": "MICROSOFT_GRAPH_BASE_URL",
+    "accessTokenEnv": "MICROSOFT_GRAPH_ACCESS_TOKEN",
+    "timeoutSeconds": 30,
+    "maxPages": 10,
+    "retry": {
+      "maxAttempts": 3,
+      "idempotentOnly": true,
+      "backoff": "exponential"
+    },
+    "writesImplemented": false
+  },
+  "permissions": {
+    "read": [
+      "User.Read",
+      "Mail.Read"
+    ],
+    "write": [],
+    "externalWrites": "none"
+  },
+  "failureModes": [
+    {
+      "condition": "Missing or invalid OAuth token",
+      "action": "Stop without a live request or simulated provider data"
+    },
+    {
+      "condition": "429 or transient 5xx",
+      "action": "Retry only idempotent reads with bounded exponential backoff"
+    },
+    {
+      "condition": "Collection page is malformed",
+      "action": "Stop and report the invalid response contract"
+    },
+    {
+      "condition": "nextLink changes origin/API version or repeats",
+      "action": "Refuse the link before sending credentials and report unsafe or cyclic pagination"
+    }
+  ],
+  "security": {
+    "dataClassification": "Profiles and mail metadata can contain personal or confidential organizational information",
+    "tlsRequired": true,
+    "redaction": [
+      "OAuth bearer tokens",
+      "message subjects and bodies",
+      "personal profile fields"
+    ],
+    "auditRequirements": [
+      "Record operation, status, retry count and page count without access tokens",
+      "Do not log message content or unnecessary profile fields"
+    ]
+  },
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.integration.rest-connector",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the documented provider-neutral operations through another reviewed implementation"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "optional"
+  },
+  "fallbacks": [
+    {
+      "condition": "Microsoft Graph or credentials are unavailable",
+      "action": "Use fake transport for deterministic contract tests and report live behavior unverified"
+    }
+  ],
+  "safety": {
+    "writeScopes": [],
+    "externalWrites": "none",
+    "approvalRequired": false,
+    "destructive": false,
+    "dataHandling": "Use least-privilege read scopes, synthetic fixtures, and redacted logs. Never expose tokens or follow cross-origin pagination links."
+  },
+  "definition": {
+    "entrypoint": "INTEGRATION.md",
+    "requiredSections": [
+      "Provider",
+      "Required capabilities",
+      "Authentication",
+      "Configuration",
+      "Permissions",
+      "Tool operations",
+      "Failure modes",
+      "Security considerations",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "Profile and message requests are GET-only with injected bearer authentication",
+      "Retries are bounded and idempotent-only",
+      "Pagination is bounded, cycle-safe, and restricted to the configured Graph origin/version",
+      "No live provider call is claimed from fake-transport tests"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "integration",
+      "microsoft-graph",
+      "microsoft-365",
+      "rest",
+      "oauth"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.design.design-patterns",
+  "kind": "skill",
+  "name": "design-patterns",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Use this skill to apply design patterns pragmatically or to document a reusable pattern for future agents and engineers.",
+  "description": "Consult or update the software design pattern catalog. Use when implementing or refactoring code may benefit from a known design pattern, when documenting a reusable pattern, or when the user asks about design patterns.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Consult or update the software design pattern catalog. Use when implementing or refactoring code may benefit from a known design pattern, when documenting a reusable pattern, or when the user asks about design patterns."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "design-problem",
+      "type": "object",
+      "required": true,
+      "description": "Problem forces, constraints, and existing design conventions"
+    },
+    {
+      "name": "pattern-entry",
+      "type": "object",
+      "required": false,
+      "description": "Reusable pattern knowledge to document when requested"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pattern-decision",
+      "type": "object",
+      "description": "Justified pattern choice or simplest-design recommendation with tradeoffs"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved pattern documentation and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved project examples and avoid presenting catalog guidance as architecture policy."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [
+    "references/design-pattern-catalog.md",
+    "references/patterns/behavioral/chain-of-responsibility.md",
+    "references/patterns/behavioral/command.md",
+    "references/patterns/behavioral/interpreter.md",
+    "references/patterns/behavioral/iterator.md",
+    "references/patterns/behavioral/mediator.md",
+    "references/patterns/behavioral/memento.md",
+    "references/patterns/behavioral/observer.md",
+    "references/patterns/behavioral/state.md",
+    "references/patterns/behavioral/strategy.md",
+    "references/patterns/behavioral/template-method.md",
+    "references/patterns/behavioral/visitor.md",
+    "references/patterns/creational/abstract-factory.md",
+    "references/patterns/creational/builder.md",
+    "references/patterns/creational/factory-method.md",
+    "references/patterns/creational/prototype.md",
+    "references/patterns/creational/singleton.md",
+    "references/patterns/structural/adapter.md",
+    "references/patterns/structural/bridge.md",
+    "references/patterns/structural/composite.md",
+    "references/patterns/structural/decorator.md",
+    "references/patterns/structural/facade.md",
+    "references/patterns/structural/flyweight.md",
+    "references/patterns/structural/proxy.md",
+    "references/templates/pattern-entry-template.md"
+  ],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Pattern decisions name problem forces and tradeoffs",
+      "Simplest design is considered before catalog selection",
+      "New entries follow the existing catalog structure and reuse project references"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "design",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "product": "WEAVE",
+  "hostVersion": "2.10.0",
+  "adapterVersion": "0.1.0",
+  "capabilityId": "weave.design.find-usage",
+  "model": "kimi-code/k3.1-pro",
+  "exitCode": 0,
+  "timedOut": false,
+  "durationSeconds": 12.594,
+  "log": "tests/host-execution/kimi-code/logs/weave-find-usage.jsonl"
+}

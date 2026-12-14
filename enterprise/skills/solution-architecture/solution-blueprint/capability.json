@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.architecture.solution-blueprint",
+  "kind": "skill",
+  "name": "solution-blueprint",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Design system context, HLD/LLD, APIs, events, data flows, security, and deployment architecture",
+  "description": "Use when enterprise requirements need a complete solution blueprint with components, integration contracts, data flows, security boundaries, and deployment architecture.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when enterprise requirements need a complete solution blueprint with components, integration contracts, data flows, security boundaries, and deployment architecture."
+    ],
+    "excludeWhen": [
+      "Required facts, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "requirements-feasibility",
+      "type": "object",
+      "required": true,
+      "description": "Requirements, NFRs, constraints, and open technical decisions"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "solution-blueprint",
+      "type": "object",
+      "description": "System context, HLD/LLD, components, APIs/events, security, and deployment architecture"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved solution artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved customer content, protect confidential information, and never invent customer infrastructure, capabilities, or metrics."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "System context and HLD/LLD are complete",
+      "API/event contracts and failure behavior are explicit",
+      "Security and deployment boundaries preserve unknown decisions"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "enterprise",
+      "discovery",
+      "architecture"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

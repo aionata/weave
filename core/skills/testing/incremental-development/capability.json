@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.testing.incremental-development",
+  "kind": "skill",
+  "name": "incremental-development",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "When creating multiple similar files or implementing multiple similar features, keep each unit small enough to verify before copying the pattern elsewhere.",
+  "description": "Work incrementally when creating repeated files, tests, classes, or configurations. Use to avoid duplicating the same mistake across a batch of similar changes.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Work incrementally when creating repeated files, tests, classes, or configurations. Use to avoid duplicating the same mistake across a batch of similar changes."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "pattern",
+      "type": "string",
+      "required": true,
+      "description": "The repeated change pattern"
+    },
+    {
+      "name": "representative-change",
+      "type": "object",
+      "required": true,
+      "description": "One bounded instance used to validate the pattern"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "validation-evidence",
+      "type": "object",
+      "description": "Representative test result and decision about repeating the pattern"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved project changes and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or user-authorized project content, redact secrets from logs and reports, and preserve existing user work before any write."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "A representative instance is validated before repetition",
+      "Failure prevents pattern rollout",
+      "Each repeated group receives relevant verification"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "testing",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

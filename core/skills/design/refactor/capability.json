@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.design.refactor",
+  "kind": "skill",
+  "name": "refactor",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Apply systematic refactoring techniques from Martin Fowler's catalog when improving code structure.",
+  "description": "Apply Martin Fowler's refactoring techniques. Use when refactoring code, identifying code smells, or improving code structure.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Apply Martin Fowler's refactoring techniques. Use when refactoring code, identifying code smells, or improving code structure."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "code-smell",
+      "type": "object",
+      "required": true,
+      "description": "Concrete smell and surrounding implementation"
+    },
+    {
+      "name": "behavior-tests",
+      "type": "object",
+      "required": true,
+      "description": "Existing tests or characterization evidence"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "refactored-code",
+      "type": "object",
+      "description": "Selected technique, simplified code, and behavior-preserving test evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved behavior-preserving changes and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Preserve existing behavior and user work. Do not hide unrelated feature changes inside refactoring."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [
+    "references/refactoring-catalog.md"
+  ],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Technique is justified by a concrete smell",
+      "Public behavior remains unchanged",
+      "The same tests run before and after with equivalent results"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "design",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

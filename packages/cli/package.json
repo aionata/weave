@@ -1,0 +1,16 @@
+{
+  "name": "weave-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "weave": "bin/weave.js"
+  },
+  "scripts": {
+    "build": "npm --prefix ../validator run build",
+    "test": "npm --prefix ../validator test"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

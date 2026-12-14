@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "weave.integration.scenarios/v1",
+  "integrationId": "weave.security.snyk",
+  "scenarios": [
+    {
+      "id": "authenticated-operation",
+      "operation": "dependencies.test",
+      "input": {
+        "authenticated": true,
+        "request": "synthetic request"
+      },
+      "expected": {
+        "result": "actual fake-provider result"
+      }
+    },
+    {
+      "id": "missing-authentication",
+      "operation": "dependencies.test",
+      "input": {
+        "authenticated": false
+      },
+      "expected": {
+        "calledProvider": false,
+        "result": "explicit-unavailable"
+      }
+    }
+  ]
+}

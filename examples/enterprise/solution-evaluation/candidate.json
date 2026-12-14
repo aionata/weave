@@ -1,0 +1,36 @@
+{
+  "name": "DocRoute",
+  "synthetic": true,
+  "dataset": {
+    "cases": [
+      {"id": "high-value", "input": {"supplier": "ACME", "amount": 12000}, "expected": "finance-review"},
+      {"id": "standard", "input": {"supplier": "OTHER", "amount": 500}, "expected": "standard"},
+      {"id": "ambiguous", "input": {"supplier": null, "amount": null}, "expected": "manual-triage"}
+    ]
+  },
+  "thresholds": {
+    "correctness": 1.0,
+    "latencyP95Milliseconds": 200,
+    "throughputPerSecond": 10,
+    "maximumFailureRate": 0
+  },
+  "reliability": {
+    "idempotentReplay": true,
+    "deadLetterVisible": true,
+    "humanEscalation": true
+  },
+  "security": {
+    "authenticationRequired": true,
+    "piiRedacted": true,
+    "auditEvents": true,
+    "humanEscalation": true
+  },
+  "businessAssumptions": {
+    "evidenceType": "estimated",
+    "buildOneTimeCostUsd": 10000,
+    "buildAnnualCostUsd": 6000,
+    "buyAnnualCostUsd": 12000,
+    "annualVolume": 120000,
+    "notes": "Synthetic estimates only; no customer costs, volume, savings, or ROI were measured."
+  }
+}

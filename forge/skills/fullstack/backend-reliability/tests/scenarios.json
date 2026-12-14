@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.fullstack.backend-reliability",
+  "scenarios": [
+    {
+      "id": "idempotent-booking-and-jobs",
+      "input": {
+        "slotId": 1,
+        "idempotencyKey": "booking-1",
+        "repeatRequest": true
+      },
+      "expected": {
+        "duplicateBookings": 0,
+        "idempotent": true,
+        "jobs": 1,
+        "externalNotification": false
+      }
+    }
+  ]
+}

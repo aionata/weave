@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.git.create-mr",
+  "kind": "skill",
+  "name": "create-mr",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "These values come from the **session working directory**. They are correct only if the session works in the same repository as the MR/PR. See \"Pick the Repository\".",
+  "description": "Use when creating a merge request or pull request after branch has been pushed to remote",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when creating a merge request or pull request after branch has been pushed to remote"
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "source-branch",
+      "type": "string",
+      "required": true,
+      "description": "Branch containing reviewed changes"
+    },
+    {
+      "name": "target-branch",
+      "type": "string",
+      "required": true,
+      "description": "Destination branch"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Review title"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true,
+      "description": "Rendered review description"
+    },
+    {
+      "name": "draft",
+      "type": "boolean",
+      "required": false,
+      "description": "Create as draft when supported",
+      "default": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "review",
+      "type": "object",
+      "description": "Provider, URL, IID/number, draft state, and readback evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "glab",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      },
+      {
+        "name": "gh",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      }
+    ],
+    "integrations": [
+      {
+        "id": "weave.forge.github",
+        "required": false,
+        "operations": [
+          "pull-requests.create",
+          "pull-requests.view",
+          "pull-requests.comments",
+          "pull-requests.diff"
+        ],
+        "credentialNames": [],
+        "fallback": "Report the integration unavailable and do not simulate its result"
+      },
+      {
+        "id": "weave.forge.gitlab",
+        "required": false,
+        "operations": [
+          "merge-requests.create",
+          "merge-requests.view",
+          "merge-requests.comments",
+          "merge-requests.diff"
+        ],
+        "credentialNames": [],
+        "fallback": "Report the integration unavailable and do not simulate its result"
+      }
+    ]
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved run artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or user-authorized project content, redact secrets from logs and reports, and preserve existing user work before any write."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Provider and template are selected from evidence",
+      "External write requires approval",
+      "Readback verifies the actual review and draft state"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "git",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

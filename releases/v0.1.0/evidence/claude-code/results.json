@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "aet.host.execution-results/v1",
+  "host": "claude-code",
+  "hostVersion": "2.1.308",
+  "aetVersion": "0.1.0",
+  "aetCommit": null,
+  "overallStatus": "BLOCKED_AUTHENTICATION",
+  "installation": {"status": "PASSED_LOCAL", "capabilitiesInstalled": 27, "pluginManifestPresent": true, "unrelatedConfigurationModified": false},
+  "discovery": {"status": "BLOCKED", "reason": "Claude returned Not logged in before skill discovery could be verified"},
+  "tasks": [
+    {"id": "8.3.1", "status": "PARTIAL", "passed": ["isolated plugin installation", "workspace", "environment capture"], "blocked": ["skill discovery", "agent/hook registration"]},
+    {"id": "8.3.2", "status": "BLOCKED_AUTHENTICATION", "attemptedScenario": "/find-usage calculate_total", "evidence": "logs/core-find-usage.json", "modelTokens": 0, "costUsd": 0},
+    {"id": "8.3.3", "status": "BLOCKED_AUTHENTICATION", "reason": "No authenticated actual-host invocation; Forge not executed"},
+    {"id": "8.3.4", "status": "BLOCKED_AUTHENTICATION", "reason": "No authenticated actual-host invocation; Enterprise not executed"},
+    {"id": "8.3.5", "status": "BLOCKED_AUTHENTICATION", "reason": "No authenticated actual-host invocation; agents/hooks/integrations not executed"}
+  ],
+  "compatibility": "Untested",
+  "verifiedCapabilities": [],
+  "maintainerActionRequired": "Provide an authorized authenticated disposable Claude environment; do not share credentials in repository evidence"
+}

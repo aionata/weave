@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.evaluation.business-value-analysis",
+  "scenarios": [
+    {
+      "id": "estimated-three-year-tco",
+      "input": {
+        "buildOneTime": 10000,
+        "buildAnnual": 6000,
+        "buyAnnual": 12000
+      },
+      "expected": {
+        "buildTco": 28000,
+        "buyTco": 36000,
+        "roiMeasured": false
+      }
+    }
+  ]
+}

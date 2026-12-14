@@ -1,0 +1,1850 @@
+{
+  "schemaVersion": "weave.catalog/v1",
+  "edition": "ENTERPRISE",
+  "capabilities": [
+    {
+      "id": "weave.ai.agent-evaluation",
+      "kind": "skill",
+      "name": "agent-evaluation",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Evaluate agent or automation correctness, failures, auditability, observability, and operational cost",
+      "description": "Use when an AI or agent solution needs evaluation datasets, failure analysis, auditability, observability, recovery evidence, and operational-cost analysis.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/agentic-solutions/agent-evaluation",
+      "categories": [
+        "AI Engineering",
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "agentic",
+        "ai",
+        "evaluation"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.ai.agent-solution-design",
+      "kind": "skill",
+      "name": "agent-solution-design",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Design agent responsibilities, tool contracts, orchestration, memory, guardrails, security, and recovery",
+      "description": "Use when a justified AI or agent solution needs responsibilities, tool permissions, orchestration, memory, human escalation, guardrails, and recovery.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/agentic-solutions/agent-solution-design",
+      "categories": [
+        "AI Engineering",
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "agentic",
+        "ai",
+        "evaluation"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.ai.automation-pattern-selection",
+      "kind": "skill",
+      "name": "automation-pattern-selection",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Select deterministic workflow, rules, traditional software, LLM, agents, or hybrid patterns with evidence",
+      "description": "Use when an automation opportunity requires comparing deterministic workflow, rules, traditional software, LLM assistance, single/multi-agent, and hybrid architectures.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/agentic-solutions/automation-pattern-selection",
+      "categories": [
+        "AI Engineering",
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "agentic",
+        "ai",
+        "evaluation"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.architecture.architecture-decisions",
+      "kind": "skill",
+      "name": "architecture-decisions",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Record ADRs, alternatives, tradeoffs, assumptions, and unresolved architecture decisions",
+      "description": "Use when solution architecture needs evidence-based ADRs, alternatives, tradeoffs, and unresolved decision ownership.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/solution-architecture/architecture-decisions",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "discovery",
+        "architecture"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.architecture.solution-blueprint",
+      "kind": "skill",
+      "name": "solution-blueprint",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Design system context, HLD/LLD, APIs, events, data flows, security, and deployment architecture",
+      "description": "Use when enterprise requirements need a complete solution blueprint with components, integration contracts, data flows, security boundaries, and deployment architecture.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/solution-architecture/solution-blueprint",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "discovery",
+        "architecture"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.ai-solution-design-and-evaluation",
+      "kind": "workflow",
+      "name": "ai-solution-design-and-evaluation",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Design and evaluate AI or agent solutions with appropriate automation pattern selection and guardrails",
+      "description": "Use when an enterprise AI opportunity needs automation pattern selection, agent/tool contracts, orchestration/memory, guardrails, evaluation, cost, and human approval.",
+      "maturity": "Draft",
+      "path": "enterprise/workflows/ai-solution-design-and-evaluation",
+      "categories": [
+        "AI Engineering",
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "agentic",
+        "ai",
+        "evaluation",
+        "workflow"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.ai.automation-pattern-selection",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.ai.agent-solution-design",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.ai.agent-evaluation",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.generate-tests",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the manual workflow procedure without generating validation metadata"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.api-to-reusable-connector",
+      "kind": "workflow",
+      "name": "api-to-reusable-connector",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Build and test a reusable REST/GraphQL connector from an API specification",
+      "description": "Use when an enterprise API needs reusable connector contracts, authentication, mappings, reliability, contract tests, and handover without hardcoded credentials.",
+      "maturity": "Draft",
+      "path": "enterprise/workflows/api-to-reusable-connector",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "integration",
+        "connector",
+        "workflow"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.integration.connector-design",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.integration.connector-reliability",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.generate-tests",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the manual workflow procedure without generating validation metadata"
+          }
+        ],
+        "integrations": [
+          {
+            "id": "weave.integration.rest-connector",
+            "required": true,
+            "operations": [
+              "http.request",
+              "data.map",
+              "webhook.verify",
+              "contract.test"
+            ],
+            "credentialNames": [
+              "API_OAUTH_TOKEN",
+              "WEBHOOK_SIGNING_SECRET"
+            ],
+            "fallback": "Use fake transport and report live provider unverified"
+          },
+          {
+            "id": "weave.integration.graphql-connector",
+            "required": true,
+            "operations": [
+              "graphql.query",
+              "graphql.mutation",
+              "contract.test"
+            ],
+            "credentialNames": [
+              "API_OAUTH_TOKEN"
+            ],
+            "fallback": "Use fake transport and report live provider unverified"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.discovery-analysis",
+      "kind": "skill",
+      "name": "discovery-analysis",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Frame enterprise problems, stakeholders, current state, processes, and decision gates",
+      "description": "Use when an enterprise engagement needs problem framing, stakeholder analysis, current-state assessment, process mapping, and explicit decision gates.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/discovery/discovery-analysis",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "discovery",
+        "architecture"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.discovery-to-solution-blueprint",
+      "kind": "workflow",
+      "name": "discovery-to-solution-blueprint",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Transform enterprise discovery into an evidence-grounded solution blueprint and ADRs",
+      "description": "Use when enterprise discovery needs problem framing, stakeholders, process analysis, requirements, architecture, ADRs, and stakeholder approval without invented customer facts.",
+      "maturity": "Draft",
+      "path": "enterprise/workflows/discovery-to-solution-blueprint",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "discovery",
+        "architecture",
+        "workflow"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.enterprise.discovery-analysis",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.enterprise.requirements-feasibility",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.architecture.solution-blueprint",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.architecture.architecture-decisions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.context.context-audit",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.design.review-design-doc",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.generate-tests",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the manual workflow procedure without generating validation metadata"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.poc-to-production",
+      "kind": "workflow",
+      "name": "poc-to-production",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Analyze POC-to-production gaps and produce an evidence-backed operational transition plan and handover",
+      "description": "Use when analyze POC-to-production gaps and produce an evidence-backed operational transition plan and handover.",
+      "maturity": "Draft",
+      "path": "enterprise/workflows/poc-to-production",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "workflow"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.transition.gap-analysis",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.transition.operational-readiness",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.transition.handover",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Follow the manual procedure without deterministic example generation"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.problem-to-poc",
+      "kind": "workflow",
+      "name": "problem-to-poc",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Build and evaluate a reproducible POC with synthetic data, explicit integrations, and production boundaries",
+      "description": "Use when an enterprise problem needs a complete POC lifecycle from scope and architecture through implementation, tests, evaluation, demo, and handover.",
+      "maturity": "Draft",
+      "path": "enterprise/workflows/problem-to-poc",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "poc",
+        "evaluation",
+        "workflow"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.poc.poc-scope",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.poc.poc-implementation",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.poc.poc-evaluation-handover",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.generate-tests",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.tdd-failing-test",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the manual workflow procedure without generating validation metadata"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.requirements-feasibility",
+      "kind": "skill",
+      "name": "requirements-feasibility",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Define enterprise requirements, NFRs, automation opportunities, feasibility, and open constraints",
+      "description": "Use when enterprise discovery needs functional and non-functional requirements, automation assessment, feasibility analysis, and traceable open constraints.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/discovery/requirements-feasibility",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "discovery",
+        "architecture"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.rfp-to-technical-proposal",
+      "kind": "workflow",
+      "name": "rfp-to-technical-proposal",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Convert RFP requirements into an evidence-backed technical proposal, estimate, vendor comparison, and demo narrative",
+      "description": "Use when convert RFP requirements into an evidence-backed technical proposal, estimate, vendor comparison, and demo narrative.",
+      "maturity": "Draft",
+      "path": "enterprise/workflows/rfp-to-technical-proposal",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "workflow"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.presales.rfp-compliance",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.presales.proposal-estimation",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.presales.demo-objections",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Follow the manual procedure without deterministic example generation"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.enterprise.solution-evaluation",
+      "kind": "workflow",
+      "name": "solution-evaluation",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Evaluate solution correctness, reliability, security, cost, and business value with explicit evidence labels",
+      "description": "Use when a solution needs repeatable evaluation, acceptance thresholds, security/auditability, cost, business outcomes, ROI/TCO, and approval evidence.",
+      "maturity": "Draft",
+      "path": "enterprise/workflows/solution-evaluation",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "evaluation",
+        "business-value",
+        "workflow"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.evaluation.evaluation-datasets",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.evaluation.solution-scorecard",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.evaluation.business-value-analysis",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.generate-tests",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the manual workflow procedure without generating validation metadata"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.evaluation.business-value-analysis",
+      "kind": "skill",
+      "name": "business-value-analysis",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Evaluate ROI, TCO, savings, business outcomes, and build-versus-buy with measured-versus-estimated labels",
+      "description": "Use when a solution needs ROI, TCO, savings, build-versus-buy, cost-per-transaction, and business-outcome analysis with explicit assumptions.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/business-value/business-value-analysis",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "evaluation",
+        "business-value",
+        "scorecard"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.evaluation.evaluation-datasets",
+      "kind": "skill",
+      "name": "evaluation-datasets",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Create repeatable evaluation datasets, procedures, acceptance thresholds, and evidence contracts",
+      "description": "Use when a solution needs repeatable functional, reliability, latency, throughput, security, and failure evaluation datasets with thresholds.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/solution-evaluation/evaluation-datasets",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "evaluation",
+        "business-value",
+        "scorecard"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.evaluation.solution-scorecard",
+      "kind": "skill",
+      "name": "solution-scorecard",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Evaluate correctness, reliability, latency, throughput, security, auditability, failures, and human escalation",
+      "description": "Use when a solution needs an evidence-backed scorecard for functional correctness, reliability, performance, security, failures, and escalation.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/solution-evaluation/solution-scorecard",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "evaluation",
+        "business-value",
+        "scorecard"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.integration.connector-design",
+      "kind": "skill",
+      "name": "connector-design",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Design REST/GraphQL connector contracts, OAuth/service authentication, data mappings, and extension points",
+      "description": "Use when an enterprise API needs connector discovery, API contracts, authentication scopes, data mappings, and reusable extension points.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/integrations/connector-design",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "integration",
+        "connector",
+        "api"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.integration.connector-reliability",
+      "kind": "skill",
+      "name": "connector-reliability",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Implement connector retries, rate limits, webhook security, error handling, and contract tests",
+      "description": "Use when a connector needs retries, rate limits, webhook verification, error handling, and executable contract/integration tests.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/integrations/connector-reliability",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "integration",
+        "connector",
+        "api"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.integration.graphql-connector",
+      "kind": "integration",
+      "name": "graphql-connector",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Reusable GraphQL connector with injectable authentication and contract tests",
+      "description": "Use when an enterprise capability needs GraphQL operations with scoped authentication, explicit reliability behavior, and fake-provider contract tests.",
+      "maturity": "Draft",
+      "path": "enterprise/integrations/graphql-connector",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "integration",
+        "graphql",
+        "connector"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.integration.microsoft-graph-connector",
+      "kind": "integration",
+      "name": "microsoft-graph-connector",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Read-only Microsoft Graph connector for profiles, messages, safe pagination, and contract tests",
+      "description": "Use when an enterprise solution needs read-only Microsoft Graph profile or message access with OAuth bearer injection, bounded retries, and origin-restricted pagination.",
+      "maturity": "Draft",
+      "path": "enterprise/integrations/microsoft-graph-connector",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "integration",
+        "microsoft-graph",
+        "microsoft-365",
+        "rest",
+        "oauth"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.integration.rest-connector",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the documented provider-neutral operations through another reviewed implementation"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.integration.rest-connector",
+      "kind": "integration",
+      "name": "rest-connector",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Reusable REST connector with injectable authentication and contract tests",
+      "description": "Use when an enterprise capability needs REST operations with scoped authentication, explicit reliability behavior, and fake-provider contract tests.",
+      "maturity": "Draft",
+      "path": "enterprise/integrations/rest-connector",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "integration",
+        "rest",
+        "connector"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.poc.poc-evaluation-handover",
+      "kind": "skill",
+      "name": "poc-evaluation-handover",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Evaluate POC results, package reproducible demos, document limitations, and hand over decisions",
+      "description": "Use when a POC needs evaluation against expected results, demo packaging, known limitations, and human handover decisions.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/poc-engineering/poc-evaluation-handover",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "poc",
+        "evaluation",
+        "handover"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.poc.poc-implementation",
+      "kind": "skill",
+      "name": "poc-implementation",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Implement POC architecture, scaffolding, synthetic data, integrations, workflows, and tests",
+      "description": "Use when a POC needs reproducible scaffolding, synthetic data, real or mocked integrations, implementation, and executable tests.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/poc-engineering/poc-implementation",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "poc",
+        "evaluation",
+        "handover"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.poc.poc-scope",
+      "kind": "skill",
+      "name": "poc-scope",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Define POC scope, exclusions, success criteria, evaluation thresholds, and production boundaries",
+      "description": "Use when a proof of concept needs bounded scope, exclusions, measurable success criteria, and explicit production-readiness limits.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/poc-engineering/poc-scope",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "poc",
+        "evaluation",
+        "handover"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.presales.demo-objections",
+      "kind": "skill",
+      "name": "demo-objections",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Prepare evidence-based demo narratives and technical objection handling without fabricated capabilities",
+      "description": "Use when prepare evidence-based demo narratives and technical objection handling without fabricated capabilities.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/presales/demo-objections",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "presales"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.presales.proposal-estimation",
+      "kind": "skill",
+      "name": "proposal-estimation",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Create technical proposals, architecture narratives, estimates, and vendor comparisons with explicit assumptions",
+      "description": "Use when create technical proposals, architecture narratives, estimates, and vendor comparisons with explicit assumptions.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/presales/proposal-estimation",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "presales"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.presales.rfp-compliance",
+      "kind": "skill",
+      "name": "rfp-compliance",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Extract RFP/RFI requirements and map evidence-backed compliance without unsupported claims",
+      "description": "Use when extract RFP/RFI requirements and map evidence-backed compliance without unsupported claims.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/presales/rfp-compliance",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "presales"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.transition.gap-analysis",
+      "kind": "skill",
+      "name": "gap-analysis",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Analyze POC-to-production gaps across code, integrations, data, security, scalability, and operations",
+      "description": "Use when analyze POC-to-production gaps across code, integrations, data, security, scalability, and operations.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/production-transition/gap-analysis",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "production-transition"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.transition.handover",
+      "kind": "skill",
+      "name": "handover",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Create operational runbooks, ownership, on-call, approval, and production handover artifacts",
+      "description": "Use when create operational runbooks, ownership, on-call, approval, and production handover artifacts.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/production-transition/handover",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "production-transition"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.transition.operational-readiness",
+      "kind": "skill",
+      "name": "operational-readiness",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Plan security, scalability, resilience, deployment, observability, and rollback with evidence-backed gates",
+      "description": "Use when plan security, scalability, resilience, deployment, observability, and rollback with evidence-backed gates.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/production-transition/operational-readiness",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "production-transition"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    }
+  ]
+}

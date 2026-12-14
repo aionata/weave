@@ -1,0 +1,7 @@
+{
+  "providerCostUsd": 0,
+  "measuredElapsedMilliseconds": 0.559,
+  "costPerSyntheticTransactionUsd": 0,
+  "businessOutcomesMeasured": false,
+  "notes": "Local execution cost only. No production infrastructure or customer business outcome was measured."
+}

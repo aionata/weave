@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.quality.python-lint-fix",
+  "scenarios": [
+    {
+      "id": "ruff-auto-fix-sequence",
+      "input": {
+        "projectUsesUv": false,
+        "target": "src"
+      },
+      "expected": {
+        "commands": [
+          [
+            "check",
+            "--fix",
+            "src"
+          ],
+          [
+            "format",
+            "src"
+          ],
+          [
+            "check",
+            "src"
+          ]
+        ],
+        "status": 0
+      }
+    },
+    {
+      "id": "ruff-unavailable",
+      "input": {
+        "ruffAvailable": false,
+        "target": "src"
+      },
+      "expected": {
+        "filesModified": false,
+        "result": "explicit-unavailable"
+      }
+    }
+  ]
+}

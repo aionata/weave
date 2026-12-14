@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.ai.ai-feature-development",
+  "scenarios": [
+    {
+      "id": "grounded-rag-evaluation",
+      "input": {
+        "idea": "examples/forge/ai-feature-development/idea.md"
+      },
+      "expected": {
+        "stages": 8,
+        "status": "AI_FEATURE_PLAN_COMPLETE_NOT_PRODUCTION_DELIVERED",
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "forced-evaluation-failure",
+      "input": {
+        "idea": "examples/forge/ai-feature-development/idea.md",
+        "forceIncorrect": true
+      },
+      "expected": {
+        "status": 1,
+        "overallStatus": "failed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.enterprise.api-to-reusable-connector",
+  "scenarios": [
+    {
+      "id": "customer-sync-connector",
+      "input": {
+        "spec": "examples/enterprise/api-to-reusable-connector/api.json"
+      },
+      "expected": {
+        "stages": 8,
+        "status": "CONNECTOR_COMPLETE_NOT_PRODUCTION_VERIFIED",
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "incomplete-api-spec",
+      "input": {
+        "spec": "missing operations and mappings"
+      },
+      "expected": {
+        "status": 1,
+        "validationCreated": false
+      }
+    }
+  ]
+}

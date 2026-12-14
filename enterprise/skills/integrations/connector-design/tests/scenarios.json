@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.integration.connector-design",
+  "scenarios": [
+    {
+      "id": "contract-without-live-provider",
+      "input": {
+        "spec": "CustomerSync synthetic API"
+      },
+      "expected": {
+        "contractsPresent": true,
+        "credentialValuesStored": false,
+        "liveProviderClaimed": false
+      }
+    }
+  ]
+}

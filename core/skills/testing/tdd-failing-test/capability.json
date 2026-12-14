@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.testing.tdd-failing-test",
+  "kind": "skill",
+  "name": "tdd-failing-test",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "You will be given one or more of:",
+  "description": "RED phase of the TDD loop \u2014 write exactly one failing test for one behavior and prove it fails for the right reason. Takes a behavior described in a sentence, a ticket, or an MR; no ticket is required. Breaks a behavior that is too big for one test into separate red-green cycles first. Use when starting a new behavior, when the user says \"write the failing test\", \"start the next behavior\", or invokes /tdd:tdd-failing-test. Pairs with tdd-make-it-pass and tdd-refactor.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "RED phase of the TDD loop \u2014 write exactly one failing test for one behavior and prove it fails for the right reason. Takes a behavior described in a sentence, a ticket, or an MR; no ticket is required. Breaks a behavior that is too big for one test into separate red-green cycles first. Use when starting a new behavior, when the user says \"write the failing test\", \"start the next behavior\", or invokes /tdd:tdd-failing-test. Pairs with tdd-make-it-pass and tdd-refactor."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "behavior",
+      "type": "string",
+      "required": true,
+      "description": "One observable behavior to prove"
+    },
+    {
+      "name": "test-context",
+      "type": "object",
+      "required": true,
+      "description": "Existing test framework, conventions, and production state"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "failing-test",
+      "type": "object",
+      "description": "One focused test and exact intended-failure evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "npm",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "npx",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "yarn",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "pnpm",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Failing test files and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or authorized project tests and preserve existing tests and production code during the red phase."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "One behavior has one focused failing test",
+      "Failure is caused by the intended missing behavior",
+      "No production implementation is written during the red phase"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "testing",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

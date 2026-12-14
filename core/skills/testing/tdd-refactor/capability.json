@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.testing.tdd-refactor",
+  "kind": "skill",
+  "name": "tdd-refactor",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Run once per ticket, after every behavior is green. Review first, then refactor \u2014 reviewing after a refactor means reviewing code the tests haven't re-validated.",
+  "description": "REFACTOR phase of the TDD loop \u2014 run a full AI code review on the ticket's diff, fix what matters, then improve the code without changing behavior. Use once at the end of a ticket, when the user says \"refactor\", \"review before I push\", or invokes /tdd:tdd-refactor. Pairs with tdd-failing-test and tdd-make-it-pass.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "REFACTOR phase of the TDD loop \u2014 run a full AI code review on the ticket's diff, fix what matters, then improve the code without changing behavior. Use once at the end of a ticket, when the user says \"refactor\", \"review before I push\", or invokes /tdd:tdd-refactor. Pairs with tdd-failing-test and tdd-make-it-pass."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "green-diff",
+      "type": "object",
+      "required": true,
+      "description": "Complete green change and test evidence"
+    },
+    {
+      "name": "quality-context",
+      "type": "object",
+      "required": true,
+      "description": "Project quality commands, conventions, and optional review capabilities"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "behavior-preserving-refactor",
+      "type": "object",
+      "description": "Verified findings, refactored code, and repeated green evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.git.git-pr-diff",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.clean-changed-files",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-your-work",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "external.ai-review-agents.code-review",
+        "version": "*",
+        "required": false,
+        "fallback": "Use the built-in sequential review path"
+      }
+    ],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved behavior-preserving changes and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Preserve green behavior, findings, and user work. Do not hide failures or broaden the diff."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Exact green diff and findings are verified before refactoring",
+      "Behavior and public API remain unchanged",
+      "Targeted and relevant tests are re-run and pass"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "testing",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

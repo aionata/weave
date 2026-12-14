@@ -1,0 +1,25 @@
+{
+  "measuredElapsedMilliseconds": 3.56,
+  "providerCostUsd": 0,
+  "auditEvents": [
+    {
+      "documentId": "D1",
+      "expected": "finance-review"
+    },
+    {
+      "documentId": "D2",
+      "expected": "standard"
+    },
+    {
+      "documentId": "D3",
+      "expected": "manual-triage"
+    }
+  ],
+  "metrics": [
+    "route-count",
+    "manual-triage-rate",
+    "failure-rate",
+    "replay-count"
+  ],
+  "notes": "Runtime is measured locally. No provider cost, transaction volume, or production budget is assumed."
+}

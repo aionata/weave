@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "weave.integration/v1",
+  "id": "weave.issues.tracker",
+  "kind": "integration",
+  "name": "issue-tracker",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Synthetic issue-tracker contract for read and approved comment operations",
+  "description": "Use when a capability needs to read an issue or add an approved comment through a provider-neutral integration contract with scoped authentication and explicit failure handling.",
+  "maturity": "Draft",
+  "maintainers": ["WEAVE Core maintainers"],
+  "provider": {
+    "name": "Synthetic issue tracker",
+    "category": "issue-tracking",
+    "vendorNeutral": true
+  },
+  "operations": [
+    {
+      "id": "issues.get",
+      "description": "Read one issue and its current state",
+      "required": true,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "issue-id",
+          "type": "string",
+          "required": true,
+          "description": "Provider issue identifier"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "issue",
+          "type": "object",
+          "description": "The issue record and current state returned by the provider"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Issue is not found",
+          "action": "Report not found without inventing an issue"
+        }
+      ]
+    },
+    {
+      "id": "issues.add-comment",
+      "description": "Add an approved comment and verify it through readback",
+      "required": false,
+      "readOnly": false,
+      "approvalRequired": true,
+      "inputs": [
+        {
+          "name": "issue-id",
+          "type": "string",
+          "required": true,
+          "description": "Provider issue identifier"
+        },
+        {
+          "name": "comment-body",
+          "type": "string",
+          "required": true,
+          "description": "The exact comment text approved by the user"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "comment",
+          "type": "object",
+          "description": "The created comment verified by a subsequent read"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Create response is ambiguous",
+          "action": "Read back before retrying and do not create a duplicate comment"
+        },
+        {
+          "condition": "Readback does not match the approved text",
+          "action": "Report the mismatch and stop without claiming the comment succeeded"
+        }
+      ]
+    }
+  ],
+  "authentication": {
+    "type": "bearer-token",
+    "credentialNames": ["ISSUE_TRACKER_TOKEN"],
+    "scopes": ["issues:read", "issues:write"]
+  },
+  "configuration": {
+    "baseUrlEnv": "ISSUE_TRACKER_BASE_URL",
+    "timeoutSeconds": 30,
+    "retry": {
+      "maxAttempts": 3,
+      "backoff": "exponential",
+      "retryOn": ["429", "5xx"],
+      "retryWrites": false
+    }
+  },
+  "permissions": {
+    "read": ["issues:read"],
+    "write": ["issues:write"],
+    "externalWrites": "approval-required"
+  },
+  "failureModes": [
+    {
+      "condition": "Credentials are missing or insufficient",
+      "action": "Report the missing scope and do not call the provider"
+    },
+    {
+      "condition": "Rate limit or transient server failure occurs",
+      "action": "Retry only idempotent reads with exponential backoff within the configured limit"
+    },
+    {
+      "condition": "Host MCP integration is unavailable",
+      "action": "Use a declared CLI adapter if available; otherwise report the operation as unavailable"
+    }
+  ],
+  "security": {
+    "dataClassification": "Project issue content may be internal and must be reviewed before external disclosure",
+    "tlsRequired": true,
+    "redaction": ["bearer tokens", "customer data", "secret values in issue content"],
+    "auditRequirements": [
+      "Record operation, issue ID, approval, result, and redacted readback evidence",
+      "Never record the bearer token or full sensitive issue content"
+    ]
+  },
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "optional"
+  },
+  "fallbacks": [
+    {
+      "condition": "MCP is unavailable",
+      "action": "Use a declared CLI adapter when available; otherwise report the operation as unavailable without simulating success"
+    },
+    {
+      "condition": "No adapter supports comment writes",
+      "action": "Provide the approved comment for manual submission and mark it not posted"
+    }
+  ],
+  "safety": {
+    "writeScopes": ["Issue tracker comments after explicit approval"],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use TLS, minimum required scopes, and redacted logs. Do not expose tokens, customer data, or sensitive issue content."
+  },
+  "definition": {
+    "entrypoint": "INTEGRATION.md",
+    "requiredSections": [
+      "Provider",
+      "Required capabilities",
+      "Authentication",
+      "Configuration",
+      "Permissions",
+      "Tool operations",
+      "Failure modes",
+      "Security considerations",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "Read operations return actual provider state or an explicit failure",
+      "Missing credentials stop the call without simulated data",
+      "Comment writes require approval and matching readback",
+      "Retries are limited and never repeat ambiguous writes automatically"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": ["Core Engineering"],
+    "tags": ["issues", "integration", "external-writes"],
+    "bundles": ["core"]
+  }
+}

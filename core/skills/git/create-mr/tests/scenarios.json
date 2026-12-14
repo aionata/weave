@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.git.create-mr",
+  "scenarios": [
+    {
+      "id": "create-github-draft",
+      "input": {
+        "provider": "github",
+        "sourceBranch": "feature",
+        "targetBranch": "main",
+        "draft": true
+      },
+      "expected": {
+        "operation": "pull-requests.create",
+        "draft": true,
+        "readbackVerified": true
+      }
+    },
+    {
+      "id": "provider-unavailable-blocks-write",
+      "input": {
+        "provider": "gitlab",
+        "cliAvailable": false
+      },
+      "expected": {
+        "externalWrite": false,
+        "result": "explicit-unavailable",
+        "urlInvented": false
+      }
+    }
+  ]
+}

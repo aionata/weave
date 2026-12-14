@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.evaluation.evaluation-datasets",
+  "scenarios": [
+    {
+      "id": "repeatable-dataset",
+      "input": {
+        "candidate": "DocRoute synthetic evaluation"
+      },
+      "expected": {
+        "casesRepeatable": true,
+        "thresholdsPresent": true,
+        "productionEvidenceClaimed": false
+      }
+    }
+  ]
+}

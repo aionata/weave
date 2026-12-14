@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.fullstack.application-architecture",
+  "scenarios": [
+    {
+      "id": "booking-fullstack-architecture",
+      "input": {
+        "requirements": "slot booking with idempotency and accessibility"
+      },
+      "expected": {
+        "componentsPresent": true,
+        "apiContractsPresent": true,
+        "dataInvariantsPresent": true,
+        "microservicesSelected": false
+      }
+    }
+  ]
+}

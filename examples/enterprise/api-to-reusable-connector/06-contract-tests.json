@@ -1,0 +1,18 @@
+{
+  "executed": true,
+  "reports": [
+    {
+      "command": "python3 /Users/jiteshnasigari/Drive/personal/repos/toolkit/WEAVE/enterprise/integrations/rest-connector/test_connector.py",
+      "status": 0,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "command": "python3 /Users/jiteshnasigari/Drive/personal/repos/toolkit/WEAVE/enterprise/integrations/graphql-connector/test_connector.py",
+      "status": 0,
+      "stdout": "",
+      "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+    }
+  ],
+  "liveProviderTests": false
+}

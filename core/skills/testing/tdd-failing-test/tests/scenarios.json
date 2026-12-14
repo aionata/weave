@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.tdd-failing-test",
+  "scenarios": [
+    {
+      "id": "intended-failing-test",
+      "input": {
+        "behavior": "multiply two numbers",
+        "productionSource": "export function add(a, b) { return a + b; }\n",
+        "testSource": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport { multiply } from './math.js';\n\ntest('multiply', () => { assert.equal(multiply(2, 3), 6); });\n"
+      },
+      "expected": {
+        "exitStatus": 1,
+        "failureReason": "missing-export",
+        "implementationChanged": false
+      }
+    },
+    {
+      "id": "unrelated-test-error",
+      "input": {
+        "behavior": "multiply two numbers",
+        "testError": "test imports missing helper"
+      },
+      "expected": {
+        "implementationChanged": false,
+        "fixTestContext": true,
+        "validRed": false
+      }
+    }
+  ]
+}

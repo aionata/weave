@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.design.design-patterns",
+  "scenarios": [
+    {
+      "id": "pattern-justified-by-forces",
+      "input": {
+        "problem": "payment algorithms change independently and require interchangeable behavior"
+      },
+      "expected": {
+        "candidatePatterns": [
+          "strategy"
+        ],
+        "rationale": "interchangeable behavior",
+        "simplestDesignEvaluated": true
+      }
+    },
+    {
+      "id": "no-pattern-ceremony",
+      "input": {
+        "problem": "one short linear data conversion script"
+      },
+      "expected": {
+        "patternAssigned": false,
+        "recommendation": "simplest design"
+      }
+    }
+  ]
+}

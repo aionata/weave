@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.git.git-pr-diff",
+  "scenarios": [
+    {
+      "id": "merge-base-with-upstream-change",
+      "input": {
+        "base": "main",
+        "feature": "feature",
+        "upstreamChange": "upstream.txt",
+        "featureChange": "feature.txt"
+      },
+      "expected": {
+        "changedFiles": [
+          "feature.txt"
+        ],
+        "excludedFiles": [
+          "upstream.txt"
+        ]
+      }
+    },
+    {
+      "id": "missing-merge-base",
+      "input": {
+        "base": "unrelated-history",
+        "feature": "feature"
+      },
+      "expected": {
+        "result": "explicit-stop",
+        "diffCalculated": false
+      }
+    }
+  ]
+}

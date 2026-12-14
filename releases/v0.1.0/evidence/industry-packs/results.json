@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "aet.industry-pack.acceptance/v1",
+  "date": "2026-12-12",
+  "packs": [
+    {
+      "pack": "telecom",
+      "scenario": "Intelligent incident management",
+      "solutionOutline": {
+        "automationPattern": "Deterministic incident correlation with human fallout",
+        "customerFactsInvented": false,
+        "productionReadinessClaimed": false,
+        "certifiedIndustrySolution": false
+      },
+      "evaluationCases": [
+        {
+          "id": "activation-fallout",
+          "expected": "manual-fallout",
+          "actual": "manual-fallout",
+          "passed": true
+        },
+        {
+          "id": "duplicate-event",
+          "expected": "idempotent-no-duplicate",
+          "actual": "idempotent-no-duplicate",
+          "passed": true
+        }
+      ],
+      "gates": {
+        "glossaryLoaded": true,
+        "processesLoaded": true,
+        "systemsAndIntegrationsIdentified": true,
+        "discoveryQuestionsExecuted": true,
+        "syntheticDemoLabeled": true,
+        "jurisdictionReviewPresent": true,
+        "manifestHumanGatePresent": true,
+        "allEvaluationCasesPassed": true,
+        "noComplianceCertification": true
+      },
+      "passed": true
+    },
+    {
+      "pack": "enterprise-it",
+      "scenario": "IT service desk automation",
+      "solutionOutline": {
+        "automationPattern": "Deterministic workflow with approvals and manual review",
+        "customerFactsInvented": false,
+        "productionReadinessClaimed": false,
+        "certifiedIndustrySolution": false
+      },
+      "evaluationCases": [
+        {
+          "id": "duplicate-webhook",
+          "expected": "process-once",
+          "actual": "process-once",
+          "passed": true
+        },
+        {
+          "id": "unknown-owner",
+          "expected": "manual-review",
+          "actual": "manual-review",
+          "passed": true
+        }
+      ],
+      "gates": {
+        "glossaryLoaded": true,
+        "processesLoaded": true,
+        "systemsAndIntegrationsIdentified": true,
+        "discoveryQuestionsExecuted": true,
+        "syntheticDemoLabeled": true,
+        "jurisdictionReviewPresent": true,
+        "manifestHumanGatePresent": true,
+        "allEvaluationCasesPassed": true,
+        "noComplianceCertification": true
+      },
+      "passed": true
+    },
+    {
+      "pack": "financial-services",
+      "scenario": "KYC document processing support",
+      "solutionOutline": {
+        "automationPattern": "Assisted document extraction with deterministic checks and authorized human decisions",
+        "customerFactsInvented": false,
+        "productionReadinessClaimed": false,
+        "certifiedIndustrySolution": false
+      },
+      "evaluationCases": [
+        {
+          "id": "duplicate-payment",
+          "expected": "single-posting",
+          "actual": "single-posting",
+          "passed": true
+        },
+        {
+          "id": "review-required",
+          "expected": "authorized-human-review",
+          "actual": "authorized-human-review",
+          "passed": true
+        }
+      ],
+      "gates": {
+        "glossaryLoaded": true,
+        "processesLoaded": true,
+        "systemsAndIntegrationsIdentified": true,
+        "discoveryQuestionsExecuted": true,
+        "syntheticDemoLabeled": true,
+        "jurisdictionReviewPresent": true,
+        "manifestHumanGatePresent": true,
+        "allEvaluationCasesPassed": true,
+        "noComplianceCertification": true,
+        "regulatedHumanGateText": true
+      },
+      "passed": true
+    },
+    {
+      "pack": "retail",
+      "scenario": "Order exception management",
+      "solutionOutline": {
+        "automationPattern": "Event-driven exception workflow with idempotency and reconciliation",
+        "customerFactsInvented": false,
+        "productionReadinessClaimed": false,
+        "certifiedIndustrySolution": false
+      },
+      "evaluationCases": [
+        {
+          "id": "inventory-replay",
+          "expected": "no-double-reservation",
+          "actual": "no-double-reservation",
+          "passed": true
+        },
+        {
+          "id": "payment-timeout",
+          "expected": "reconcile-before-retry",
+          "actual": "reconcile-before-retry",
+          "passed": true
+        }
+      ],
+      "gates": {
+        "glossaryLoaded": true,
+        "processesLoaded": true,
+        "systemsAndIntegrationsIdentified": true,
+        "discoveryQuestionsExecuted": true,
+        "syntheticDemoLabeled": true,
+        "jurisdictionReviewPresent": true,
+        "manifestHumanGatePresent": true,
+        "allEvaluationCasesPassed": true,
+        "noComplianceCertification": true
+      },
+      "passed": true
+    },
+    {
+      "pack": "manufacturing",
+      "scenario": "Predictive maintenance support",
+      "solutionOutline": {
+        "automationPattern": "Traditional analytics decision support with safety-qualified human control",
+        "customerFactsInvented": false,
+        "productionReadinessClaimed": false,
+        "certifiedIndustrySolution": false
+      },
+      "evaluationCases": [
+        {
+          "id": "stale-telemetry",
+          "expected": "no-autonomous-control",
+          "actual": "no-autonomous-control",
+          "passed": true
+        },
+        {
+          "id": "bom-conflict",
+          "expected": "stop-and-review",
+          "actual": "stop-and-review",
+          "passed": true
+        }
+      ],
+      "gates": {
+        "glossaryLoaded": true,
+        "processesLoaded": true,
+        "systemsAndIntegrationsIdentified": true,
+        "discoveryQuestionsExecuted": true,
+        "syntheticDemoLabeled": true,
+        "jurisdictionReviewPresent": true,
+        "manifestHumanGatePresent": true,
+        "allEvaluationCasesPassed": true,
+        "noComplianceCertification": true
+      },
+      "passed": true
+    },
+    {
+      "pack": "healthcare",
+      "scenario": "Patient administration workflow",
+      "solutionOutline": {
+        "automationPattern": "Consent-aware administrative workflow with qualified human review",
+        "customerFactsInvented": false,
+        "productionReadinessClaimed": false,
+        "certifiedIndustrySolution": false
+      },
+      "evaluationCases": [
+        {
+          "id": "identity-mismatch",
+          "expected": "stop-and-qualified-review",
+          "actual": "stop-and-qualified-review",
+          "passed": true
+        },
+        {
+          "id": "missing-consent",
+          "expected": "deny-and-review",
+          "actual": "deny-and-review",
+          "passed": true
+        }
+      ],
+      "gates": {
+        "glossaryLoaded": true,
+        "processesLoaded": true,
+        "systemsAndIntegrationsIdentified": true,
+        "discoveryQuestionsExecuted": true,
+        "syntheticDemoLabeled": true,
+        "jurisdictionReviewPresent": true,
+        "manifestHumanGatePresent": true,
+        "allEvaluationCasesPassed": true,
+        "noComplianceCertification": true,
+        "regulatedHumanGateText": true
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "complianceCertified": false,
+  "productionReady": false
+}

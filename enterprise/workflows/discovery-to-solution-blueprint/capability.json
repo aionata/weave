@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.enterprise.discovery-to-solution-blueprint",
+  "kind": "workflow",
+  "name": "discovery-to-solution-blueprint",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Transform enterprise discovery into an evidence-grounded solution blueprint and ADRs",
+  "description": "Use when enterprise discovery needs problem framing, stakeholders, process analysis, requirements, architecture, ADRs, and stakeholder approval without invented customer facts.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "An enterprise brief includes summary, stakeholders, current state, problem, outcome, constraints, and unknowns"
+    ],
+    "excludeWhen": [
+      "The brief lacks required evidence or requests unapproved production changes"
+    ],
+    "inputs": [
+      {
+        "name": "brief",
+        "type": "path",
+        "required": true,
+        "description": "Synthetic or approved enterprise discovery brief"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for solution artifacts"
+      }
+    ]
+  },
+  "preconditions": [
+    "The brief includes summary, stakeholders, current state, problem, outcome, constraints, and unknowns",
+    "The output directory is approved and contains no existing solution artifacts",
+    "Production implementation and external changes require separate explicit approval"
+  ],
+  "stages": [
+    {
+      "id": "problem-framing",
+      "type": "capability",
+      "capability": {
+        "id": "weave.enterprise.discovery-analysis",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "brief",
+          "source": "brief"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "problem-framing",
+          "source": "01-problem-framing.md"
+        }
+      ],
+      "onFailure": "Stop without customer or metric assumptions"
+    },
+    {
+      "id": "stakeholder-analysis",
+      "type": "capability",
+      "capability": {
+        "id": "weave.enterprise.discovery-analysis",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "problem-framing",
+          "source": "01-problem-framing.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stakeholders",
+          "source": "02-stakeholders.md"
+        }
+      ],
+      "onFailure": "Record missing authority and stop approval claims"
+    },
+    {
+      "id": "current-state-assessment",
+      "type": "capability",
+      "capability": {
+        "id": "weave.enterprise.discovery-analysis",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "brief",
+          "source": "brief"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "current-state",
+          "source": "03-current-state.md"
+        }
+      ],
+      "onFailure": "Label current-state unknowns and stop"
+    },
+    {
+      "id": "process-mapping",
+      "type": "capability",
+      "capability": {
+        "id": "weave.enterprise.discovery-analysis",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "current-state",
+          "source": "03-current-state.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "process-map",
+          "source": "04-process-map.md"
+        }
+      ],
+      "onFailure": "Record process gaps and controls"
+    },
+    {
+      "id": "requirements-nfr",
+      "type": "capability",
+      "capability": {
+        "id": "weave.enterprise.requirements-feasibility",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "process-map",
+          "source": "04-process-map.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "requirements",
+          "source": "05-requirements.md"
+        }
+      ],
+      "onFailure": "Stop without traceable requirements"
+    },
+    {
+      "id": "feasibility-automation",
+      "type": "capability",
+      "capability": {
+        "id": "weave.enterprise.requirements-feasibility",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "requirements",
+          "source": "05-requirements.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "feasibility",
+          "source": "06-feasibility.md"
+        }
+      ],
+      "onFailure": "Record missing feasibility evidence and do not default to agents"
+    },
+    {
+      "id": "solution-architecture",
+      "type": "capability",
+      "capability": {
+        "id": "weave.architecture.solution-blueprint",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "feasibility",
+          "source": "06-feasibility.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "solution-blueprint",
+          "source": "07-solution-blueprint.md"
+        }
+      ],
+      "onFailure": "Stop architecture approval and record open decisions"
+    },
+    {
+      "id": "adr-tradeoffs",
+      "type": "capability",
+      "capability": {
+        "id": "weave.architecture.architecture-decisions",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "solution-blueprint",
+          "source": "07-solution-blueprint.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "adr",
+          "source": "08-adr.md"
+        }
+      ],
+      "onFailure": "Record unresolved alternatives and tradeoffs"
+    },
+    {
+      "id": "approve-blueprint",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "solution-blueprint",
+          "source": "07-solution-blueprint.md"
+        },
+        {
+          "name": "adr",
+          "source": "08-adr.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "09-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Approve solution blueprint or request changes",
+        "evidence": [
+          "Named operations, IT, security, and support reviewers",
+          "Facts, assumptions, unknowns, and ADRs",
+          "Production and implementation boundaries"
+        ]
+      },
+      "onFailure": "Leave approval pending and do not infer production readiness"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "problem-framing",
+      "action": "Stop without customer or metric assumptions"
+    },
+    {
+      "stage": "stakeholder-analysis",
+      "action": "Record missing authority and stop approval claims"
+    },
+    {
+      "stage": "current-state-assessment",
+      "action": "Label current-state unknowns and stop"
+    },
+    {
+      "stage": "process-mapping",
+      "action": "Record process gaps and controls"
+    },
+    {
+      "stage": "requirements-nfr",
+      "action": "Stop without traceable requirements"
+    },
+    {
+      "stage": "feasibility-automation",
+      "action": "Record missing feasibility evidence and do not default to agents"
+    },
+    {
+      "stage": "solution-architecture",
+      "action": "Stop architecture approval and record open decisions"
+    },
+    {
+      "stage": "adr-tradeoffs",
+      "action": "Record unresolved alternatives and tradeoffs"
+    },
+    {
+      "stage": "approve-blueprint",
+      "action": "Leave approval pending and do not infer production readiness"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-problem-framing.md",
+      "02-stakeholders.md",
+      "03-current-state.md",
+      "04-process-map.md",
+      "05-requirements.md",
+      "06-feasibility.md",
+      "07-solution-blueprint.md",
+      "08-adr.md",
+      "09-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "problem-framing",
+      "type": "object",
+      "description": "Problem, outcome, and evidence gaps"
+    },
+    {
+      "name": "stakeholders",
+      "type": "object",
+      "description": "Responsibilities and decision gates"
+    },
+    {
+      "name": "current-state",
+      "type": "object",
+      "description": "Facts, constraints, and unknowns"
+    },
+    {
+      "name": "process-map",
+      "type": "object",
+      "description": "Current/future processes and controls"
+    },
+    {
+      "name": "requirements",
+      "type": "object",
+      "description": "Functional and non-functional requirements"
+    },
+    {
+      "name": "feasibility",
+      "type": "object",
+      "description": "Automation choice and feasibility boundaries"
+    },
+    {
+      "name": "solution-blueprint",
+      "type": "object",
+      "description": "System context, HLD/LLD, APIs, security, and deployment"
+    },
+    {
+      "name": "adr",
+      "type": "object",
+      "description": "Decision, alternatives, tradeoffs, and open ownership"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "Approved, changes requested, or pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.enterprise.discovery-analysis",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.enterprise.requirements-feasibility",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.architecture.solution-blueprint",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.architecture.architecture-decisions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.context.context-audit",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.design.review-design-doc",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.generate-tests",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the manual workflow procedure without generating validation metadata"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    },
+    {
+      "condition": "Production integration or credentials are unavailable",
+      "action": "Mark implementation or deployment unexecuted and do not simulate delivery"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved solution output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved customer content, protect confidential information, refuse to overwrite artifacts, and never invent customer infrastructure, capabilities, or metrics."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All 9 stages produce durable artifacts or an explicit pending result",
+      "Facts, assumptions, unknowns, and recommendations remain separate",
+      "No AI, ROI, volume, capacity, production topology, or approval is invented",
+      "Incomplete briefs and existing artifacts stop without destructive writes"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "enterprise",
+      "discovery",
+      "architecture",
+      "workflow"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md"
+  ]
+}

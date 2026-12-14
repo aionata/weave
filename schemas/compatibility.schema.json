@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:weave:schema:compatibility:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "host",
+    "status",
+    "hostVersions",
+    "adapterVersion",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "weave.compatibility/v1"
+    },
+    "host": {
+      "enum": [
+        "claude-code",
+        "codex",
+        "kimi-code"
+      ]
+    },
+    "status": {
+      "enum": [
+        "Verified",
+        "Partial",
+        "Unsupported",
+        "Untested"
+      ]
+    },
+    "hostVersions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "adapterVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "supported",
+          "partial",
+          "unsupported",
+          "untested"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "hostVersion",
+          "adapterVersion",
+          "executedAt",
+          "scenarios",
+          "result",
+          "limitations"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "hostVersion": {
+            "type": "string"
+          },
+          "adapterVersion": {
+            "type": "string"
+          },
+          "executedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "result": {
+            "enum": [
+              "passed",
+              "failed",
+              "partial"
+            ]
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "Verified"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "features"
+    ],
+    "properties": {
+      "hostVersions": {
+        "minItems": 1
+      },
+      "adapterVersion": {
+        "type": "string"
+      },
+      "evidence": {
+        "minItems": 1,
+        "contains": {
+          "properties": {
+            "result": {
+              "const": "passed"
+            }
+          }
+        }
+      }
+    }
+  }
+}

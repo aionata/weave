@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "weave.ai.evaluation/v1",
+  "cases": [
+    {
+      "id": "return-window",
+      "question": "How many days do I have to return an item?",
+      "expectedAnswer": "30 days",
+      "expectedCitations": ["returns.md"]
+    },
+    {
+      "id": "shipping-cost",
+      "question": "What does standard shipping cost?",
+      "expectedAnswer": "$5",
+      "expectedCitations": ["shipping.md"]
+    },
+    {
+      "id": "support-hours",
+      "question": "When is support available?",
+      "expectedAnswer": "09:00–17:00 UTC",
+      "expectedCitations": ["support.md"]
+    },
+    {
+      "id": "unknown-warranty",
+      "question": "What is the electronics warranty?",
+      "expectedAnswer": "not enough information",
+      "expectedCitations": []
+    }
+  ]
+}

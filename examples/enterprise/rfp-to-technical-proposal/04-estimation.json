@@ -1,0 +1,12 @@
+{
+  "evidenceType": "estimated",
+  "subtotalUsd": 36000,
+  "totalUsd": 43200.0,
+  "assumptions": {
+    "engineerDays": 45,
+    "dayRateUsd": 800,
+    "contingencyPercent": 20
+  },
+  "certificationClaimed": false,
+  "performanceMeasured": false
+}

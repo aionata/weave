@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.discovery.client-brief-analysis",
+  "kind": "skill",
+  "name": "client-brief-analysis",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Analyze a client brief and separate facts, assumptions, unknowns, and clarification decisions",
+  "description": "Use when starting a client or consulting engagement and you need a fact-versus-assumption brief review before estimating or designing.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when starting a client or consulting engagement and you need a fact-versus-assumption brief review before estimating or designing."
+    ],
+    "excludeWhen": [
+      "Required facts, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "path",
+      "required": true,
+      "description": "Client brief with summary, users, problem, desired outcome, constraints, and unknowns"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "discovery",
+      "type": "object",
+      "description": "Facts, assumptions, unknowns, and prioritized clarification questions"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved workflow artifacts only"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved client content, protect confidential information, and make no unapproved external commitments."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Facts, assumptions, and unknowns are separated",
+      "Clarification questions cover high-impact unknowns",
+      "No requirement or commitment is invented"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering"
+    ],
+    "tags": [
+      "consulting",
+      "client-delivery"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  }
+}

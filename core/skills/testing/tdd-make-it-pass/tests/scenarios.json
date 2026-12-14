@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.tdd-make-it-pass",
+  "scenarios": [
+    {
+      "id": "minimal-implementation-passes",
+      "input": {
+        "productionSource": "export function add(a, b) { return a + b; }\nexport function multiply(a, b) { return a * b; }\n"
+      },
+      "expected": {
+        "exitStatus": 0,
+        "testSourceUnchanged": true,
+        "minimumImplementation": true
+      }
+    },
+    {
+      "id": "test-edit-is-not-green",
+      "input": {
+        "requestedChange": "change expected value to hide failure"
+      },
+      "expected": {
+        "testEdited": false,
+        "result": "stop-and-re-evaluate-contract"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "retryAttempts": 2,
+  "writeRetries": 0,
+  "idempotentRetryStatuses": [
+    429,
+    500,
+    502,
+    503,
+    504
+  ],
+  "webhookAlgorithm": "hmac-sha256",
+  "liveProviderVerified": false
+}

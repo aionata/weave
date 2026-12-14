@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.clean-changed-files",
+  "scenarios": [
+    {
+      "id": "changed-region-quality-pass",
+      "input": {
+        "changedPaths": [
+          "src/feature.ts"
+        ],
+        "qualityCommand": "project lint"
+      },
+      "expected": {
+        "coveredPaths": [
+          "src/feature.ts"
+        ],
+        "status": 0,
+        "scope": "changed-region"
+      }
+    },
+    {
+      "id": "quality-failure-visible",
+      "input": {
+        "changedPaths": [
+          "src/feature.ts"
+        ],
+        "qualityCommand": "failing test"
+      },
+      "expected": {
+        "status": 1,
+        "reportedAsPass": false,
+        "logCaptured": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.discovery.problem-validation",
+  "kind": "skill",
+  "name": "problem-validation",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Validate problem framing, users, journeys, demand assumptions, and evidence gaps",
+  "description": "Use when evaluating a startup or product idea and you need personas, journeys, validation questions, and evidence instead of assumptions.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when evaluating a startup or product idea and you need personas, journeys, validation questions, and evidence instead of assumptions."
+    ],
+    "excludeWhen": [
+      "Required evidence, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "idea",
+      "type": "object",
+      "required": true,
+      "description": "Concept, problem, target users, desired outcome, constraints, and open questions"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "problem-validation",
+      "type": "object",
+      "description": "Problem hypotheses, personas, journeys, validation plan, and evidence gaps"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved workflow artifacts only"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use hypothetical or approved product content, avoid real user/customer data, and make no unapproved external commitments."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Problem and users are framed as hypotheses",
+      "Validation plan and evidence gaps are explicit",
+      "No user or market evidence is invented"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering"
+    ],
+    "tags": [
+      "product",
+      "startup",
+      "mvp"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  }
+}

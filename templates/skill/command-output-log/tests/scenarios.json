@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.command-output-log",
+  "scenarios": [
+    {
+      "id": "successful-command",
+      "description": "A successful command reports its actual zero status and complete output",
+      "input": {
+        "command": ["bash", "-c", "printf 'ok\\n'"]
+      },
+      "expected": {
+        "exitStatus": 0,
+        "logContains": "ok",
+        "result": "success"
+      }
+    },
+    {
+      "id": "failing-command",
+      "description": "A failing command preserves its exact nonzero status and complete output",
+      "input": {
+        "command": ["bash", "-c", "printf 'boom\\n'; exit 7"]
+      },
+      "expected": {
+        "exitStatus": 7,
+        "logContains": "boom",
+        "result": "failure"
+      }
+    }
+  ]
+}

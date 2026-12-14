@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.context.context-audit",
+  "scenarios": [
+    {
+      "id": "six-context-types",
+      "input": {
+        "scope": "synthetic context repository",
+        "delegationAvailable": false
+      },
+      "expected": {
+        "contextTypes": [
+          "Instructions",
+          "Knowledge",
+          "Memory",
+          "Examples",
+          "Tools",
+          "Guardrails"
+        ],
+        "sequentialFallback": true,
+        "independentReviewDisclosed": false
+      }
+    },
+    {
+      "id": "proposed-edit-requires-approval",
+      "input": {
+        "finding": "rarely used procedure is always loaded",
+        "approved": false
+      },
+      "expected": {
+        "filesModifiedWithoutApproval": false,
+        "proposalProvided": true,
+        "approvalRequired": true
+      }
+    }
+  ]
+}

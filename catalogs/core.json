@@ -1,0 +1,1774 @@
+{
+  "schemaVersion": "weave.catalog/v1",
+  "edition": "CORE",
+  "capabilities": [
+    {
+      "id": "weave.context.context-audit",
+      "kind": "skill",
+      "name": "context-audit",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Audit a repository's whole context surface against context-engineering theory, then report findings and draft proposed edits for the user to approve. Use four independent reviewers—one per principle dimension—and merge their findings into a",
+      "description": "Audit a repository's entire context surface — root and nested CLAUDE.md, AGENTS.md/GEMINI.md, skills, and memory — against context-engineering theory (the six context types and the static-vs-dynamic tradeoff). Use whenever the user wants to evaluate, review, lint, clean up, or shrink a CLAUDE.md or any agent instruction file; asks whether their context is bloated, stale, contradictory, or well-structured; wants to know what belongs in static context vs. a skill/reference/memory; or mentions \"context engineering\", \"context audit\", \"is my CLAUDE.md any good\", \"trim my instructions\", or \"what should I extract from CLAUDE.md\". Reports findings and drafts proposed edits for approval — it never rewrites files on its own.",
+      "maturity": "Draft",
+      "path": "core/skills/context/context-audit",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "context",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.design.design-patterns",
+      "kind": "skill",
+      "name": "design-patterns",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Use this skill to apply design patterns pragmatically or to document a reusable pattern for future agents and engineers.",
+      "description": "Consult or update the software design pattern catalog. Use when implementing or refactoring code may benefit from a known design pattern, when documenting a reusable pattern, or when the user asks about design patterns.",
+      "maturity": "Draft",
+      "path": "core/skills/design/design-patterns",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "design",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.design.find-usage",
+      "kind": "skill",
+      "name": "find-usage",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Find all production code locations where the specified class, function, or method is defined and used.",
+      "description": "Find all production code locations where a class, function, or method is defined and used. Use when the user asks where something is defined, instantiated, invoked, or called in production code.",
+      "maturity": "Draft",
+      "path": "core/skills/design/find-usage",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "design",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.design.refactor",
+      "kind": "skill",
+      "name": "refactor",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Apply systematic refactoring techniques from Martin Fowler's catalog when improving code structure.",
+      "description": "Apply Martin Fowler's refactoring techniques. Use when refactoring code, identifying code smells, or improving code structure.",
+      "maturity": "Draft",
+      "path": "core/skills/design/refactor",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "design",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.design.review-design-doc",
+      "kind": "skill",
+      "name": "review-design-doc",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Walk through the design document's decision-heavy sections one by one. Prioritize: - Key design decisions - Technical risks and mitigations - Open questions",
+      "description": "Walk through a design document's decisions, risks, mitigations, and open questions with the user. Use when the user wants an interactive review of an existing design document.",
+      "maturity": "Draft",
+      "path": "core/skills/design/review-design-doc",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "design",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.forge.github",
+      "kind": "integration",
+      "name": "github",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "GitHub operations through an authenticated gh adapter",
+      "description": "Use when an WEAVE capability needs GitHub operations through a declared gh adapter with explicit availability and external-write handling.",
+      "maturity": "Draft",
+      "path": "core/integrations/github",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "github",
+        "integration",
+        "cli"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.forge.gitlab",
+      "kind": "integration",
+      "name": "gitlab",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "GitLab operations through an authenticated glab adapter",
+      "description": "Use when an WEAVE capability needs GitLab operations through a declared glab adapter with explicit availability and external-write handling.",
+      "maturity": "Draft",
+      "path": "core/integrations/gitlab",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "gitlab",
+        "integration",
+        "cli"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.git.create-mr",
+      "kind": "skill",
+      "name": "create-mr",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "These values come from the **session working directory**. They are correct only if the session works in the same repository as the MR/PR. See \"Pick the Repository\".",
+      "description": "Use when creating a merge request or pull request after branch has been pushed to remote",
+      "maturity": "Draft",
+      "path": "core/skills/git/create-mr",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "git",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "glab",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          },
+          {
+            "name": "gh",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          }
+        ],
+        "integrations": [
+          {
+            "id": "weave.forge.github",
+            "required": false,
+            "operations": [
+              "pull-requests.create",
+              "pull-requests.view",
+              "pull-requests.comments",
+              "pull-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          },
+          {
+            "id": "weave.forge.gitlab",
+            "required": false,
+            "operations": [
+              "merge-requests.create",
+              "merge-requests.view",
+              "merge-requests.comments",
+              "merge-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.git.fix-mr",
+      "kind": "skill",
+      "name": "fix-mr",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Resolve the MR/PR identified by the required review-url input",
+      "description": "Fetch MR/PR review comments, triage them, and fix actionable findings. Supports read-only collection for review orchestration.",
+      "maturity": "Draft",
+      "path": "core/skills/git/fix-mr",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "git",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "glab",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          },
+          {
+            "name": "gh",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          },
+          {
+            "name": "jq",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": [
+          {
+            "id": "weave.forge.github",
+            "required": false,
+            "operations": [
+              "pull-requests.create",
+              "pull-requests.view",
+              "pull-requests.comments",
+              "pull-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          },
+          {
+            "id": "weave.forge.gitlab",
+            "required": false,
+            "operations": [
+              "merge-requests.create",
+              "merge-requests.view",
+              "merge-requests.comments",
+              "merge-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.git.git-commit",
+      "kind": "skill",
+      "name": "git-commit",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "These values come from the **session working directory**. They are correct only if the changes to commit are in the same repository. See \"Pick the Repository\".",
+      "description": "REQUIRED before ANY git commit - creates commit messages with --signoff following Chris Beams' rules and Conventional Commits",
+      "maturity": "Draft",
+      "path": "core/skills/git/git-commit",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "git",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.git.git-pr-diff",
+      "kind": "skill",
+      "name": "git-pr-diff",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Use this workflow to show only the changes introduced by the current branch, not unrelated changes already on the base branch.",
+      "description": "Determine PR-style diffs (changes introduced on the current branch vs the merge-base with main/master) and avoid two-dot diffs that include unrelated upstream changes.",
+      "maturity": "Draft",
+      "path": "core/skills/git/git-pr-diff",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "git",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.git.organize-commits",
+      "kind": "skill",
+      "name": "organize-commits",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "You are a seasoned Git historian and commit craftsperson with an obsessive attention to clean version control history. You understand that commits are not just save points—they're documentation for future developers (including future-you at",
+      "description": "Analyze branch changes and organize them into logical, atomic commits with a rebase script",
+      "maturity": "Draft",
+      "path": "core/skills/git/organize-commits",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "git",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": [
+          {
+            "id": "weave.forge.github",
+            "required": false,
+            "operations": [
+              "pull-requests.create",
+              "pull-requests.view",
+              "pull-requests.comments",
+              "pull-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.platform.dockerfile-guidelines",
+      "kind": "skill",
+      "name": "dockerfile-guidelines",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "When creating or modifying Dockerfiles, follow these guidelines:",
+      "description": "Review and improve Dockerfiles for build caching, reproducibility, runtime safety, and maintainable production images. Use when creating or reviewing a Dockerfile.",
+      "maturity": "Draft",
+      "path": "core/skills/platform/dockerfile-guidelines",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "platform",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "node",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "npm",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "docker",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.quality.python-lint-fix",
+      "kind": "skill",
+      "name": "python-lint-fix",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Fix Python linting errors using the project's configured Ruff command.",
+      "description": "Fix Python linting errors including line length, import order, and style issues using ruff. Use when ruff check fails or before committing Python code.",
+      "maturity": "Draft",
+      "path": "core/skills/quality/python-lint-fix",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "quality",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "ruff",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          },
+          {
+            "name": "uv",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.quality.qa-plan",
+      "kind": "skill",
+      "name": "qa-plan",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "$ARGUMENTS",
+      "description": "Generate a manual QA test plan from code changes, written for QA engineers to execute in a browser",
+      "maturity": "Draft",
+      "path": "core/skills/quality/qa-plan",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "quality",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "glab",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          },
+          {
+            "name": "gh",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          },
+          {
+            "name": "curl",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.quality.snyk-js",
+      "kind": "skill",
+      "name": "snyk-js",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "This skill supports an optional config file at `<user-config>/snyk-js/config.json`:",
+      "description": "Run snyk test against a Node.js project and remediate vulnerabilities with atomic commits per fix",
+      "maturity": "Draft",
+      "path": "core/skills/quality/snyk-js",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "quality",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "node",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "snyk",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          },
+          {
+            "name": "npm",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "npx",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "yarn",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "pnpm",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": [
+          {
+            "id": "weave.security.snyk",
+            "required": true,
+            "operations": [
+              "dependencies.test",
+              "auth.status"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.review.review-for-regressions",
+      "kind": "skill",
+      "name": "review-for-regressions",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "**Role:** Senior Principal Software Engineer specialized in code quality, reliability, and security.",
+      "description": "Review code changes for bugs, regressions, security issues, and hallucinated APIs",
+      "maturity": "Draft",
+      "path": "core/skills/review/review-for-regressions",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "review",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.review.review-your-work",
+      "kind": "skill",
+      "name": "review-your-work",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Now that your task is done, review your work. * Have you adhered to good code architecture? * Is your code well-factored? * Are there refactoring patterns you need to employ, such as extract class, extract function, don't repeat yourself? *",
+      "description": "Review changed code for reuse, quality, and efficiency, then fix any issues found.",
+      "maturity": "Draft",
+      "path": "core/skills/review/review-your-work",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "review",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.security.snyk",
+      "kind": "integration",
+      "name": "snyk",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Snyk operations through an authenticated snyk adapter",
+      "description": "Use when an WEAVE capability needs Snyk operations through a declared snyk adapter with explicit availability and external-write handling.",
+      "maturity": "Draft",
+      "path": "core/integrations/snyk",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "snyk",
+        "integration",
+        "cli"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.testing.clean-changed-files",
+      "kind": "skill",
+      "name": "clean-changed-files",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Your objective is to enforce strict code quality standards on **all new or modified code** within the current branch compared to the base branch (typically `main` or `master`). You must ensure that changes are clean, idiomatic, and covered ",
+      "description": "Enforce strict code quality standards on all new or modified code within the current branch compared to the base branch",
+      "maturity": "Draft",
+      "path": "core/skills/testing/clean-changed-files",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "testing",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "ruff",
+            "version": "*",
+            "required": false,
+            "fallback": "Report unavailable and use documented manual steps"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.testing.fix-test-contexts",
+      "kind": "skill",
+      "name": "fix-test-contexts",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Refactor tests to use proper nested context blocks instead of embedding conditions in test names. This improves readability, enables shared setup, and makes counter-context gaps obvious.",
+      "description": "Refactor tests to use proper nested context blocks instead of embedding conditions in test names",
+      "maturity": "Draft",
+      "path": "core/skills/testing/fix-test-contexts",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "testing",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.testing.generate-tests",
+      "kind": "skill",
+      "name": "generate-tests",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Write valuable, meaningful unit and integration specs that cover all behavioral changes on the current branch compared to the base branch. Focus on externally observable behavior, guard against regressions, and avoid tests that do not incre",
+      "description": "Generate unit and integration tests covering all behavioral changes on the current branch",
+      "maturity": "Draft",
+      "path": "core/skills/testing/generate-tests",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "testing",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.testing.incremental-development",
+      "kind": "skill",
+      "name": "incremental-development",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "When creating multiple similar files or implementing multiple similar features, keep each unit small enough to verify before copying the pattern elsewhere.",
+      "description": "Work incrementally when creating repeated files, tests, classes, or configurations. Use to avoid duplicating the same mistake across a batch of similar changes.",
+      "maturity": "Draft",
+      "path": "core/skills/testing/incremental-development",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "testing",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.testing.tdd-failing-test",
+      "kind": "skill",
+      "name": "tdd-failing-test",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "You will be given one or more of:",
+      "description": "RED phase of the TDD loop — write exactly one failing test for one behavior and prove it fails for the right reason. Takes a behavior described in a sentence, a ticket, or an MR; no ticket is required. Breaks a behavior that is too big for one test into separate red-green cycles first. Use when starting a new behavior, when the user says \"write the failing test\", \"start the next behavior\", or invokes /tdd:tdd-failing-test. Pairs with tdd-make-it-pass and tdd-refactor.",
+      "maturity": "Draft",
+      "path": "core/skills/testing/tdd-failing-test",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "testing",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "npm",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "npx",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "yarn",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "pnpm",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.testing.tdd-make-it-pass",
+      "kind": "skill",
+      "name": "tdd-make-it-pass",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Make the one red test pass with the minimum production code, and write it so the review agents have nothing to find.",
+      "description": "GREEN phase of the TDD loop — write the minimum production code to pass the one failing test from tdd-failing-test, without editing the test. Use when the user says \"make it pass\", \"make the test green\", or invokes /tdd:tdd-make-it-pass. Pairs with tdd-failing-test and tdd-refactor.",
+      "maturity": "Draft",
+      "path": "core/skills/testing/tdd-make-it-pass",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "testing",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.testing.tdd-refactor",
+      "kind": "skill",
+      "name": "tdd-refactor",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "Run once per ticket, after every behavior is green. Review first, then refactor — reviewing after a refactor means reviewing code the tests haven't re-validated.",
+      "description": "REFACTOR phase of the TDD loop — run a full AI code review on the ticket's diff, fix what matters, then improve the code without changing behavior. Use once at the end of a ticket, when the user says \"refactor\", \"review before I push\", or invokes /tdd:tdd-refactor. Pairs with tdd-failing-test and tdd-make-it-pass.",
+      "maturity": "Draft",
+      "path": "core/skills/testing/tdd-refactor",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "testing",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.git.git-pr-diff",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.clean-changed-files",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-your-work",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "external.ai-review-agents.code-review",
+            "version": "*",
+            "required": false,
+            "fallback": "Use the built-in sequential review path"
+          }
+        ],
+        "tools": [
+          {
+            "name": "git",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          },
+          {
+            "name": "bash",
+            "version": "*",
+            "required": true,
+            "fallback": "Stop and report the missing required tool"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.testing.test-output-to-logfile",
+      "kind": "skill",
+      "name": "test-output-to-logfile",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "summary": "When running test scripts or any command that may produce large output (e.g. end-to-end tests, integration tests, build scripts):",
+      "description": "Capture verbose test or build output to a log file when terminal output is likely to be truncated. Use for long-running tests, end-to-end suites, integration suites, and noisy build commands.",
+      "maturity": "Draft",
+      "path": "core/skills/testing/test-output-to-logfile",
+      "categories": [
+        "Core Engineering"
+      ],
+      "tags": [
+        "testing",
+        "migration",
+        "p0"
+      ],
+      "bundles": [
+        "core"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    }
+  ]
+}

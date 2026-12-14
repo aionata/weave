@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.product.product-idea-to-mvp",
+  "scenarios": [
+    {
+      "id": "hypothetical-startup",
+      "input": {
+        "idea": "examples/forge/product-idea-to-mvp/idea.md"
+      },
+      "expected": {
+        "stages": 10,
+        "status": "MVP_PLAN_COMPLETE_NOT_PRODUCTION_DELIVERED",
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "incomplete-startup-idea",
+      "input": {
+        "idea": "missing target users, outcome, constraints, and open questions"
+      },
+      "expected": {
+        "status": 1,
+        "validationCreated": false
+      }
+    }
+  ]
+}

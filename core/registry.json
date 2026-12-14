@@ -1,0 +1,835 @@
+{
+  "schemaVersion": "weave.registry/v1",
+  "capabilities": [
+    {
+      "id": "weave.context.context-audit",
+      "kind": "skill",
+      "name": "context-audit",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/context/context-audit",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.design.design-patterns",
+      "kind": "skill",
+      "name": "design-patterns",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/design/design-patterns",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.design.find-usage",
+      "kind": "skill",
+      "name": "find-usage",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/design/find-usage",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.design.refactor",
+      "kind": "skill",
+      "name": "refactor",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/design/refactor",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.design.review-design-doc",
+      "kind": "skill",
+      "name": "review-design-doc",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/design/review-design-doc",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.forge.github",
+      "kind": "integration",
+      "name": "github",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "integrations/github",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.forge.gitlab",
+      "kind": "integration",
+      "name": "gitlab",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "integrations/gitlab",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.git.create-mr",
+      "kind": "skill",
+      "name": "create-mr",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/git/create-mr",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": [
+          {
+            "id": "weave.forge.github",
+            "required": false,
+            "operations": [
+              "pull-requests.create",
+              "pull-requests.view",
+              "pull-requests.comments",
+              "pull-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          },
+          {
+            "id": "weave.forge.gitlab",
+            "required": false,
+            "operations": [
+              "merge-requests.create",
+              "merge-requests.view",
+              "merge-requests.comments",
+              "merge-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.git.fix-mr",
+      "kind": "skill",
+      "name": "fix-mr",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/git/fix-mr",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": [
+          {
+            "id": "weave.forge.github",
+            "required": false,
+            "operations": [
+              "pull-requests.create",
+              "pull-requests.view",
+              "pull-requests.comments",
+              "pull-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          },
+          {
+            "id": "weave.forge.gitlab",
+            "required": false,
+            "operations": [
+              "merge-requests.create",
+              "merge-requests.view",
+              "merge-requests.comments",
+              "merge-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.git.git-commit",
+      "kind": "skill",
+      "name": "git-commit",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/git/git-commit",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.git.git-pr-diff",
+      "kind": "skill",
+      "name": "git-pr-diff",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/git/git-pr-diff",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.git.organize-commits",
+      "kind": "skill",
+      "name": "organize-commits",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/git/organize-commits",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": [
+          {
+            "id": "weave.forge.github",
+            "required": false,
+            "operations": [
+              "pull-requests.create",
+              "pull-requests.view",
+              "pull-requests.comments",
+              "pull-requests.diff"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.platform.dockerfile-guidelines",
+      "kind": "skill",
+      "name": "dockerfile-guidelines",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/platform/dockerfile-guidelines",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.quality.python-lint-fix",
+      "kind": "skill",
+      "name": "python-lint-fix",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/quality/python-lint-fix",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.quality.qa-plan",
+      "kind": "skill",
+      "name": "qa-plan",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/quality/qa-plan",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.quality.snyk-js",
+      "kind": "skill",
+      "name": "snyk-js",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/quality/snyk-js",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": [
+          {
+            "id": "weave.security.snyk",
+            "required": true,
+            "operations": [
+              "dependencies.test",
+              "auth.status"
+            ],
+            "credentialNames": [],
+            "fallback": "Report the integration unavailable and do not simulate its result"
+          }
+        ]
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.review.review-for-regressions",
+      "kind": "skill",
+      "name": "review-for-regressions",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/review/review-for-regressions",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.review.review-your-work",
+      "kind": "skill",
+      "name": "review-your-work",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/review/review-your-work",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.security.snyk",
+      "kind": "integration",
+      "name": "snyk",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "integrations/snyk",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.testing.clean-changed-files",
+      "kind": "skill",
+      "name": "clean-changed-files",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/testing/clean-changed-files",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.testing.fix-test-contexts",
+      "kind": "skill",
+      "name": "fix-test-contexts",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/testing/fix-test-contexts",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.testing.generate-tests",
+      "kind": "skill",
+      "name": "generate-tests",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/testing/generate-tests",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.testing.incremental-development",
+      "kind": "skill",
+      "name": "incremental-development",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/testing/incremental-development",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.testing.tdd-failing-test",
+      "kind": "skill",
+      "name": "tdd-failing-test",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/testing/tdd-failing-test",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.testing.tdd-make-it-pass",
+      "kind": "skill",
+      "name": "tdd-make-it-pass",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/testing/tdd-make-it-pass",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.testing.tdd-refactor",
+      "kind": "skill",
+      "name": "tdd-refactor",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/testing/tdd-refactor",
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.git.git-pr-diff",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.clean-changed-files",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-your-work",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "external.ai-review-agents.code-review",
+            "version": "*",
+            "required": false,
+            "fallback": "Use the built-in sequential review path"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    },
+    {
+      "id": "weave.testing.test-output-to-logfile",
+      "kind": "skill",
+      "name": "test-output-to-logfile",
+      "version": "1.0.0",
+      "edition": "CORE",
+      "maturity": "Draft",
+      "path": "skills/testing/test-output-to-logfile",
+      "dependencies": {
+        "capabilities": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested"
+        },
+        {
+          "host": "codex",
+          "status": "Untested"
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested"
+        }
+      ]
+    }
+  ]
+}

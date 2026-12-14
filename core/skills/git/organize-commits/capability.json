@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.git.organize-commits",
+  "kind": "skill",
+  "name": "organize-commits",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "You are a seasoned Git historian and commit craftsperson with an obsessive attention to clean version control history. You understand that commits are not just save points\u2014they're documentation for future developers (including future-you at",
+  "description": "Analyze branch changes and organize them into logical, atomic commits with a rebase script",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Analyze branch changes and organize them into logical, atomic commits with a rebase script"
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "change-set",
+      "type": "object",
+      "required": true,
+      "description": "Modified files and current staged/unstaged state"
+    },
+    {
+      "name": "commit-plan",
+      "type": "object",
+      "required": false,
+      "description": "Proposed logical commit boundaries"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "atomic-commits",
+      "type": "object",
+      "description": "Reviewed commit sequence with complete change ownership"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": [
+      {
+        "id": "weave.forge.github",
+        "required": false,
+        "operations": [
+          "pull-requests.create",
+          "pull-requests.view",
+          "pull-requests.comments",
+          "pull-requests.diff"
+        ],
+        "credentialNames": [],
+        "fallback": "Report the integration unavailable and do not simulate its result"
+      }
+    ]
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved project changes and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or user-authorized project content, redact secrets from logs and reports, and preserve existing user work before any write."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Each commit has one clear responsibility",
+      "No intended change is lost or mixed into an unrelated commit",
+      "Required signoff and relevant checks are present"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "git",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

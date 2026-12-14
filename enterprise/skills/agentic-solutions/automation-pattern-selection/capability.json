@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.ai.automation-pattern-selection",
+  "kind": "skill",
+  "name": "automation-pattern-selection",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Select deterministic workflow, rules, traditional software, LLM, agents, or hybrid patterns with evidence",
+  "description": "Use when an automation opportunity requires comparing deterministic workflow, rules, traditional software, LLM assistance, single/multi-agent, and hybrid architectures.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when an automation opportunity requires comparing deterministic workflow, rules, traditional software, LLM assistance, single/multi-agent, and hybrid architectures."
+    ],
+    "excludeWhen": [
+      "Required evidence, permissions, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "automation-brief",
+      "type": "object",
+      "required": true,
+      "description": "Problem, users, desired outcome, constraints, known rules, and unknowns"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pattern-decision",
+      "type": "object",
+      "description": "Selected pattern, alternatives, justification, and human decision boundaries"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run deterministic or sequential workflow steps in the main session"
+    },
+    {
+      "condition": "Provider or model is unavailable",
+      "action": "Use declared deterministic fallback or report unavailable without inventing provider success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved solution and evaluation artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved enterprise content, protect sensitive data, and require human approval for high-impact outcomes and external writes."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "All major automation patterns are evaluated",
+      "Decision is justified by task shape and evidence",
+      "Human approval and ambiguous-outcome behavior are explicit"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "AI Engineering",
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "agentic",
+      "ai",
+      "evaluation"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

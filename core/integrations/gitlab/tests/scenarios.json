@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "weave.integration.scenarios/v1",
+  "integrationId": "weave.forge.gitlab",
+  "scenarios": [
+    {
+      "id": "authenticated-operation",
+      "operation": "merge-requests.create",
+      "input": {
+        "authenticated": true,
+        "request": "synthetic request"
+      },
+      "expected": {
+        "result": "actual fake-provider result"
+      }
+    },
+    {
+      "id": "missing-authentication",
+      "operation": "merge-requests.create",
+      "input": {
+        "authenticated": false
+      },
+      "expected": {
+        "calledProvider": false,
+        "result": "explicit-unavailable"
+      }
+    }
+  ]
+}

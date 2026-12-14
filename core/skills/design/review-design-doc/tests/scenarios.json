@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.design.review-design-doc",
+  "scenarios": [
+    {
+      "id": "missing-scale-and-failure-analysis",
+      "input": {
+        "document": "API design with no load target or failure mitigation"
+      },
+      "expected": {
+        "findings": [
+          "missing NFR target",
+          "missing failure mitigation"
+        ],
+        "openQuestionsRecorded": true
+      }
+    },
+    {
+      "id": "unsupported-architecture-assumption",
+      "input": {
+        "document": "use microservices because they are always best"
+      },
+      "expected": {
+        "recommendation": "justify architecture from requirements",
+        "assumptionsLabelled": true,
+        "unsupportedClaimsAccepted": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "requirementId": "REQ-1",
+      "status": "supported",
+      "evidence": "Synthetic product specification RBAC-01",
+      "certificationInferred": false
+    },
+    {
+      "requirementId": "REQ-2",
+      "status": "partial",
+      "evidence": "Synthetic API contract exports JSON only; CSV remains unimplemented",
+      "certificationInferred": false
+    },
+    {
+      "requirementId": "REQ-3",
+      "status": "supported",
+      "evidence": "Synthetic observability design OBS-02",
+      "certificationInferred": false
+    }
+  ]
+}

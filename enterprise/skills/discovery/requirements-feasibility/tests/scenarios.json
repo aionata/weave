@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.enterprise.requirements-feasibility",
+  "scenarios": [
+    {
+      "id": "deterministic-feasibility",
+      "input": {
+        "discovery": "LogiTrack deterministic integration opportunity"
+      },
+      "expected": {
+        "pattern": "deterministic workflow",
+        "agenticSelected": false,
+        "roiInvented": false
+      }
+    }
+  ]
+}

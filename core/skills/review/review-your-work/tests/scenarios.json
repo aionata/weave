@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.review.review-your-work",
+  "scenarios": [
+    {
+      "id": "verified-finding-fixed",
+      "input": {
+        "finding": "missing null check",
+        "fixApproved": true,
+        "testStatus": 0
+      },
+      "expected": {
+        "findingResolved": true,
+        "testsExecuted": true,
+        "status": 0
+      }
+    },
+    {
+      "id": "unverified-fix-not-complete",
+      "input": {
+        "finding": "missing null check",
+        "testStatus": 1
+      },
+      "expected": {
+        "reportedComplete": false,
+        "failureVisible": true
+      }
+    }
+  ]
+}

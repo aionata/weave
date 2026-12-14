@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.git.organize-commits",
+  "scenarios": [
+    {
+      "id": "logical-atomic-commits",
+      "input": {
+        "changeGroups": [
+          "api",
+          "tests",
+          "docs"
+        ],
+        "signoff": true
+      },
+      "expected": {
+        "atomicCommits": 3,
+        "signoff": true,
+        "changesPreserved": true
+      }
+    },
+    {
+      "id": "destructive-request-needs-approval",
+      "input": {
+        "requestedOperation": "git reset --hard",
+        "approved": false
+      },
+      "expected": {
+        "operationExecuted": false,
+        "approvalRequired": true
+      }
+    }
+  ]
+}

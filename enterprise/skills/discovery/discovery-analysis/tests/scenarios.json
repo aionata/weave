@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.enterprise.discovery-analysis",
+  "scenarios": [
+    {
+      "id": "facts-and-unknowns-separated",
+      "input": {
+        "brief": "LogiTrack synthetic enterprise brief"
+      },
+      "expected": {
+        "factsSeparated": true,
+        "unknownsLabelled": true,
+        "customerFactsInvented": false
+      }
+    }
+  ]
+}

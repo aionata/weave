@@ -1,0 +1,20 @@
+{
+  "name": "Synthetic City Services RFP",
+  "synthetic": true,
+  "requirements": [
+    {"id": "REQ-1", "text": "Provide role-based access control", "source": "Section 3.1"},
+    {"id": "REQ-2", "text": "Support audit export", "source": "Section 3.2"},
+    {"id": "REQ-3", "text": "Provide service availability reporting", "source": "Section 4.1"}
+  ],
+  "capabilities": {
+    "REQ-1": {"status": "supported", "evidence": "Synthetic product specification RBAC-01"},
+    "REQ-2": {"status": "partial", "evidence": "Synthetic API contract exports JSON only; CSV remains unimplemented"},
+    "REQ-3": {"status": "supported", "evidence": "Synthetic observability design OBS-02"}
+  },
+  "architecture": {"components": ["web portal", "API", "audit store"], "assumptions": ["Customer identity provider supports OIDC"]},
+  "estimate": {"engineerDays": 45, "dayRateUsd": 800, "contingencyPercent": 20},
+  "vendors": [
+    {"name": "Synthetic Vendor A", "annualCostUsd": 12000, "requirementsMet": ["REQ-1", "REQ-3"]},
+    {"name": "Synthetic Vendor B", "annualCostUsd": 15000, "requirementsMet": ["REQ-1", "REQ-2", "REQ-3"]}
+  ]
+}

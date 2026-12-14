@@ -1,0 +1,63 @@
+{
+  "overallStatus": "passed",
+  "simulatedProvider": true,
+  "cases": [
+    {
+      "id": "return-window",
+      "question": "How many days do I have to return an item?",
+      "answer": "30 days",
+      "citations": [
+        "returns.md"
+      ],
+      "simulatedProvider": true,
+      "externalWrites": false,
+      "expectedAnswer": "30 days",
+      "expectedCitations": [
+        "returns.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "shipping-cost",
+      "question": "What does standard shipping cost?",
+      "answer": "$5",
+      "citations": [
+        "shipping.md"
+      ],
+      "simulatedProvider": true,
+      "externalWrites": false,
+      "expectedAnswer": "$5",
+      "expectedCitations": [
+        "shipping.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "support-hours",
+      "question": "When is support available?",
+      "answer": "09:00\u201317:00 UTC",
+      "citations": [
+        "support.md"
+      ],
+      "simulatedProvider": true,
+      "externalWrites": false,
+      "expectedAnswer": "09:00\u201317:00 UTC",
+      "expectedCitations": [
+        "support.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "unknown-warranty",
+      "question": "What is the electronics warranty?",
+      "answer": "not enough information",
+      "citations": [],
+      "simulatedProvider": true,
+      "externalWrites": false,
+      "expectedAnswer": "not enough information",
+      "expectedCitations": [],
+      "passed": true
+    }
+  ],
+  "failures": []
+}

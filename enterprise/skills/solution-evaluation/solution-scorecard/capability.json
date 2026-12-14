@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.evaluation.solution-scorecard",
+  "kind": "skill",
+  "name": "solution-scorecard",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Evaluate correctness, reliability, latency, throughput, security, auditability, failures, and human escalation",
+  "description": "Use when a solution needs an evidence-backed scorecard for functional correctness, reliability, performance, security, failures, and escalation.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when a solution needs an evidence-backed scorecard for functional correctness, reliability, performance, security, failures, and escalation."
+    ],
+    "excludeWhen": [
+      "Required evidence, datasets, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "evaluation-dataset",
+      "type": "object",
+      "required": true,
+      "description": "Repeatable cases, thresholds, and candidate behavior"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "solution-scorecard",
+      "type": "object",
+      "description": "Measured results, failures, security/auditability, and escalation evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same evaluation sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved evaluation artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved data, protect customer information, and distinguish measured results from estimates and production certification."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Correctness and performance are measured",
+      "Failures and security/auditability results are explicit",
+      "Human escalation and production certification boundaries are preserved"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "evaluation",
+      "business-value",
+      "scorecard"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

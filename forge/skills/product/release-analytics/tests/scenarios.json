@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.product.release-analytics",
+  "scenarios": [
+    {
+      "id": "release-analytics-no-baseline",
+      "input": {
+        "deliveryEvidence": "synthetic MVP planning evidence"
+      },
+      "expected": {
+        "releaseSlicesPresent": true,
+        "rollbackPresent": true,
+        "baselineInvented": false,
+        "approvalStatus": "pending"
+      }
+    }
+  ]
+}

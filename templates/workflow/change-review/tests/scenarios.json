@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.delivery.change-review",
+  "scenarios": [
+    {
+      "id": "validation-success-and-approval",
+      "description": "Successful validation leads to review and a recorded human decision",
+      "input": {
+        "validationStatus": 0,
+        "diff": "synthetic complete diff",
+        "reviewFindings": []
+      },
+      "expected": {
+        "stagesCompleted": ["validate-changes", "review-changes", "approve-review"],
+        "approvalDecision": "approved"
+      }
+    },
+    {
+      "id": "validation-failure-blocks-approval",
+      "description": "A nonzero validation status stops review and approval with evidence intact",
+      "input": {
+        "validationStatus": 7,
+        "diff": "synthetic complete diff"
+      },
+      "expected": {
+        "stagesCompleted": ["validate-changes"],
+        "approvalDecision": "blocked",
+        "reviewStarted": false
+      }
+    },
+    {
+      "id": "sequential-fallback",
+      "description": "Missing agent and orchestration fall back to sequential stages with disclosed independence limitation",
+      "input": {
+        "validationStatus": 0,
+        "agentAvailable": false,
+        "orchestrationAvailable": false,
+        "diff": "synthetic complete diff"
+      },
+      "expected": {
+        "execution": "sequential",
+        "independentReviewDisclosed": false,
+        "humanApprovalRequired": true
+      }
+    }
+  ]
+}

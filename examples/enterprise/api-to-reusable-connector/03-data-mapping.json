@@ -1,0 +1,16 @@
+{
+  "mapping": {
+    "id": "customer.id",
+    "displayName": "customer.name"
+  },
+  "input": {
+    "customer": {
+      "id": "C1",
+      "name": "Synthetic Customer"
+    }
+  },
+  "output": {
+    "id": "C1",
+    "displayName": "Synthetic Customer"
+  }
+}

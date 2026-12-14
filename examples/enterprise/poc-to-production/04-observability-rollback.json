@@ -1,0 +1,15 @@
+{
+  "dashboards": [
+    "request latency",
+    "error rate"
+  ],
+  "alerts": [
+    "error budget",
+    "queue depth"
+  ],
+  "rollbackTest": {
+    "executed": false,
+    "report": null
+  },
+  "rollbackExecuted": false
+}

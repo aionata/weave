@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.discovery.scope-estimation",
+  "scenarios": [
+    {
+      "id": "scope-without-date-commitment",
+      "input": {
+        "discovery": "QueueLess booking scope",
+        "teamCapacity": null
+      },
+      "expected": {
+        "relativeComplexityPresent": true,
+        "dateCommitment": false,
+        "costCommitment": false
+      }
+    }
+  ]
+}

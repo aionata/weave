@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.quality.qa-plan",
+  "scenarios": [
+    {
+      "id": "browser-observable-plan",
+      "input": {
+        "changedFeature": "saved-theme-preference",
+        "applicationUrl": "https://qa.example.test"
+      },
+      "expected": {
+        "changedFeature": "saved-theme-preference",
+        "browserSteps": [
+          "open settings",
+          "change theme",
+          "reload and verify persistence"
+        ],
+        "terminalInstructions": false,
+        "browserRunClaimed": false
+      }
+    },
+    {
+      "id": "missing-app-access",
+      "input": {
+        "changedFeature": "saved-theme-preference",
+        "applicationUrl": null
+      },
+      "expected": {
+        "reportedAsPass": false,
+        "accessBlockersDocumented": true,
+        "setupQuestionsIncluded": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "weave.demo.execution/v1",
+  "status": "DEMO_COMPLETE_NOT_PRODUCTION_DELIVERED",
+  "executedAt": "2026-12-12T04:32:22.005774+00:00",
+  "checks": [
+    {
+      "id": "health",
+      "result": "passed",
+      "actualStatus": 200
+    },
+    {
+      "id": "authenticated-slot-creation",
+      "result": "passed",
+      "actualStatus": 201
+    },
+    {
+      "id": "booking-and-background-job",
+      "result": "passed",
+      "actualStatus": 201
+    },
+    {
+      "id": "idempotency",
+      "result": "passed",
+      "actualStatus": 200
+    },
+    {
+      "id": "conflict-prevention",
+      "result": "passed",
+      "actualStatus": 409
+    },
+    {
+      "id": "unauthenticated-write-rejected",
+      "result": "passed",
+      "actualStatus": 401
+    },
+    {
+      "id": "booking-and-job-state",
+      "result": "passed",
+      "actualStatus": 200
+    },
+    {
+      "id": "browser-landing-page",
+      "result": "passed",
+      "actualStatus": 200
+    },
+    {
+      "id": "dockerfile-pinned-nonroot",
+      "result": "passed"
+    },
+    {
+      "id": "no-external-writes",
+      "result": "passed"
+    }
+  ],
+  "invokedCapabilities": [
+    {
+      "id": "weave.discovery.client-brief-analysis",
+      "evidence": "brief.md"
+    },
+    {
+      "id": "weave.discovery.scope-estimation",
+      "evidence": "prd.md"
+    },
+    {
+      "id": "weave.delivery.delivery-planning",
+      "evidence": "deployment-plan.md"
+    },
+    {
+      "id": "weave.requirements.product-requirements",
+      "evidence": "prd.md"
+    },
+    {
+      "id": "weave.fullstack.application-architecture",
+      "evidence": "architecture.md"
+    },
+    {
+      "id": "weave.fullstack.backend-reliability",
+      "evidence": "app.py"
+    },
+    {
+      "id": "weave.testing.tdd-failing-test",
+      "evidence": "tests/forge/flagship-demo.test.ts"
+    },
+    {
+      "id": "weave.testing.tdd-make-it-pass",
+      "evidence": "app.py"
+    },
+    {
+      "id": "weave.testing.tdd-refactor",
+      "evidence": "execution.json#checks"
+    },
+    {
+      "id": "weave.review.review-for-regressions",
+      "evidence": "security-review.md"
+    },
+    {
+      "id": "weave.quality.qa-plan",
+      "evidence": "execution.json#checks/browser-landing-page"
+    },
+    {
+      "id": "weave.platform.dockerfile-guidelines",
+      "evidence": "Dockerfile"
+    },
+    {
+      "id": "weave.delivery.client-handover",
+      "evidence": "handover.md"
+    }
+  ],
+  "humanDecisions": [
+    "production host",
+    "production authentication",
+    "timezone",
+    "cancellation policy",
+    "notification delivery",
+    "data migration",
+    "expected volume",
+    "operational ownership"
+  ],
+  "implementationExecuted": true,
+  "deploymentExecuted": false,
+  "externalWrites": false,
+  "syntheticData": true,
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested"
+    },
+    {
+      "host": "codex",
+      "status": "Untested"
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested"
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "inferred": false
+  }
+}

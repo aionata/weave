@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.quality.snyk-js",
+  "kind": "skill",
+  "name": "snyk-js",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "This skill supports an optional config file at `<user-config>/snyk-js/config.json`:",
+  "description": "Run snyk test against a Node.js project and remediate vulnerabilities with atomic commits per fix",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Run snyk test against a Node.js project and remediate vulnerabilities with atomic commits per fix"
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "project-root",
+      "type": "path",
+      "required": true,
+      "description": "Node project with one detected package-manager lockfile"
+    },
+    {
+      "name": "config",
+      "type": "object",
+      "required": false,
+      "description": "Optional internal package scopes and tracker configuration resolved by the host"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "remediation-report",
+      "type": "object",
+      "description": "Fixed, blocked, breaking, and manual-review vulnerabilities with test and commit evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "git",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "bash",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "node",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "snyk",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      },
+      {
+        "name": "npm",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "npx",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "yarn",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      },
+      {
+        "name": "pnpm",
+        "version": "*",
+        "required": true,
+        "fallback": "Stop and report the missing required tool"
+      }
+    ],
+    "integrations": [
+      {
+        "id": "weave.security.snyk",
+        "required": true,
+        "operations": [
+          "dependencies.test",
+          "auth.status"
+        ],
+        "credentialNames": [],
+        "fallback": "Report the integration unavailable and do not simulate its result"
+      }
+    ]
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved dependency manifests, lockfiles, remediation branches, and tracker files"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Protect credentials, internal package scopes, and user changes. Restore only workflow-owned changes from a recoverable checkpoint after failure."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Snyk and authentication checks precede every write",
+      "Compatible fixes update lockfiles, pass tests, and use signed atomic commits",
+      "Breaking changes and failed tests preserve user work without destructive rollback"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "quality",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

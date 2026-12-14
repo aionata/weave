@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.ai.agent-evaluation",
+  "kind": "skill",
+  "name": "agent-evaluation",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Evaluate agent or automation correctness, failures, auditability, observability, and operational cost",
+  "description": "Use when an AI or agent solution needs evaluation datasets, failure analysis, auditability, observability, recovery evidence, and operational-cost analysis.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when an AI or agent solution needs evaluation datasets, failure analysis, auditability, observability, recovery evidence, and operational-cost analysis."
+    ],
+    "excludeWhen": [
+      "Required evidence, permissions, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "agent-solution-design",
+      "type": "object",
+      "required": true,
+      "description": "Solution contracts, test cases, and operational constraints"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "agent-evaluation",
+      "type": "object",
+      "description": "Case results, failures, audit events, observability metrics, and measured cost"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run deterministic or sequential workflow steps in the main session"
+    },
+    {
+      "condition": "Provider or model is unavailable",
+      "action": "Use declared deterministic fallback or report unavailable without inventing provider success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved solution and evaluation artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved enterprise content, protect sensitive data, and require human approval for high-impact outcomes and external writes."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Evaluation covers success, failure, ambiguity, and replay",
+      "Failures and auditability are explicit",
+      "Cost and observability evidence is measured without invented baselines"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "AI Engineering",
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "agentic",
+      "ai",
+      "evaluation"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.quality.python-lint-fix",
+  "kind": "skill",
+  "name": "python-lint-fix",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Fix Python linting errors using the project's configured Ruff command.",
+  "description": "Fix Python linting errors including line length, import order, and style issues using ruff. Use when ruff check fails or before committing Python code.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Fix Python linting errors including line length, import order, and style issues using ruff. Use when ruff check fails or before committing Python code."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "target-paths",
+      "type": "string-array",
+      "required": true,
+      "description": "Python files or directories to lint"
+    },
+    {
+      "name": "project-command",
+      "type": "string-array",
+      "required": false,
+      "description": "Existing Ruff or uv invocation from the target project"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "lint-results",
+      "type": "object",
+      "description": "Applied fixes, formatting, remaining diagnostics, and actual command results"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [
+      {
+        "name": "ruff",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      },
+      {
+        "name": "uv",
+        "version": "*",
+        "required": false,
+        "fallback": "Report unavailable and use documented manual steps"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved Python lint fixes and run artifacts"
+    ],
+    "externalWrites": "declared",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Preserve project configuration and review automatic fixes before reporting completion."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Project-preferred Ruff/uv invocation is used",
+      "Auto-fix, format, and final check run in order",
+      "Remaining diagnostics and missing-linter behavior are explicit"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "quality",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

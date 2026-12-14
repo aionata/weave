@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.transition.gap-analysis",
+  "kind": "skill",
+  "name": "gap-analysis",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Analyze POC-to-production gaps across code, integrations, data, security, scalability, and operations",
+  "description": "Use when analyze POC-to-production gaps across code, integrations, data, security, scalability, and operations.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when analyze POC-to-production gaps across code, integrations, data, security, scalability, and operations."
+    ],
+    "excludeWhen": [
+      "Evidence, approved scope, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "evidence",
+      "type": "object",
+      "required": true,
+      "description": "Synthetic or approved source evidence, requirements, assumptions, and unknowns"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "reviewed-artifact",
+      "type": "object",
+      "description": "Traceable output with evidence, gaps, assumptions, and approval status"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Delegation or native orchestration is unavailable",
+      "action": "Execute the procedure sequentially with durable artifacts"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved data. Never invent certifications, capabilities, references, metrics, approvals, or production readiness."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Claims trace to supplied evidence",
+      "Unknowns and failed gates remain visible",
+      "POC success is distinct from production readiness"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "enterprise",
+      "production-transition"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

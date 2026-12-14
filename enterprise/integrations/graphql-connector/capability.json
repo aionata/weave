@@ -1,0 +1,307 @@
+{
+  "schemaVersion": "weave.integration/v1",
+  "id": "weave.integration.graphql-connector",
+  "kind": "integration",
+  "name": "graphql-connector",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Reusable GraphQL connector with injectable authentication and contract tests",
+  "description": "Use when an enterprise capability needs GraphQL operations with scoped authentication, explicit reliability behavior, and fake-provider contract tests.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "provider": {
+    "name": "GraphQL",
+    "category": "api-integration",
+    "vendorNeutral": true
+  },
+  "operations": [
+    {
+      "id": "graphql.query",
+      "description": "graphql.query through the reusable GraphQL connector",
+      "required": true,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Operation-specific synthetic or approved request"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual adapter result or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Provider or credentials are unavailable",
+          "action": "Report unavailable and use fake transport only for contract tests"
+        }
+      ]
+    },
+    {
+      "id": "graphql.mutation",
+      "description": "graphql.mutation through the reusable GraphQL connector",
+      "required": false,
+      "readOnly": false,
+      "approvalRequired": true,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Operation-specific synthetic or approved request"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual adapter result or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Provider or credentials are unavailable",
+          "action": "Report unavailable and use fake transport only for contract tests"
+        }
+      ]
+    },
+    {
+      "id": "auth.token",
+      "description": "auth.token through the reusable GraphQL connector",
+      "required": true,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Operation-specific synthetic or approved request"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual adapter result or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Provider or credentials are unavailable",
+          "action": "Report unavailable and use fake transport only for contract tests"
+        }
+      ]
+    },
+    {
+      "id": "contract.test",
+      "description": "contract.test through the reusable GraphQL connector",
+      "required": false,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Operation-specific synthetic or approved request"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual adapter result or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Provider or credentials are unavailable",
+          "action": "Report unavailable and use fake transport only for contract tests"
+        }
+      ]
+    }
+  ],
+  "authentication": {
+    "type": "oauth2",
+    "credentialNames": [
+      "API_OAUTH_TOKEN",
+      "WEBHOOK_SIGNING_SECRET"
+    ],
+    "scopes": [
+      "api:read",
+      "api:write"
+    ]
+  },
+  "configuration": {
+    "baseUrlEnv": "API_BASE_URL",
+    "timeoutSeconds": 30,
+    "retry": {
+      "maxAttempts": 3,
+      "idempotentOnly": true,
+      "backoff": "exponential"
+    },
+    "extensionPoints": [
+      "Salesforce",
+      "Dynamics",
+      "ServiceNow",
+      "Jira Service Management",
+      "SAP",
+      "Oracle",
+      "Microsoft 365",
+      "Slack",
+      "AWS",
+      "Azure",
+      "GCP",
+      "PostgreSQL",
+      "MongoDB",
+      "Snowflake"
+    ],
+    "extensionStatus": "not-implemented-by-default"
+  },
+  "permissions": {
+    "read": [
+      "api:read"
+    ],
+    "write": [
+      "api:write"
+    ],
+    "externalWrites": "approval-required"
+  },
+  "failureModes": [
+    {
+      "condition": "Missing credentials or provider unavailable",
+      "action": "Stop live operations and report unavailable without simulating production success"
+    },
+    {
+      "condition": "429 or transient 5xx",
+      "action": "Retry only idempotent reads with bounded exponential backoff"
+    },
+    {
+      "condition": "Ambiguous write failure",
+      "action": "Do not retry automatically; verify actual provider state"
+    }
+  ],
+  "security": {
+    "dataClassification": "Provider records, credentials, and webhook payloads may be sensitive and require synthetic data or approved access",
+    "tlsRequired": true,
+    "redaction": [
+      "bearer tokens",
+      "customer data",
+      "secret values in issue content"
+    ],
+    "auditRequirements": [
+      "Record operation, issue ID, approval, result, and redacted readback evidence",
+      "Never record the bearer token or full sensitive issue content"
+    ]
+  },
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "optional"
+  },
+  "fallbacks": [
+    {
+      "condition": "Live provider is unavailable",
+      "action": "Use fake transport for contract tests and report production behavior unverified"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved provider operations only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic data and credential names only. Protect tokens, signing secrets, and provider records; no live provider call occurs by default."
+  },
+  "definition": {
+    "entrypoint": "INTEGRATION.md",
+    "requiredSections": [
+      "Provider",
+      "Required capabilities",
+      "Authentication",
+      "Configuration",
+      "Permissions",
+      "Tool operations",
+      "Failure modes",
+      "Security considerations",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "Authentication and operations use declared contracts",
+      "Retries are idempotent-only and bounded",
+      "Fake-provider contract tests pass without live-provider claims"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "integration",
+      "graphql",
+      "connector"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

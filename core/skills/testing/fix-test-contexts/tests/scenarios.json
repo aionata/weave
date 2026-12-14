@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.fix-test-contexts",
+  "scenarios": [
+    {
+      "id": "nested-contexts-simplified",
+      "input": {
+        "nestedContexts": 3,
+        "assertions": [
+          "returns success"
+        ]
+      },
+      "expected": {
+        "nestedContexts": 1,
+        "assertionsPreserved": true,
+        "testsPass": true
+      }
+    },
+    {
+      "id": "behavior-change-is-out-of-scope",
+      "input": {
+        "requestedAssertionChange": true
+      },
+      "expected": {
+        "result": "stop-separate-behavior-work",
+        "testsModifiedToPass": false
+      }
+    }
+  ]
+}

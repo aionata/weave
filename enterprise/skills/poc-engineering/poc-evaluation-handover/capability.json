@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.poc.poc-evaluation-handover",
+  "kind": "skill",
+  "name": "poc-evaluation-handover",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Evaluate POC results, package reproducible demos, document limitations, and hand over decisions",
+  "description": "Use when a POC needs evaluation against expected results, demo packaging, known limitations, and human handover decisions.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when a POC needs evaluation against expected results, demo packaging, known limitations, and human handover decisions."
+    ],
+    "excludeWhen": [
+      "Required scope, evidence, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "poc-implementation",
+      "type": "object",
+      "required": true,
+      "description": "Actual implementation, test, integration, and output evidence"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "poc-evaluation-handover",
+      "type": "object",
+      "description": "Evaluation, demo instructions, limitations, and pending approval decision"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "External provider is unavailable",
+      "action": "Use the declared mock and label provider behavior unverified"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved POC changes and evaluation artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved data, label mocked integrations, protect customer information, and never infer production readiness from POC success."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Evaluation compares expected and actual results",
+      "Demo and handover are reproducible and label limitations",
+      "Human approval and production transition remain separate"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "poc",
+      "evaluation",
+      "handover"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

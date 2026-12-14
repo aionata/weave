@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.integration.connector-reliability",
+  "scenarios": [
+    {
+      "id": "retry-read-not-write",
+      "input": {
+        "readResponses": [
+          429,
+          200
+        ],
+        "writeResponse": 500
+      },
+      "expected": {
+        "readAttempts": 2,
+        "writeRetries": 0,
+        "liveProviderClaimed": false
+      }
+    }
+  ]
+}

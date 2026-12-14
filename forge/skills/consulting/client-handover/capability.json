@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.delivery.client-handover",
+  "kind": "skill",
+  "name": "client-handover",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Package documentation, demo, support boundaries, and approval evidence for client handover",
+  "description": "Use when delivery evidence is ready for client review and you need a reproducible handover package with explicit support boundaries and acceptance.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when delivery evidence is ready for client review and you need a reproducible handover package with explicit support boundaries and acceptance."
+    ],
+    "excludeWhen": [
+      "Required facts, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "delivery-evidence",
+      "type": "object",
+      "required": true,
+      "description": "Actual implementation, test, deployment, and open-decision evidence"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "handover-package",
+      "type": "object",
+      "description": "Setup, demo, decisions, limitations, support boundaries, and acceptance status"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved workflow artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved client content, protect confidential information, and make no unapproved external commitments."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Handover is reproducible and includes known limitations",
+      "Support boundaries and open decisions are explicit",
+      "Human acceptance is required and not inferred"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering"
+    ],
+    "tags": [
+      "consulting",
+      "client-delivery"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  }
+}

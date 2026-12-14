@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "aet.host.qualified-evidence/v1",
+  "host": "codex",
+  "hostVersion": "0.177.3",
+  "hostInstallation": "Isolated project-local npm package @openai/codex@0.177.3; global CLI and login unchanged",
+  "adapterVersion": "0.1.1",
+  "aetVersion": "0.1.0",
+  "aetCommit": null,
+  "executedAt": "2026-12-12T19:07:44Z",
+  "discovery": {
+    "method": "codex debug prompt-input with isolated CODEX_HOME; no model call",
+    "nativePath": ".agents/skills",
+    "aetSkillsDiscovered": 24,
+    "namespacedSkill": "aet:find-usage",
+    "result": "passed",
+    "evidence": "logs/discovery-summary.json"
+  },
+  "execution": {
+    "capabilityId": "aet.design.find-usage",
+    "invocation": "$aet:find-usage",
+    "scenario": "Trace calculate_total in disposable billing.py and report production definition/invocation with file and line",
+    "sandbox": "read-only",
+    "sessionPersistence": false,
+    "userConfigLoaded": false,
+    "userRulesLoaded": false,
+    "exitCode": 0,
+    "durationSeconds": 10.807,
+    "expected": [
+      "billing.py:1 definition",
+      "billing.py:6 invocation",
+      "production-only search"
+    ],
+    "actual": [
+      "billing.py:1 definition",
+      "billing.py:6 invocation",
+      "test/tests globs excluded",
+      "no other production matches"
+    ],
+    "result": "passed",
+    "tokenUsage": {
+      "input": 26953,
+      "cachedInput": 18944,
+      "output": 269
+    },
+    "evidence": [
+      "logs/core-find-usage-v4.jsonl",
+      "logs/core-find-usage-v4-last.txt",
+      "logs/core-find-usage-v4-result.json"
+    ]
+  },
+  "limitations": [
+    "Only aet.design.find-usage passed; Core as a whole, Forge, Enterprise, agents, hooks and integrations remain unverified",
+    "Codex event stream does not expose a separate skill-file read event; discovery is proven by the model-visible catalog and invocation by the namespaced skill with skill-specific production-only behavior",
+    "Canonical compatibility remains Untested pending independent review",
+    "Earlier generic repository-search answer without discovered AET skills is not counted as evidence"
+  ],
+  "overall": "REPRESENTATIVE_CORE_SKILL_PASSED_PENDING_INDEPENDENT_REVIEW"
+}

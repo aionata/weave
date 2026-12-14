@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.design.review-design-doc",
+  "kind": "skill",
+  "name": "review-design-doc",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "Walk through the design document's decision-heavy sections one by one. Prioritize: - Key design decisions - Technical risks and mitigations - Open questions",
+  "description": "Walk through a design document's decisions, risks, mitigations, and open questions with the user. Use when the user wants an interactive review of an existing design document.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Walk through a design document's decisions, risks, mitigations, and open questions with the user. Use when the user wants an interactive review of an existing design document."
+    ],
+    "excludeWhen": [
+      "Required inputs, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "design-document",
+      "type": "object",
+      "required": true,
+      "description": "Design document and available repository evidence"
+    },
+    {
+      "name": "review-focus",
+      "type": "string-array",
+      "required": false,
+      "description": "Decisions or risk areas to prioritize"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "design-review",
+      "type": "object",
+      "description": "Decision findings, risks, mitigations, alternatives, and open questions with evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "An optional tool or integration is unavailable",
+      "action": "Use the declared fallback or report the operation unavailable without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved run artifacts only"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": false,
+    "destructive": false,
+    "dataHandling": "Use only approved design and repository evidence; do not disclose confidential architecture or customer details."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Decisions and alternatives are evaluated with evidence",
+      "Risks and mitigations include ownership and failure behavior",
+      "Facts, assumptions, unknowns, and recommendations are distinguished"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "design",
+      "migration",
+      "p0"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

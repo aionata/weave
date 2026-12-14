@@ -1,0 +1,10 @@
+name: Skill proposal
+description: Propose or change a canonical skill
+title: "[Skill]: "
+labels: [skill, needs-review]
+body:
+  - {type: textarea, id: purpose, attributes: {label: Purpose and scope, description: Include intended user, trigger, non-goals, and examples}, validations: {required: true}}
+  - {type: textarea, id: dependencies, attributes: {label: Dependencies and fallbacks}, validations: {required: true}}
+  - {type: textarea, id: tests, attributes: {label: Tests and actual results, including failure scenarios}, validations: {required: true}}
+  - {type: textarea, id: compatibility, attributes: {label: Compatibility information, host versions, and unexecuted checks}, validations: {required: true}}
+  - {type: checkboxes, id: ownership, options: [{label: I confirm licensing, ownership, provenance, and confidentiality details are supplied, required: true}]}

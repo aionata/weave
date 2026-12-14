@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.product.mvp-architecture",
+  "kind": "skill",
+  "name": "mvp-architecture",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Design MVP architecture, APIs, data models, and AI feasibility from requirements and constraints",
+  "description": "Use when MVP requirements need product architecture, API and database design, AI feasibility, alternatives, and open technical decisions.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when MVP requirements need product architecture, API and database design, AI feasibility, alternatives, and open technical decisions."
+    ],
+    "excludeWhen": [
+      "Required evidence, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "product-requirements",
+      "type": "object",
+      "required": true,
+      "description": "PRD, acceptance criteria, and constraints"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mvp-architecture",
+      "type": "object",
+      "description": "Components, API and data design, alternatives, and open technical decisions"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved workflow artifacts only"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use hypothetical or approved product content, avoid real user/customer data, and make no unapproved external commitments."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Architecture and alternatives are justified",
+      "API/data invariants and ownership are explicit",
+      "AI feasibility is evaluated from requirements rather than trends"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering"
+    ],
+    "tags": [
+      "product",
+      "startup",
+      "mvp"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  }
+}

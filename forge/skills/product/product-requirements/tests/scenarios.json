@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.requirements.product-requirements",
+  "scenarios": [
+    {
+      "id": "coherent-mvp-scope",
+      "input": {
+        "problem": "SkillSwap coordination hypothesis"
+      },
+      "expected": {
+        "acceptanceCriteriaPresent": true,
+        "mustScopeSmall": true,
+        "aiExcluded": true,
+        "microservicesExcluded": true
+      }
+    }
+  ]
+}

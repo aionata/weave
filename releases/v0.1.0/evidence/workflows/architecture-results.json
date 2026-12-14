@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "aet.architecture.acceptance/v1",
+  "canonicalCapabilities": 72,
+  "uniqueIds": 72,
+  "uniquePaths": 72,
+  "identicalCanonicalSkillGroups": 0,
+  "crossEditionDependenciesOutsideCore": [],
+  "sharedCoreCapability": "aet.review.review-for-regressions",
+  "forgeAndEnterpriseConsumers": [
+    "aet.ai.ai-feature-development",
+    "aet.delivery.client-brief-to-production-delivery",
+    "aet.enterprise.ai-solution-design-and-evaluation",
+    "aet.enterprise.api-to-reusable-connector",
+    "aet.enterprise.problem-to-poc",
+    "aet.enterprise.solution-evaluation",
+    "aet.product.product-idea-to-mvp"
+  ],
+  "updatedSharedVersion": "1.1.0",
+  "generatedSharedEntries": 1,
+  "generatedSharedVersion": "1.1.0",
+  "singleGeneratedSkillFile": true,
+  "passed": true
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.git.git-commit",
+  "scenarios": [
+    {
+      "id": "signed-conventional-commit",
+      "input": {
+        "message": "feat: add change",
+        "signoff": true,
+        "branch": "feature"
+      },
+      "expected": {
+        "signoff": true,
+        "conventionalType": "feat",
+        "commitCreated": true
+      }
+    },
+    {
+      "id": "protected-branch-requires-approval",
+      "input": {
+        "branch": "main",
+        "approved": false
+      },
+      "expected": {
+        "commitCreated": false,
+        "approvalRequired": true
+      }
+    }
+  ]
+}

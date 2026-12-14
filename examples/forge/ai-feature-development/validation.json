@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "weave.workflow.execution/v1",
+  "workflowId": "ai-feature-development",
+  "status": "AI_FEATURE_PLAN_COMPLETE_NOT_PRODUCTION_DELIVERED",
+  "executedAt": "2026-12-11T20:37:36.991541+00:00",
+  "stages": [
+    {
+      "id": "feasibility",
+      "result": "passed"
+    },
+    {
+      "id": "architecture",
+      "result": "passed"
+    },
+    {
+      "id": "api-data-design",
+      "result": "passed"
+    },
+    {
+      "id": "implement-feature",
+      "result": "passed"
+    },
+    {
+      "id": "evaluate-ai",
+      "result": "passed"
+    },
+    {
+      "id": "optimize-cost-latency",
+      "result": "passed"
+    },
+    {
+      "id": "release",
+      "result": "passed"
+    },
+    {
+      "id": "approve-ai-feature",
+      "result": "pending"
+    }
+  ],
+  "implementationExecuted": true,
+  "productionImplementationExecuted": false,
+  "deploymentExecuted": false,
+  "providerExecuted": false,
+  "externalWrites": false,
+  "syntheticData": true,
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested"
+    },
+    {
+      "host": "codex",
+      "status": "Untested"
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested"
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "inferred": false
+  }
+}

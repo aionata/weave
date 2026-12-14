@@ -1,0 +1,559 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.delivery.client-brief-to-production-delivery",
+  "kind": "workflow",
+  "name": "client-brief-to-production-delivery",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Guide a client brief through requirements, architecture, TDD delivery, deployment planning, and handover",
+  "description": "Use when a consulting or client project needs a complete brief-to-delivery planning workflow with explicit assumptions, approval gates, and reproducible evidence.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "A client brief includes users, problem, desired outcome, constraints, and unknowns"
+    ],
+    "excludeWhen": [
+      "The brief is incomplete or the project has unreviewed destructive or externally visible effects"
+    ],
+    "inputs": [
+      {
+        "name": "brief",
+        "type": "path",
+        "required": true,
+        "description": "Client brief with required discovery sections"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for workflow artifacts"
+      }
+    ]
+  },
+  "preconditions": [
+    "The brief includes summary, users, problem, desired outcome, constraints, and unknowns",
+    "The output directory is approved and does not contain workflow artifacts that would be overwritten",
+    "Any production implementation or external write receives separate explicit approval"
+  ],
+  "stages": [
+    {
+      "id": "brief-analysis",
+      "type": "capability",
+      "capability": {
+        "id": "weave.discovery.client-brief-analysis",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "brief",
+          "source": "brief"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "discovery",
+          "source": "01-discovery.md"
+        }
+      ],
+      "onFailure": "Stop without inventing requirements"
+    },
+    {
+      "id": "clarify-requirements",
+      "type": "capability",
+      "capability": {
+        "id": "weave.discovery.client-brief-analysis",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "discovery",
+          "source": "01-discovery.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clarification",
+          "source": "01-discovery.md#clarification-questions"
+        }
+      ],
+      "onFailure": "Record open questions and stop affected commitments"
+    },
+    {
+      "id": "estimate-scope",
+      "type": "capability",
+      "capability": {
+        "id": "weave.discovery.scope-estimation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "discovery",
+          "source": "01-discovery.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scope-estimate",
+          "source": "03-estimate.md"
+        }
+      ],
+      "onFailure": "Report missing scope without date or cost commitments"
+    },
+    {
+      "id": "design-architecture",
+      "type": "capability",
+      "capability": {
+        "id": "weave.delivery.delivery-planning",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "requirements",
+          "source": "02-requirements.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "architecture",
+          "source": "04-architecture.md"
+        }
+      ],
+      "onFailure": "Stop architecture approval and record open decisions"
+    },
+    {
+      "id": "scaffold-project",
+      "type": "capability",
+      "capability": {
+        "id": "weave.delivery.delivery-planning",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "architecture",
+          "source": "04-architecture.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scaffold-plan",
+          "source": "05-delivery-plan.md#scaffold"
+        }
+      ],
+      "onFailure": "Stop without claiming scaffold or implementation"
+    },
+    {
+      "id": "plan-implementation",
+      "type": "capability",
+      "capability": {
+        "id": "weave.delivery.delivery-planning",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "scaffold-plan",
+          "source": "05-delivery-plan.md#scaffold"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "implementation-plan",
+          "source": "05-delivery-plan.md#implementation"
+        }
+      ],
+      "onFailure": "Stop and preserve approved requirements"
+    },
+    {
+      "id": "implement-tdd",
+      "type": "capability",
+      "capability": {
+        "id": "weave.testing.tdd-failing-test",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "implementation-plan",
+          "source": "05-delivery-plan.md#implementation"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tdd-evidence",
+          "source": "validation.json#tdd-evidence"
+        }
+      ],
+      "onFailure": "Record intended failure or stop without production delivery"
+    },
+    {
+      "id": "review-and-validate",
+      "type": "capability",
+      "capability": {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "tdd-evidence",
+          "source": "validation.json#tdd-evidence"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "validation",
+          "source": "validation.json"
+        }
+      ],
+      "onFailure": "Preserve failure evidence and stop handover"
+    },
+    {
+      "id": "plan-deployment",
+      "type": "capability",
+      "capability": {
+        "id": "weave.delivery.delivery-planning",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "validation",
+          "source": "validation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deployment-plan",
+          "source": "05-delivery-plan.md#deployment"
+        }
+      ],
+      "onFailure": "Report deployment as unexecuted and stop"
+    },
+    {
+      "id": "handover-client",
+      "type": "capability",
+      "capability": {
+        "id": "weave.delivery.client-handover",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "delivery-evidence",
+          "source": "validation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "handover-package",
+          "source": "06-handover.md"
+        }
+      ],
+      "onFailure": "Keep handover pending and document missing evidence"
+    },
+    {
+      "id": "approve-handover",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "handover-package",
+          "source": "06-handover.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "07-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Accept handover or request changes",
+        "evidence": [
+          "Named client reviewer and timestamp",
+          "Requirements and open decisions",
+          "Actual validation and deployment evidence"
+        ]
+      },
+      "onFailure": "Leave approval pending and do not infer acceptance"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "brief-analysis",
+      "action": "Stop without inventing requirements"
+    },
+    {
+      "stage": "clarify-requirements",
+      "action": "Record open questions and stop affected commitments"
+    },
+    {
+      "stage": "estimate-scope",
+      "action": "Report missing scope without date or cost commitments"
+    },
+    {
+      "stage": "design-architecture",
+      "action": "Stop architecture approval and record open decisions"
+    },
+    {
+      "stage": "scaffold-project",
+      "action": "Stop without claiming scaffold or implementation"
+    },
+    {
+      "stage": "plan-implementation",
+      "action": "Stop and preserve approved requirements"
+    },
+    {
+      "stage": "implement-tdd",
+      "action": "Record intended failure or stop without production delivery"
+    },
+    {
+      "stage": "review-and-validate",
+      "action": "Preserve failure evidence and stop handover"
+    },
+    {
+      "stage": "plan-deployment",
+      "action": "Report deployment as unexecuted and stop"
+    },
+    {
+      "stage": "handover-client",
+      "action": "Keep handover pending and document missing evidence"
+    },
+    {
+      "stage": "approve-handover",
+      "action": "Leave approval pending and do not infer acceptance"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-discovery.md",
+      "02-requirements.md",
+      "03-estimate.md",
+      "04-architecture.md",
+      "05-delivery-plan.md",
+      "06-handover.md",
+      "07-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "discovery",
+      "type": "object",
+      "description": "Facts, assumptions, unknowns, and clarification questions"
+    },
+    {
+      "name": "requirements",
+      "type": "object",
+      "description": "Functional and non-functional requirements"
+    },
+    {
+      "name": "scope-estimate",
+      "type": "object",
+      "description": "Relative complexity, exclusions, and estimation assumptions"
+    },
+    {
+      "name": "architecture",
+      "type": "object",
+      "description": "Architecture decision and alternatives"
+    },
+    {
+      "name": "delivery-plan",
+      "type": "object",
+      "description": "Scaffold, TDD, deployment, and rollback plan"
+    },
+    {
+      "name": "handover-package",
+      "type": "object",
+      "description": "Setup, demo, limitations, and support boundaries"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "Accepted, changes requested, or pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.discovery.client-brief-analysis",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.discovery.scope-estimation",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.delivery.delivery-planning",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.delivery.client-handover",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.tdd-failing-test",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.tdd-make-it-pass",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.tdd-refactor",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.quality.qa-plan",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the manual workflow procedure without generating validation metadata"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    },
+    {
+      "condition": "Production integration or credentials are unavailable",
+      "action": "Mark implementation or deployment unexecuted and do not simulate delivery"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved workflow output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved client content, protect confidential information, refuse to overwrite existing artifacts, and make no unapproved external commitments."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All 11 stages produce durable artifacts or an explicit pending result",
+      "Estimates contain no invented delivery date or cost",
+      "Incomplete briefs and existing artifacts stop without destructive writes",
+      "Validation states planning is not production delivery and approval remains pending"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering"
+    ],
+    "tags": [
+      "consulting",
+      "client-delivery",
+      "workflow"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md"
+  ]
+}

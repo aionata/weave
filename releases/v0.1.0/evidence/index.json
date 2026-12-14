@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "aet.release.evidence-index/v1",
+  "releaseVersion": "0.1.0",
+  "releaseCommit": null,
+  "releaseCommitStatus": "BLOCKED_NO_AET_COMMITS",
+  "date": "2026-12-12",
+  "records": [
+    {
+      "testId": "AST-INVENTORY-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "73 capabilities, six packs and 673 approved first-party files; ownership resolved by explicit declaration",
+      "evidence": "docs/release/ownership/asset-inventory.json",
+      "verificationStatus": "OWNER_DECLARED"
+    },
+    {
+      "testId": "AST-PROVENANCE-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "27 retained generic capabilities use neutral maintainer-owned provenance; MIT redistribution authorized",
+      "evidence": "docs/release/ownership/source-provenance.md",
+      "verificationStatus": "OWNER_DECLARED"
+    },
+    {
+      "testId": "SEC-SECRET-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "Zero heuristic matches/confirmed secrets in 698 working-tree and 95 generated files; history unavailable",
+      "evidence": "docs/security/secret-scan-results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_WITH_LIMITS"
+    },
+    {
+      "testId": "SEC-DEPENDENCY-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12T15:00:47Z",
+      "actualResult": "Nine locked packages; online npm audit reported zero advisories",
+      "evidence": "docs/security/dependency-audit-results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_POINT_IN_TIME"
+    },
+    {
+      "testId": "CLAUDE-CORE-001",
+      "commit": null,
+      "hostVersion": "2.1.308",
+      "executedAt": "2026-12-12",
+      "actualResult": "Not logged in; zero tokens and cost; no skill execution",
+      "evidence": "evidence/claude-code/logs/core-find-usage.json",
+      "verificationStatus": "BLOCKED_AUTHENTICATION"
+    },
+    {
+      "testId": "CODEX-CORE-001",
+      "commit": null,
+      "hostVersion": "0.177.3",
+      "executedAt": "2026-12-12",
+      "actualResult": "Current WEAVE find-usage package discovered and executed with expected production file/line output",
+      "evidence": "evidence/codex/weave-qualified-results.json",
+      "verificationStatus": "CURRENT_WEAVE_REPRESENTATIVE_PASSED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "testId": "KIMI-CORE-001",
+      "commit": null,
+      "hostVersion": "2.10.0",
+      "executedAt": "2026-12-12",
+      "actualResult": "Current WEAVE find-usage package discovered and executed with expected production file/line output",
+      "evidence": "evidence/kimi-code/weave-qualified-results.json",
+      "verificationStatus": "CURRENT_WEAVE_REPRESENTATIVE_PASSED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "testId": "CLI-INSTALL-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "12/12 clean install/edition/host/combined/uninstall scenarios passed on macOS",
+      "evidence": "evidence/cli/results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_PASSED"
+    },
+    {
+      "testId": "CLI-UPDATE-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "Controlled 1.0.0 to 2.0.0 update and dependency addition passed; pin refusal preserved old version",
+      "evidence": "evidence/cli/update-results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_PASSED"
+    },
+    {
+      "testId": "CLI-UPDATE-CRASH-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "SIGKILL partial update restored all original file hashes through doctor",
+      "evidence": "evidence/cli/interruption-results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_PASSED"
+    },
+    {
+      "testId": "CLI-UNINSTALL-CRASH-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "SIGKILL partial uninstall restored all files and preserved user content",
+      "evidence": "evidence/cli/uninstall-interruption-results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_PASSED"
+    },
+    {
+      "testId": "ARCH-REUSE-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "72 unique IDs/paths; controlled Core 1.1.0 propagated once to combined Forge/Enterprise output",
+      "evidence": "evidence/workflows/architecture-results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_PASSED"
+    },
+    {
+      "testId": "WF-RECOVERY-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "Representative success/failure/overwrite tests passed; automatic resume and approval rejection unsupported",
+      "evidence": "evidence/workflows/workflow-results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_PASSED_WITH_LIMITS"
+    },
+    {
+      "testId": "IND-PACKS-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "Six synthetic pack scenarios and 12 evaluation cases passed with review gates",
+      "evidence": "evidence/industry-packs/results.json",
+      "verificationStatus": "AUTOMATED_LOCAL_PASSED"
+    },
+    {
+      "testId": "HOST-CONSISTENCY-001",
+      "commit": null,
+      "hostVersion": "all declared",
+      "executedAt": "2026-12-12",
+      "actualResult": "Codex and Kimi produced equivalent intended find-usage outcomes with different native execution; broader comparison and independent review pending",
+      "evidence": "compatibility-report.md",
+      "verificationStatus": "PARTIAL_REPRESENTATIVE_COMPARISON"
+    },
+    {
+      "testId": "PERF-LOCAL-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "Five-run local CLI/workflow baseline and generated package sizes recorded",
+      "evidence": "evidence/performance/results.json",
+      "verificationStatus": "MEASURED_LOCAL"
+    },
+    {
+      "testId": "RELEASE-FREEZE-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-12",
+      "actualResult": "Approved asset set and maintainer sign-off intent exist; no frozen commit, independent reviews or final scoped approval",
+      "evidence": "signoff/approval-record.md",
+      "verificationStatus": "BLOCKED_FREEZE_AND_FINAL_REVIEW"
+    },
+    {
+      "testId": "SEC-REPORT-001",
+      "commit": null,
+      "hostVersion": null,
+      "executedAt": "2026-12-13",
+      "actualResult": "GitHub private advisories preferred, but no reporting repository exists; no URL or verification available",
+      "evidence": "docs/security/reporting-destination-status.md",
+      "verificationStatus": "BLOCKED_NO_REPORTING_REPOSITORY"
+    }
+  ]
+}

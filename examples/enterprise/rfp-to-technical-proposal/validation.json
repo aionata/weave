@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "weave.workflow.execution/v1",
+  "workflowId": "rfp-to-technical-proposal",
+  "status": "PROPOSAL_DRAFT_AWAITING_APPROVAL",
+  "executedAt": "2026-12-12T11:56:09.159948+00:00",
+  "stages": [
+    {
+      "id": "requirements",
+      "result": "passed"
+    },
+    {
+      "id": "compliance",
+      "result": "passed"
+    },
+    {
+      "id": "architecture",
+      "result": "passed"
+    },
+    {
+      "id": "estimation",
+      "result": "passed"
+    },
+    {
+      "id": "vendor-comparison",
+      "result": "passed"
+    },
+    {
+      "id": "demo-objections",
+      "result": "passed"
+    },
+    {
+      "id": "technical-proposal",
+      "result": "passed"
+    },
+    {
+      "id": "human-approval",
+      "result": "pending"
+    }
+  ],
+  "syntheticData": true,
+  "externalWrites": false,
+  "certificationClaimed": false,
+  "productionReady": false,
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested"
+    },
+    {
+      "host": "codex",
+      "status": "Untested"
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested"
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "inferred": false
+  }
+}

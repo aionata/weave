@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.enterprise.problem-to-poc",
+  "scenarios": [
+    {
+      "id": "delivery-eta-poc",
+      "input": {
+        "brief": "examples/brief.md"
+      },
+      "expected": {
+        "stages": 11,
+        "status": "POC_COMPLETE_NOT_PRODUCTION_READY",
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "incomplete-poc-brief",
+      "input": {
+        "brief": "missing success criteria and unknowns"
+      },
+      "expected": {
+        "status": 1,
+        "validationCreated": false
+      }
+    }
+  ]
+}

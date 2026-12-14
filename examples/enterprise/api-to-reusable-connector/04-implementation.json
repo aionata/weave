@@ -1,0 +1,11 @@
+{
+  "provider": "fake-transport",
+  "providerExecuted": false,
+  "externalWrites": false,
+  "status": 200,
+  "attempts": 2,
+  "mappedRecord": {
+    "id": "C1",
+    "displayName": "Synthetic Customer"
+  }
+}

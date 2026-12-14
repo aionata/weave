@@ -1,0 +1,10 @@
+name: Agent proposal
+description: Propose a specialist agent and sequential fallback
+title: "[Agent]: "
+labels: [agent, needs-review]
+body:
+  - {type: textarea, id: purpose, attributes: {label: Purpose, specialist justification, scope, and examples}, validations: {required: true}}
+  - {type: textarea, id: dependencies, attributes: {label: Minimal tools, permissions, dependencies, escalation, and fallback}, validations: {required: true}}
+  - {type: textarea, id: tests, attributes: {label: Tests, independence evidence, failures, and actual results}, validations: {required: true}}
+  - {type: textarea, id: compatibility, attributes: {label: Host support, versions, evidence, and limitations}, validations: {required: true}}
+  - {type: checkboxes, id: ownership, options: [{label: I confirm licensing, ownership, provenance, and confidentiality details are supplied, required: true}]}

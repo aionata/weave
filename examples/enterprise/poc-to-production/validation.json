@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "weave.workflow.execution/v1",
+  "workflowId": "poc-to-production",
+  "status": "TRANSITION_BLOCKED",
+  "executedAt": "2026-12-12T11:56:09.205070+00:00",
+  "stages": [
+    {
+      "id": "gap-analysis",
+      "result": "passed"
+    },
+    {
+      "id": "security-scalability",
+      "result": "passed"
+    },
+    {
+      "id": "resilience-deployment",
+      "result": "passed"
+    },
+    {
+      "id": "observability-rollback",
+      "result": "passed"
+    },
+    {
+      "id": "runbook",
+      "result": "passed"
+    },
+    {
+      "id": "handover",
+      "result": "passed"
+    },
+    {
+      "id": "human-approval",
+      "result": "pending"
+    }
+  ],
+  "syntheticData": true,
+  "productionReady": false,
+  "deploymentExecuted": false,
+  "externalWrites": false,
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested"
+    },
+    {
+      "host": "codex",
+      "status": "Untested"
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested"
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "inferred": false
+  }
+}

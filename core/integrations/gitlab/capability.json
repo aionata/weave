@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "weave.integration/v1",
+  "id": "weave.forge.gitlab",
+  "kind": "integration",
+  "name": "gitlab",
+  "version": "1.0.0",
+  "edition": "CORE",
+  "summary": "GitLab operations through an authenticated glab adapter",
+  "description": "Use when an WEAVE capability needs GitLab operations through a declared glab adapter with explicit availability and external-write handling.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "provider": {
+    "name": "GitLab",
+    "category": "forge",
+    "vendorNeutral": false
+  },
+  "operations": [
+    {
+      "id": "merge-requests.create",
+      "description": "merge-requests.create through the glab adapter",
+      "required": true,
+      "readOnly": false,
+      "approvalRequired": true,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Operation-specific request approved by the user"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual provider result or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Provider or CLI is unavailable",
+          "action": "Report unavailable without simulating a result"
+        }
+      ]
+    },
+    {
+      "id": "merge-requests.view",
+      "description": "merge-requests.view through the glab adapter",
+      "required": false,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Operation-specific request approved by the user"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual provider result or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Provider or CLI is unavailable",
+          "action": "Report unavailable without simulating a result"
+        }
+      ]
+    },
+    {
+      "id": "merge-requests.comments",
+      "description": "merge-requests.comments through the glab adapter",
+      "required": false,
+      "readOnly": false,
+      "approvalRequired": true,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Operation-specific request approved by the user"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual provider result or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Provider or CLI is unavailable",
+          "action": "Report unavailable without simulating a result"
+        }
+      ]
+    },
+    {
+      "id": "merge-requests.diff",
+      "description": "merge-requests.diff through the glab adapter",
+      "required": false,
+      "readOnly": true,
+      "approvalRequired": false,
+      "inputs": [
+        {
+          "name": "request",
+          "type": "object",
+          "required": true,
+          "description": "Operation-specific request approved by the user"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "object",
+          "description": "Actual provider result or explicit failure"
+        }
+      ],
+      "failures": [
+        {
+          "condition": "Provider or CLI is unavailable",
+          "action": "Report unavailable without simulating a result"
+        }
+      ]
+    }
+  ],
+  "authentication": {
+    "type": "cli-session",
+    "credentialNames": [],
+    "scopes": [
+      "gitlab:read",
+      "gitlab:write"
+    ]
+  },
+  "configuration": {
+    "cliCommand": "glab",
+    "authenticationCheck": "glab auth status"
+  },
+  "permissions": {
+    "read": [
+      "gitlab:read"
+    ],
+    "write": [
+      "gitlab:write"
+    ],
+    "externalWrites": "approval-required"
+  },
+  "failureModes": [
+    {
+      "condition": "CLI or authentication is unavailable",
+      "action": "Stop and report unavailable without simulating success"
+    },
+    {
+      "condition": "External write is ambiguous",
+      "action": "Verify actual remote state before retrying or reporting completion"
+    }
+  ],
+  "security": {
+    "dataClassification": "Repository, review, issue, dependency, and vulnerability data may be internal and must be redacted from public output",
+    "tlsRequired": true,
+    "redaction": [
+      "bearer tokens",
+      "customer data",
+      "secret values in issue content"
+    ],
+    "auditRequirements": [
+      "Record operation, issue ID, approval, result, and redacted readback evidence",
+      "Never record the bearer token or full sensitive issue content"
+    ]
+  },
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "optional"
+  },
+  "fallbacks": [
+    {
+      "condition": "CLI adapter or provider is unavailable",
+      "action": "Report unavailable and use documented manual steps without simulating success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved provider operations only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use minimum access and redacted logs. Never expose tokens, customer data, or sensitive provider content."
+  },
+  "definition": {
+    "entrypoint": "INTEGRATION.md",
+    "requiredSections": [
+      "Provider",
+      "Required capabilities",
+      "Authentication",
+      "Configuration",
+      "Permissions",
+      "Tool operations",
+      "Failure modes",
+      "Security considerations",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "Authenticated fake-provider operations return actual results or explicit failures",
+      "External writes require approval and actual readback",
+      "Missing CLI/authentication never produces simulated success"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "migration",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Core Engineering"
+    ],
+    "tags": [
+      "gitlab",
+      "integration",
+      "cli"
+    ],
+    "bundles": [
+      "core"
+    ]
+  }
+}

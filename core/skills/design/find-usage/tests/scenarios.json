@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.design.find-usage",
+  "scenarios": [
+    {
+      "id": "class-usage-tracing",
+      "input": {
+        "symbol": "Calculator",
+        "productionSource": "export class Calculator {}\nconst calculator = new Calculator();\ncalculator.add(1, 2);\n"
+      },
+      "expected": {
+        "evidence": [
+          "Calculator",
+          "new Calculator",
+          ".add("
+        ],
+        "excludeTests": true
+      }
+    },
+    {
+      "id": "unused-public-method",
+      "input": {
+        "symbol": "Calculator.reset",
+        "callSites": []
+      },
+      "expected": {
+        "unusedMethods": [
+          "reset"
+        ],
+        "inventedCallSites": false
+      }
+    }
+  ]
+}

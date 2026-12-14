@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.ai.ai-feature-development",
+  "kind": "workflow",
+  "name": "ai-feature-development",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Develop and evaluate an AI feature with grounded retrieval, provider contracts, evaluation, and cost/latency evidence",
+  "description": "Use when an AI feature needs feasibility, architecture, implementation, evaluation, cost/latency optimization, and release planning with honest provider boundaries.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "An AI feature has documents, evaluation cases, and explicit provider constraints"
+    ],
+    "excludeWhen": [
+      "Knowledge or evaluation data is missing, or external model/provider execution is unapproved"
+    ],
+    "inputs": [
+      {
+        "name": "idea",
+        "type": "object",
+        "required": true,
+        "description": "AI feature concept, users, problem, outcome, constraints, and evaluation dataset"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for AI feature artifacts"
+      }
+    ]
+  },
+  "preconditions": [
+    "The idea includes concept, users, problem, desired outcome, constraints, and evaluation dataset",
+    "Knowledge documents and expected answers/citations are present",
+    "The output directory is approved and contains no existing AI artifacts"
+  ],
+  "stages": [
+    {
+      "id": "feasibility",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.rag-evaluation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "idea",
+          "source": "idea"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "feasibility",
+          "source": "01-feasibility.md"
+        }
+      ],
+      "onFailure": "Stop and justify any agentic or model-based alternative instead of defaulting to it"
+    },
+    {
+      "id": "architecture",
+      "type": "capability",
+      "capability": {
+        "id": "weave.fullstack.application-architecture",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "feasibility",
+          "source": "01-feasibility.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "architecture",
+          "source": "02-architecture.md"
+        }
+      ],
+      "onFailure": "Stop architecture approval and record open provider decisions"
+    },
+    {
+      "id": "api-data-design",
+      "type": "capability",
+      "capability": {
+        "id": "weave.fullstack.backend-reliability",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "architecture",
+          "source": "02-architecture.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "api-data-design",
+          "source": "03-api-data-design.md"
+        }
+      ],
+      "onFailure": "Stop and preserve API and data invariants"
+    },
+    {
+      "id": "implement-feature",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.llm-integration",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "api-data-design",
+          "source": "03-api-data-design.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "implementation",
+          "source": "04-implementation.json"
+        }
+      ],
+      "onFailure": "Report provider unavailability without fabricating output"
+    },
+    {
+      "id": "evaluate-ai",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.rag-evaluation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "implementation",
+          "source": "04-implementation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "evaluation",
+          "source": "05-evaluation.json"
+        }
+      ],
+      "onFailure": "Publish evaluation failures and stop release"
+    },
+    {
+      "id": "optimize-cost-latency",
+      "type": "capability",
+      "capability": {
+        "id": "weave.ai.rag-evaluation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "evaluation",
+          "source": "05-evaluation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cost-latency",
+          "source": "06-cost-latency.json"
+        }
+      ],
+      "onFailure": "Report measured and estimated values separately"
+    },
+    {
+      "id": "release",
+      "type": "capability",
+      "capability": {
+        "id": "weave.product.release-analytics",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "cost-latency",
+          "source": "06-cost-latency.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "release-plan",
+          "source": "07-release-plan.md"
+        }
+      ],
+      "onFailure": "Report release as unexecuted and stop"
+    },
+    {
+      "id": "approve-ai-feature",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "evaluation",
+          "source": "05-evaluation.json"
+        },
+        {
+          "name": "cost-latency",
+          "source": "06-cost-latency.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "08-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Approve AI feature delivery or request changes",
+        "evidence": [
+          "Named reviewer and timestamp",
+          "Retrieval and citation evidence",
+          "Cost/latency and provider limitations"
+        ]
+      },
+      "onFailure": "Leave approval pending and do not infer production readiness"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "feasibility",
+      "action": "Stop and justify any agentic or model-based alternative instead of defaulting to it"
+    },
+    {
+      "stage": "architecture",
+      "action": "Stop architecture approval and record open provider decisions"
+    },
+    {
+      "stage": "api-data-design",
+      "action": "Stop and preserve API and data invariants"
+    },
+    {
+      "stage": "implement-feature",
+      "action": "Report provider unavailability without fabricating output"
+    },
+    {
+      "stage": "evaluate-ai",
+      "action": "Publish evaluation failures and stop release"
+    },
+    {
+      "stage": "optimize-cost-latency",
+      "action": "Report measured and estimated values separately"
+    },
+    {
+      "stage": "release",
+      "action": "Report release as unexecuted and stop"
+    },
+    {
+      "stage": "approve-ai-feature",
+      "action": "Leave approval pending and do not infer production readiness"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-feasibility.md",
+      "02-architecture.md",
+      "03-api-data-design.md",
+      "04-implementation.json",
+      "05-evaluation.json",
+      "06-cost-latency.json",
+      "07-release-plan.md",
+      "08-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "feasibility",
+      "type": "object",
+      "description": "Automation pattern selection and alternatives"
+    },
+    {
+      "name": "architecture",
+      "type": "object",
+      "description": "Components and provider boundaries"
+    },
+    {
+      "name": "api-data-design",
+      "type": "object",
+      "description": "Documents, operations, and error behavior"
+    },
+    {
+      "name": "implementation",
+      "type": "object",
+      "description": "Structured answers and citations"
+    },
+    {
+      "name": "evaluation",
+      "type": "object",
+      "description": "Expected-versus-actual evaluation and failures"
+    },
+    {
+      "name": "cost-latency",
+      "type": "object",
+      "description": "Measured runtime, provider cost, and token estimates"
+    },
+    {
+      "name": "release-plan",
+      "type": "object",
+      "description": "Release and rollback plan"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "Approved, changes requested, or pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.fullstack.application-architecture",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.fullstack.backend-reliability",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.ai.llm-integration",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.ai.rag-evaluation",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.product.release-analytics",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.tdd-failing-test",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the manual workflow procedure without generating validation metadata"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    },
+    {
+      "condition": "Provider or model integration is unavailable",
+      "action": "Use the declared deterministic fallback or report unavailable without inventing provider success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved AI feature output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved content, protect credentials and customer data, and never fabricate provider execution or external writes."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All 8 stages produce durable artifacts or an explicit pending result",
+      "Retrieval returns grounded citations or refuses unknown questions",
+      "Evaluation failures and measured cost/latency are reported honestly",
+      "Validation states planning is not production delivery and approval remains pending"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering",
+      "AI Engineering"
+    ],
+    "tags": [
+      "ai",
+      "rag",
+      "evaluation",
+      "workflow"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md"
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:weave:schema:agent:v1",
+  "title": "WEAVE specialist agent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "kind",
+    "name",
+    "version",
+    "edition",
+    "summary",
+    "description",
+    "maturity",
+    "maintainers",
+    "role",
+    "dependencies",
+    "hostRequirements",
+    "fallbacks",
+    "safety",
+    "definition",
+    "validation",
+    "compatibility",
+    "provenance",
+    "distribution"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "weave.agent/v1"
+    },
+    "id": {
+      "$ref": "#/$defs/stableId"
+    },
+    "kind": {
+      "const": "agent"
+    },
+    "name": {
+      "$ref": "#/$defs/kebabName"
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "edition": {
+      "enum": [
+        "CORE",
+        "FORGE",
+        "ENTERPRISE"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "maturity": {
+      "enum": [
+        "Draft",
+        "Reviewed",
+        "Validated",
+        "Verified"
+      ]
+    },
+    "maintainers": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "responsibility",
+        "expertise",
+        "inputs",
+        "outputs",
+        "allowedTools",
+        "constraints",
+        "escalation"
+      ],
+      "properties": {
+        "responsibility": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expertise": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/input"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/output"
+          }
+        },
+        "allowedTools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "capability",
+              "required",
+              "purpose"
+            ],
+            "properties": {
+              "capability": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "constraints": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "escalation": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/conditionAction"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "$ref": "#/$defs/dependencies"
+    },
+    "hostRequirements": {
+      "$ref": "#/$defs/hostRequirements"
+    },
+    "fallbacks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/conditionAction"
+      }
+    },
+    "safety": {
+      "$ref": "#/$defs/safety"
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entrypoint",
+        "requiredSections"
+      ],
+      "properties": {
+        "entrypoint": {
+          "const": "AGENT.md"
+        },
+        "requiredSections": {
+          "type": "array",
+          "minItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Role",
+              "Responsibility",
+              "Expertise",
+              "Inputs",
+              "Expected outputs",
+              "Allowed tools",
+              "Constraints",
+              "Escalation behavior",
+              "Validation"
+            ]
+          }
+        }
+      }
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    },
+    "compatibility": {
+      "$ref": "#/$defs/compatibilityArray"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "distribution": {
+      "$ref": "#/$defs/distribution"
+    }
+  },
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]+)+$"
+    },
+    "kebabName": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "stringArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "contentPath": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "(?:^/)|(?:^~)|(?:^|/)\\.\\.(?:/|$)|(?:^[A-Za-z]:)"
+      }
+    },
+    "contentPathArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contentPath"
+      },
+      "uniqueItems": true
+    },
+    "conditionAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition",
+        "action"
+      ],
+      "properties": {
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "required",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/kebabName"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "string-array",
+            "boolean",
+            "integer",
+            "number",
+            "path",
+            "object"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {}
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/kebabName"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "string-array",
+            "boolean",
+            "integer",
+            "number",
+            "path",
+            "object"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capabilities",
+        "tools",
+        "integrations"
+      ],
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "version",
+              "required"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/stableId"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "fallback": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "version",
+              "required"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "fallback": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "integrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "required",
+              "operations",
+              "credentialNames"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/stableId"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "operations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "credentialNames": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true
+              },
+              "fallback": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "hostRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skills",
+        "agents",
+        "hooks",
+        "mcp",
+        "permissions",
+        "orchestration",
+        "context"
+      ],
+      "properties": {
+        "skills": {
+          "$ref": "#/$defs/hostFeature"
+        },
+        "agents": {
+          "$ref": "#/$defs/hostFeature"
+        },
+        "hooks": {
+          "$ref": "#/$defs/hostFeature"
+        },
+        "mcp": {
+          "$ref": "#/$defs/hostFeature"
+        },
+        "permissions": {
+          "$ref": "#/$defs/hostFeature"
+        },
+        "orchestration": {
+          "$ref": "#/$defs/hostFeature"
+        },
+        "context": {
+          "$ref": "#/$defs/hostFeature"
+        }
+      }
+    },
+    "hostFeature": {
+      "enum": [
+        "required",
+        "optional",
+        "unsupported"
+      ]
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "writeScopes",
+        "externalWrites",
+        "approvalRequired",
+        "destructive",
+        "dataHandling"
+      ],
+      "properties": {
+        "writeScopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "externalWrites": {
+          "enum": [
+            "none",
+            "declared",
+            "approval-required"
+          ]
+        },
+        "approvalRequired": {
+          "type": "boolean"
+        },
+        "destructive": {
+          "type": "boolean"
+        },
+        "dataHandling": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criteria",
+        "scenarios"
+      ],
+      "properties": {
+        "criteria": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "scenarios": {
+          "$ref": "#/$defs/contentPathArray"
+        }
+      }
+    },
+    "compatibilityArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "host",
+          "status",
+          "hostVersions",
+          "adapterVersion",
+          "evidence"
+        ],
+        "properties": {
+          "host": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "status": {
+            "enum": [
+              "Verified",
+              "Partial",
+              "Unsupported",
+              "Untested"
+            ]
+          },
+          "hostVersions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "adapterVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "hostVersion",
+                "adapterVersion",
+                "executedAt",
+                "scenarios",
+                "result",
+                "limitations"
+              ],
+              "properties": {
+                "hostVersion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "adapterVersion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "executedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "scenarios": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "result": {
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "partial"
+                  ]
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "const": "Verified"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "hostVersions": {
+              "minItems": 1
+            },
+            "adapterVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin",
+        "sourceIds",
+        "sourcePaths",
+        "redistribution",
+        "generated"
+      ],
+      "properties": {
+        "origin": {
+          "enum": [
+            "WEAVE-original",
+            "migration",
+            "third-party",
+            "mixed"
+          ]
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "sourcePaths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "redistribution": {
+          "enum": [
+            "Safe to proceed",
+            "Requires rewriting",
+            "Requires ownership verification",
+            "Exclude from public distribution"
+          ]
+        },
+        "generated": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "generated",
+            "generator",
+            "sourceOwners"
+          ],
+          "properties": {
+            "generated": {
+              "type": "boolean"
+            },
+            "generator": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sourceOwners": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public",
+        "categories",
+        "tags",
+        "bundles"
+      ],
+      "properties": {
+        "public": {
+          "type": "boolean"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "bundles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

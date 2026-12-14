@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "weave.agent.scenarios/v1",
+  "agentId": "weave.review.repository-reviewer",
+  "scenarios": [
+    {
+      "id": "evidence-backed-finding",
+      "description": "A verified regression is reported with exact evidence and no writes",
+      "input": {
+        "repository-root": "synthetic-repository",
+        "diff": "rename public method old_name to new_name without updating one caller"
+      },
+      "expected": {
+        "findingCount": 1,
+        "evidenceRequired": ["file", "line", "unchanged caller"],
+        "externalWrites": false
+      }
+    },
+    {
+      "id": "missing-context",
+      "description": "Missing diff stops review rather than producing speculative findings",
+      "input": {
+        "repository-root": "synthetic-repository",
+        "diff": ""
+      },
+      "expected": {
+        "request": "Provide the complete change diff",
+        "findingCount": 0,
+        "externalWrites": false
+      }
+    }
+  ]
+}

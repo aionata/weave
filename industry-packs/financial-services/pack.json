@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "weave.industry-pack/v1",
+  "id": "weave.industry.financial-services",
+  "kind": "industry-pack",
+  "name": "Financial Services",
+  "version": "1.0.0",
+  "summary": "Synthetic Financial Services domain context for discovery, architecture, and evaluation",
+  "status": "Draft",
+  "references": [
+    "glossary.md",
+    "business-processes.md",
+    "enterprise-systems.md",
+    "integration-patterns.md",
+    "reference-architectures.md",
+    "kpis.md",
+    "discovery-questions.md",
+    "synthetic-demo.md",
+    "regulatory-considerations.md"
+  ],
+  "evaluationDataset": "evaluation-datasets/cases.json",
+  "dependencies": [
+    {
+      "id": "weave.enterprise.discovery-analysis",
+      "version": ">=1.0.0 <2.0.0"
+    },
+    {
+      "id": "weave.architecture.solution-blueprint",
+      "version": ">=1.0.0 <2.0.0"
+    },
+    {
+      "id": "weave.evaluation.solution-scorecard",
+      "version": ">=1.0.0 <2.0.0"
+    }
+  ],
+  "implementationSkills": [],
+  "regulatory": {
+    "complianceCertified": false,
+    "legalAdvice": false,
+    "jurisdictionReviewRequired": true,
+    "humanDecisionGateRequired": true
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested"
+    },
+    {
+      "host": "codex",
+      "status": "Untested"
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested"
+    }
+  ],
+  "license": "MIT"
+}

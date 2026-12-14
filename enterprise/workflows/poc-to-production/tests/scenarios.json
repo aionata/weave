@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.enterprise.poc-to-production",
+  "scenarios": [
+    {
+      "id": "synthetic",
+      "input": {
+        "poc": "examples/enterprise/poc-to-production/poc.json"
+      },
+      "expected": {
+        "status": "TRANSITION_PLAN_COMPLETE_AWAITING_APPROVAL",
+        "externalWrites": false
+      }
+    }
+  ]
+}

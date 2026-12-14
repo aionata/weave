@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.integration.scenarios/v1",
+  "integrationId": "weave.integration.rest-connector",
+  "scenarios": [
+    {
+      "id": "fake-provider-contract",
+      "operation": "http.request",
+      "input": {
+        "request": "synthetic"
+      },
+      "expected": {
+        "providerExecuted": false,
+        "contractVerified": true
+      }
+    }
+  ]
+}

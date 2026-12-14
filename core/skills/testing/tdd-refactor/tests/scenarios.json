@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.tdd-refactor",
+  "scenarios": [
+    {
+      "id": "behavior-preserving-refactor",
+      "input": {
+        "productionSource": "export function add(a, b) { return a + b; }\nexport const multiply = (a, b) => a * b;\n"
+      },
+      "expected": {
+        "exitStatus": 0,
+        "testSourceUnchanged": true,
+        "behaviorChanged": false
+      }
+    },
+    {
+      "id": "review-finding-requires-verification",
+      "input": {
+        "candidateFinding": "possible API regression",
+        "evidenceAvailable": false
+      },
+      "expected": {
+        "findingApplied": false,
+        "verifyBeforeChange": true,
+        "testsRerun": true
+      }
+    }
+  ]
+}

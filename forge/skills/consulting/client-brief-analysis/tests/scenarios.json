@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.discovery.client-brief-analysis",
+  "scenarios": [
+    {
+      "id": "brief-facts-and-unknowns",
+      "input": {
+        "brief": "QueueLess synthetic brief",
+        "unknowns": [
+          "notifications",
+          "timezone",
+          "hosting"
+        ]
+      },
+      "expected": {
+        "factsSeparated": true,
+        "unknownsLabelled": true,
+        "requirementsInvented": false
+      }
+    }
+  ]
+}

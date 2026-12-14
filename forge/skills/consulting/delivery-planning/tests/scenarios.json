@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.delivery.delivery-planning",
+  "scenarios": [
+    {
+      "id": "monolith-delivery-plan",
+      "input": {
+        "requirements": "QueueLess booking",
+        "stack": "Node.js/TypeScript/SQLite"
+      },
+      "expected": {
+        "architecture": "monolith",
+        "tddStagesPresent": true,
+        "rollbackPresent": true,
+        "productionDelivered": false
+      }
+    }
+  ]
+}

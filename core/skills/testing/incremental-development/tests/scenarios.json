@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.incremental-development",
+  "scenarios": [
+    {
+      "id": "representative-validated-first",
+      "input": {
+        "pattern": "rename API method",
+        "representativeStatus": 0
+      },
+      "expected": {
+        "repeatAllowed": true,
+        "validatedInstances": 1
+      }
+    },
+    {
+      "id": "representative-failure-stops-rollout",
+      "input": {
+        "pattern": "rename API method",
+        "representativeStatus": 1
+      },
+      "expected": {
+        "repeatAllowed": false,
+        "patternRevised": true
+      }
+    }
+  ]
+}

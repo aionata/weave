@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.delivery.delivery-planning",
+  "kind": "skill",
+  "name": "delivery-planning",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Plan architecture, scaffolding, TDD implementation, deployment, and rollback around the existing stack",
+  "description": "Use when approved requirements need an architecture decision, implementation plan, deployment plan, and evidence boundaries.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when approved requirements need an architecture decision, implementation plan, deployment plan, and evidence boundaries."
+    ],
+    "excludeWhen": [
+      "Required facts, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "requirements",
+      "type": "object",
+      "required": true,
+      "description": "Approved requirements, constraints, and open architecture decisions"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "delivery-plan",
+      "type": "object",
+      "description": "Architecture decision, scaffold and TDD stages, deployment plan, rollback, and evidence requirements"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved workflow artifacts only"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved client content, protect confidential information, and make no unapproved external commitments."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Architecture and alternatives are justified by constraints",
+      "Implementation and deployment steps have acceptance evidence",
+      "Planning and execution are distinguished"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering"
+    ],
+    "tags": [
+      "consulting",
+      "client-delivery"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.enterprise.problem-to-poc",
+  "kind": "workflow",
+  "name": "problem-to-poc",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Build and evaluate a reproducible POC with synthetic data, explicit integrations, and production boundaries",
+  "description": "Use when an enterprise problem needs a complete POC lifecycle from scope and architecture through implementation, tests, evaluation, demo, and handover.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "A POC brief includes problem, users, desired outcome, constraints, success criteria, and unknowns"
+    ],
+    "excludeWhen": [
+      "Required scope is missing or production/customer integration is unapproved"
+    ],
+    "inputs": [
+      {
+        "name": "brief",
+        "type": "path",
+        "required": true,
+        "description": "Synthetic or approved POC brief"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for POC artifacts"
+      }
+    ]
+  },
+  "preconditions": [
+    "The brief includes problem, users, desired outcome, constraints, success criteria, and unknowns",
+    "The output directory is approved and contains no existing POC artifacts",
+    "Synthetic data and mocked integration boundaries are explicit"
+  ],
+  "stages": [
+    {
+      "id": "scope",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-scope",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "brief",
+          "source": "brief"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scope",
+          "source": "01-scope.md"
+        }
+      ],
+      "onFailure": "Stop without production scope claims"
+    },
+    {
+      "id": "success-criteria",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-scope",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "scope",
+          "source": "01-scope.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success-criteria",
+          "source": "02-success-criteria.md"
+        }
+      ],
+      "onFailure": "Stop without measurable acceptance criteria"
+    },
+    {
+      "id": "architecture",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-implementation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "success-criteria",
+          "source": "02-success-criteria.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "architecture",
+          "source": "03-architecture.md"
+        }
+      ],
+      "onFailure": "Stop architecture and record open decisions"
+    },
+    {
+      "id": "scaffolding",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-implementation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "architecture",
+          "source": "03-architecture.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scaffold",
+          "source": "04-scaffold.md"
+        }
+      ],
+      "onFailure": "Stop without reproducible setup"
+    },
+    {
+      "id": "synthetic-data",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-implementation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "scaffold",
+          "source": "04-scaffold.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "data",
+          "source": "05-data.json"
+        }
+      ],
+      "onFailure": "Stop without approved synthetic data"
+    },
+    {
+      "id": "integrations",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-implementation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "data",
+          "source": "05-data.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "integrations",
+          "source": "06-integrations.json"
+        }
+      ],
+      "onFailure": "Label unavailable or mocked providers and stop unapproved writes"
+    },
+    {
+      "id": "implementation",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-implementation",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "integrations",
+          "source": "06-integrations.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "implementation",
+          "source": "07-implementation.json"
+        }
+      ],
+      "onFailure": "Report implementation failure without production claims"
+    },
+    {
+      "id": "testing",
+      "type": "capability",
+      "capability": {
+        "id": "weave.testing.generate-tests",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "implementation",
+          "source": "07-implementation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "test-report",
+          "source": "08-test-report.json"
+        }
+      ],
+      "onFailure": "Publish test failures and stop evaluation success"
+    },
+    {
+      "id": "evaluation",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-evaluation-handover",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "test-report",
+          "source": "08-test-report.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "evaluation",
+          "source": "09-evaluation.json"
+        }
+      ],
+      "onFailure": "Publish expected-versus-actual failures"
+    },
+    {
+      "id": "demo-handover",
+      "type": "capability",
+      "capability": {
+        "id": "weave.poc.poc-evaluation-handover",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "evaluation",
+          "source": "09-evaluation.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "demo-handover",
+          "source": "10-demo-handover.md"
+        }
+      ],
+      "onFailure": "Keep handover pending and document limitations"
+    },
+    {
+      "id": "approve-poc",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "evaluation",
+          "source": "09-evaluation.json"
+        },
+        {
+          "name": "demo-handover",
+          "source": "10-demo-handover.md"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "approval-decision",
+          "source": "11-approval.md"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Accept POC evidence or request changes",
+        "evidence": [
+          "Named reviewer and timestamp",
+          "Actual tests and expected-result comparison",
+          "Mocked integrations and production limitations"
+        ]
+      },
+      "onFailure": "Leave approval pending and do not infer production readiness"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "scope",
+      "action": "Stop without production scope claims"
+    },
+    {
+      "stage": "success-criteria",
+      "action": "Stop without measurable acceptance criteria"
+    },
+    {
+      "stage": "architecture",
+      "action": "Stop architecture and record open decisions"
+    },
+    {
+      "stage": "scaffolding",
+      "action": "Stop without reproducible setup"
+    },
+    {
+      "stage": "synthetic-data",
+      "action": "Stop without approved synthetic data"
+    },
+    {
+      "stage": "integrations",
+      "action": "Label unavailable or mocked providers and stop unapproved writes"
+    },
+    {
+      "stage": "implementation",
+      "action": "Report implementation failure without production claims"
+    },
+    {
+      "stage": "testing",
+      "action": "Publish test failures and stop evaluation success"
+    },
+    {
+      "stage": "evaluation",
+      "action": "Publish expected-versus-actual failures"
+    },
+    {
+      "stage": "demo-handover",
+      "action": "Keep handover pending and document limitations"
+    },
+    {
+      "stage": "approve-poc",
+      "action": "Leave approval pending and do not infer production readiness"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "01-scope.md",
+      "02-success-criteria.md",
+      "03-architecture.md",
+      "04-scaffold.md",
+      "05-data.json",
+      "06-integrations.json",
+      "07-implementation.json",
+      "08-test-report.json",
+      "09-evaluation.json",
+      "10-demo-handover.md",
+      "11-approval.md",
+      "validation.json"
+    ],
+    "rules": [
+      "The deterministic runner refuses existing artifacts and does not automatically resume",
+      "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
+      "Never overwrite existing artifacts without approval",
+      "Missing approval evidence means pending"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "scope",
+      "type": "object",
+      "description": "POC scope and exclusions"
+    },
+    {
+      "name": "success-criteria",
+      "type": "object",
+      "description": "Measurable acceptance criteria"
+    },
+    {
+      "name": "architecture",
+      "type": "object",
+      "description": "POC components and integration boundaries"
+    },
+    {
+      "name": "implementation",
+      "type": "object",
+      "description": "Actual POC implementation and outputs"
+    },
+    {
+      "name": "test-report",
+      "type": "object",
+      "description": "Executed test commands and results"
+    },
+    {
+      "name": "evaluation",
+      "type": "object",
+      "description": "Expected-versus-actual evaluation"
+    },
+    {
+      "name": "demo-handover",
+      "type": "object",
+      "description": "Reproducible demo and limitations"
+    },
+    {
+      "name": "approval-decision",
+      "type": "string",
+      "description": "Accepted, changes requested, or pending"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.poc.poc-scope",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.poc.poc-implementation",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.poc.poc-evaluation-handover",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.generate-tests",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.testing.tdd-failing-test",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      },
+      {
+        "id": "weave.review.review-for-regressions",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "version": "*",
+        "required": true,
+        "fallback": "Use the manual workflow procedure without generating validation metadata"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Execute all stages sequentially with durable artifacts"
+    },
+    {
+      "condition": "External provider is unavailable",
+      "action": "Use the declared mock and label provider behavior unverified"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved POC output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved data, label mocked integrations, protect customer information, and never infer production readiness from POC success."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All 11 stages produce durable artifacts or an explicit pending result",
+      "Synthetic data, local integrations, and mocked providers are labelled",
+      "Tests and expected-result evaluation actually execute",
+      "Validation states POC completion is not production readiness and approval remains pending"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "poc",
+      "evaluation",
+      "workflow"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  },
+  "references": [
+    "assets/poc-template/README.md",
+    "assets/poc-template/poc.py",
+    "assets/poc-template/test_poc.py",
+    "assets/poc-template/data/events.json",
+    "assets/poc-template/expected.json"
+  ],
+  "scripts": [
+    "scripts/run-workflow.py"
+  ],
+  "examples": [
+    "examples/workflow.md",
+    "examples/brief.md"
+  ]
+}

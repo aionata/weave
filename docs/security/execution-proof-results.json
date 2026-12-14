@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "weave.security.execution-proof/v1",
+  "date": "2026-12-12",
+  "environment": "Disposable macOS temporary directories only",
+  "results": [
+    {
+      "id": "SEC-CLI-001",
+      "command": "uninstall with traversal path in disposable lock",
+      "exit": 0,
+      "outsideFileSurvived": false,
+      "confirmed": true
+    },
+    {
+      "id": "SEC-CLI-002",
+      "command": "install through disposable parent-directory symlink",
+      "exit": 0,
+      "fileWrittenOutsideTarget": true,
+      "confirmed": true
+    },
+    {
+      "id": "SEC-CLI-003",
+      "command": "update with changed selected capability set",
+      "installExit": 0,
+      "updateExit": 0,
+      "oldFileRemains": true,
+      "oldFileStillOwned": false,
+      "confirmed": true
+    }
+  ]
+}

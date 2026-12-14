@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.transition.gap-analysis",
+  "scenarios": [
+    {
+      "id": "synthetic-evidence",
+      "input": {
+        "evidence": "Synthetic supplied requirements and test reports"
+      },
+      "expected": {
+        "traceable": true,
+        "externalWrites": false,
+        "productionApproved": false
+      }
+    }
+  ]
+}

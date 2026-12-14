@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.architecture.solution-blueprint",
+  "scenarios": [
+    {
+      "id": "complete-solution-blueprint",
+      "input": {
+        "requirements": "LogiTrack shared status and exceptions"
+      },
+      "expected": {
+        "hldPresent": true,
+        "lldPresent": true,
+        "apiEventDesignPresent": true,
+        "securityPresent": true,
+        "productionFactsInvented": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "weave.gate-a-current-evidence/v1",
+  "recordedAt": "2026-12-14T18:21:31Z",
+  "sourceIdentity": {
+    "status": "PENDING_HUMAN_AUTHORIZED_SOURCE_FREEZE",
+    "gitCommit": null,
+    "sourceSnapshotSha256": null,
+    "privateRepository": null
+  },
+  "candidate": {
+    "version": "0.1.0",
+    "sha256": "457f591368cf51b2a30eaaa4072098a7186ed5aad3c81a99ee4642b3da9a3459",
+    "files": 638,
+    "verificationExit": 0,
+    "distributionAuthorized": false
+  },
+  "toolchain": {
+    "node": "20.19.4",
+    "npm": "10.8.2",
+    "python": "3.14.7",
+    "typescript": "5.9.3"
+  },
+  "validation": {
+    "command": "npm --prefix packages/validator test",
+    "runs": [
+      {
+        "exit": 0,
+        "tests": 247,
+        "pass": 247,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "recordedAt": "2026-12-14T18:21:31Z",
+        "environment": "Independent clean copy A; Node.js 20.19.4 on macOS"
+      },
+      {
+        "exit": 0,
+        "tests": 247,
+        "pass": 247,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "recordedAt": "2026-12-14T18:21:31Z",
+        "environment": "Independent clean copy B; Node.js 20.19.4 on macOS"
+      }
+    ]
+  },
+  "focusedValidation": {
+    "command": "node --test --test-name-pattern='release generator keeps execution evidence' packages/validator/dist/tests/release/release.test.js",
+    "runs": [
+      {
+        "exit": 0,
+        "tests": 7,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 6,
+        "todo": 0,
+        "recordedAt": "2026-12-14T18:15:26Z",
+        "environment": "Phase 3B original working tree; focused generator regression with six unrelated release tests skipped"
+      }
+    ]
+  },
+  "securityChecks": {
+    "status": "COMPLETED_LOCAL_HEURISTIC_AND_OFFLINE_CHECKS",
+    "sourceSecretScan": {
+      "matches": 0,
+      "scanType": "heuristic",
+      "securityCertified": false
+    },
+    "candidateSecretScan": {
+      "filesScannedIncludingCandidateMetadata": 639,
+      "matches": 0,
+      "scanType": "heuristic",
+      "securityCertified": false
+    },
+    "offlineDependencyAudit": {
+      "exit": 0,
+      "vulnerabilities": 0,
+      "onlineAdvisoryRefresh": "NOT_PERFORMED"
+    }
+  },
+  "operationalEvidence": {
+    "securityChannelTest": "NOT_STARTED",
+    "defectChannelTest": "NOT_STARTED",
+    "accessAndRevocationTest": "NOT_STARTED",
+    "withdrawalAndReplacementExercise": "NOT_STARTED",
+    "humanGateAApproval": "AWAITING_HUMAN_ASSIGNMENT"
+  }
+}

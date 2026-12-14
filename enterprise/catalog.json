@@ -1,0 +1,616 @@
+{
+  "schemaVersion": "weave.enterprise.catalog/v1",
+  "edition": "ENTERPRISE",
+  "status": "PARTIAL_IMPLEMENTATION",
+  "date": "2026-12-12",
+  "coreRegistry": "core/registry.json",
+  "reuseRules": [
+    "Core capabilities are referenced by ID and version range, never copied",
+    "PROPOSED_NEW_BUILD entries are gap analysis, not implemented skills",
+    "Customer facts, assumptions, unknowns, and recommendations remain separate",
+    "Agentic architectures require explicit justification and human approval/escalation",
+    "A working POC is never presented as production readiness",
+    "Organization-specific source candidates and operational runtimes are excluded"
+  ],
+  "categories": [
+    {
+      "id": "enterprise-discovery",
+      "name": "Enterprise discovery",
+      "coreCapabilities": [
+        "weave.context.context-audit",
+        "weave.design.find-usage",
+        "weave.design.review-design-doc"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.enterprise.problem-framing",
+          "responsibility": "Frame enterprise problems, outcomes, scope, and success evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.enterprise.stakeholder-analysis",
+          "responsibility": "Map stakeholders, authority, incentives, constraints, and decision gates",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.enterprise.current-state-assessment",
+          "responsibility": "Assess current systems, processes, data, and operational constraints",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.enterprise.process-mapping",
+          "responsibility": "Map current/future business processes, handoffs, controls, and exceptions",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.enterprise.automation-opportunity",
+          "responsibility": "Evaluate automation opportunities with value, risk, and feasibility evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "requirements-process-analysis",
+      "name": "Requirements and process analysis",
+      "coreCapabilities": [
+        "weave.design.review-design-doc",
+        "weave.design.find-usage",
+        "weave.testing.generate-tests"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.enterprise.requirements-engineering",
+          "responsibility": "Define functional and non-functional requirements with traceable acceptance",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.enterprise.process-analysis",
+          "responsibility": "Analyze process variation, controls, throughput, and failure paths",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.enterprise.constraint-analysis",
+          "responsibility": "Document legal, security, data, platform, and organizational constraints",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.enterprise.feasibility-analysis",
+          "responsibility": "Evaluate technical, operational, financial, and organizational feasibility",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "solution-architecture",
+      "name": "Solution architecture",
+      "coreCapabilities": [
+        "weave.design.review-design-doc",
+        "weave.design.design-patterns",
+        "weave.design.find-usage",
+        "weave.testing.test-output-to-logfile"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.architecture.system-context",
+          "responsibility": "Define system context, actors, dependencies, trust boundaries, and assumptions",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.architecture.hld-lld",
+          "responsibility": "Create high-level and low-level designs with component and deployment views",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.architecture.integration-design",
+          "responsibility": "Design API, event, integration, and data-flow architecture",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.architecture.security-boundaries",
+          "responsibility": "Define identity, authorization, network, data, and operational security boundaries",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.architecture.adr-tradeoffs",
+          "responsibility": "Record ADRs, alternatives, tradeoffs, and unresolved decisions",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "agentic-ai-solutions",
+      "name": "Agentic and AI solutions",
+      "coreCapabilities": [
+        "weave.testing.generate-tests",
+        "weave.testing.incremental-development",
+        "weave.review.review-for-regressions"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.ai.automation-pattern-selection",
+          "responsibility": "Evaluate deterministic workflow, rules, traditional software, LLM, single-agent, multi-agent, and hybrid patterns",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.agent-responsibilities",
+          "responsibility": "Define agent responsibilities, tool contracts, permissions, and escalation",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.orchestration-memory",
+          "responsibility": "Design orchestration, state, memory, recovery, and context boundaries",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.human-guardrails",
+          "responsibility": "Define human approval, guardrails, security, and auditability",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.ai.evaluation-observability",
+          "responsibility": "Evaluate quality, failures, operational cost, and observability",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "poc-engineering",
+      "name": "POC engineering",
+      "coreCapabilities": [
+        "weave.testing.incremental-development",
+        "weave.testing.tdd-failing-test",
+        "weave.testing.tdd-make-it-pass",
+        "weave.testing.tdd-refactor",
+        "weave.testing.test-output-to-logfile"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.poc.scope-success-criteria",
+          "responsibility": "Define POC scope, exclusions, success criteria, and evaluation thresholds",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.poc.scaffolding",
+          "responsibility": "Scaffold reproducible POC projects with synthetic fixtures",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.poc.integrations",
+          "responsibility": "Implement and clearly label real versus mocked integrations",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.poc.testing-evaluation",
+          "responsibility": "Execute tests, evaluation scenarios, and failure analysis",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.poc.demo-handover",
+          "responsibility": "Package reproducible demos, known limitations, and handover",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "enterprise-integrations",
+      "name": "Enterprise integrations",
+      "coreCapabilities": [
+        "weave.forge.github",
+        "weave.forge.gitlab",
+        "weave.testing.test-output-to-logfile",
+        "weave.review.review-for-regressions"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.integration.rest-graphql",
+          "responsibility": "Implement REST and GraphQL connectors with explicit contracts",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.integration.oauth-service-auth",
+          "responsibility": "Implement OAuth 2.0 and service authentication with scoped credentials",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.integration.webhooks-events",
+          "responsibility": "Implement webhooks, events, signatures, replay, and idempotency",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.integration.data-mapping",
+          "responsibility": "Map data contracts, transformations, ownership, and validation",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.integration.retry-rate-limit",
+          "responsibility": "Implement retries, rate limits, backoff, and failure recovery",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.integration.contract-testing",
+          "responsibility": "Create contract, integration, and failure-injection tests",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "solution-evaluation",
+      "name": "Solution evaluation",
+      "coreCapabilities": [
+        "weave.testing.generate-tests",
+        "weave.testing.test-output-to-logfile",
+        "weave.review.review-for-regressions",
+        "weave.design.review-design-doc"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.evaluation.functional-reliability",
+          "responsibility": "Evaluate correctness, accuracy, reliability, latency, throughput, and failures",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.evaluation.security-auditability",
+          "responsibility": "Evaluate security, auditability, human escalation, and operational controls",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.evaluation.cost-outcomes",
+          "responsibility": "Evaluate cost per transaction and business outcomes with measured versus estimated labels",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.evaluation.roi-tco",
+          "responsibility": "Support ROI, TCO, savings, and build-versus-buy analysis",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.evaluation.datasets-thresholds",
+          "responsibility": "Create repeatable datasets, procedures, thresholds, and evidence reports",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "presales-proposals",
+      "name": "Presales and proposals",
+      "coreCapabilities": [
+        "weave.design.review-design-doc",
+        "weave.quality.qa-plan",
+        "weave.testing.test-output-to-logfile"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.presales.rfp-extraction",
+          "responsibility": "Extract RFP/RFI requirements and traceability evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.presales.compliance-matrix",
+          "responsibility": "Create compliance matrices without inventing certifications or capabilities",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.presales.technical-proposal",
+          "responsibility": "Write technical proposals, architecture narratives, and assumptions",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.presales.estimation-vendor",
+          "responsibility": "Support estimation, vendor comparisons, and build-versus-buy evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.presales.demo-objections",
+          "responsibility": "Prepare demo narratives and evidence-based technical objections",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "production-transition",
+      "name": "Production transition",
+      "coreCapabilities": [
+        "weave.testing.clean-changed-files",
+        "weave.review.review-for-regressions",
+        "weave.platform.dockerfile-guidelines",
+        "weave.testing.test-output-to-logfile"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.transition.poc-production-gap",
+          "responsibility": "Analyze POC-to-production gaps across code, integrations, data, and operations",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.transition.security-scalability",
+          "responsibility": "Evaluate security readiness, scalability, resilience, and capacity",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.transition.deployment-observability",
+          "responsibility": "Plan deployment, observability, rollback, and operational evidence",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.transition.runbooks-handover",
+          "responsibility": "Create runbooks, ownership, on-call, and production handover",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    },
+    {
+      "id": "solution-accelerators",
+      "name": "Solution accelerators",
+      "coreCapabilities": [
+        "weave.design.design-patterns",
+        "weave.testing.generate-tests",
+        "weave.platform.dockerfile-guidelines"
+      ],
+      "newCapabilities": [
+        {
+          "id": "weave.accelerators.reference-architecture",
+          "responsibility": "Provide reusable reference architectures with explicit assumptions",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.accelerators.poc-template",
+          "responsibility": "Provide a reusable POC project template with tests and synthetic data",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.accelerators.evaluation-harness",
+          "responsibility": "Provide reusable evaluation datasets, runners, and reports",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.accelerators.connector-framework",
+          "responsibility": "Provide reusable connector interfaces and representative adapters",
+          "status": "PROPOSED_NEW_BUILD"
+        },
+        {
+          "id": "weave.accelerators.demo-pack",
+          "responsibility": "Provide synthetic demo packs with real-versus-simulated labels",
+          "status": "PROPOSED_NEW_BUILD"
+        }
+      ]
+    }
+  ],
+  "flagshipWorkflows": [
+    {
+      "id": "discovery-to-solution-blueprint",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "problem framing",
+        "stakeholders",
+        "current state",
+        "process mapping",
+        "requirements and NFRs",
+        "solution architecture",
+        "security and integration",
+        "ADR and approval"
+      ],
+      "sampleProject": "examples/enterprise/discovery-to-solution-blueprint",
+      "validation": "examples/enterprise/discovery-to-solution-blueprint/validation.json"
+    },
+    {
+      "id": "problem-to-poc",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "scope",
+        "success criteria",
+        "architecture",
+        "scaffolding",
+        "synthetic data",
+        "integrations",
+        "implementation",
+        "testing",
+        "evaluation",
+        "demo and handover"
+      ],
+      "sampleProject": "examples/enterprise/problem-to-poc",
+      "validation": "examples/enterprise/problem-to-poc/validation.json"
+    },
+    {
+      "id": "ai-solution-design-and-evaluation",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "automation pattern selection",
+        "agent/tool design",
+        "guardrails",
+        "orchestration and memory",
+        "evaluation",
+        "cost and observability",
+        "approval"
+      ],
+      "sampleProject": "examples/enterprise/ai-solution-design-and-evaluation",
+      "validation": "examples/enterprise/ai-solution-design-and-evaluation/validation.json"
+    },
+    {
+      "id": "api-to-reusable-connector",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "API discovery",
+        "contract and auth",
+        "data mapping",
+        "connector implementation",
+        "retries and rate limits",
+        "contract tests",
+        "handover"
+      ],
+      "sampleProject": "examples/enterprise/api-to-reusable-connector",
+      "validation": "examples/enterprise/api-to-reusable-connector/validation.json"
+    },
+    {
+      "id": "solution-evaluation",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "dataset",
+        "thresholds",
+        "functional and reliability tests",
+        "security and auditability",
+        "cost and outcomes",
+        "evidence report"
+      ],
+      "sampleProject": "examples/enterprise/solution-evaluation",
+      "validation": "examples/enterprise/solution-evaluation/validation.json"
+    },
+    {
+      "id": "rfp-to-technical-proposal",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "RFP extraction",
+        "requirement mapping",
+        "compliance matrix",
+        "architecture",
+        "estimation",
+        "vendor comparison",
+        "proposal"
+      ],
+      "sampleProject": "examples/enterprise/rfp-to-technical-proposal",
+      "validation": "examples/enterprise/rfp-to-technical-proposal/validation.json"
+    },
+    {
+      "id": "poc-to-production",
+      "status": "IMPLEMENTED_DRAFT",
+      "stages": [
+        "gap analysis",
+        "security",
+        "scalability",
+        "resilience",
+        "deployment",
+        "observability",
+        "rollback",
+        "runbooks and handover"
+      ],
+      "sampleProject": "examples/enterprise/poc-to-production",
+      "validation": "examples/enterprise/poc-to-production/validation.json"
+    }
+  ],
+  "implementedCapabilities": [
+    {
+      "id": "weave.enterprise.discovery-analysis",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/discovery/discovery-analysis"
+    },
+    {
+      "id": "weave.enterprise.requirements-feasibility",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/discovery/requirements-feasibility"
+    },
+    {
+      "id": "weave.architecture.solution-blueprint",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/solution-architecture/solution-blueprint"
+    },
+    {
+      "id": "weave.architecture.architecture-decisions",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/solution-architecture/architecture-decisions"
+    },
+    {
+      "id": "weave.ai.automation-pattern-selection",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/agentic-solutions/automation-pattern-selection"
+    },
+    {
+      "id": "weave.ai.agent-solution-design",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/agentic-solutions/agent-solution-design"
+    },
+    {
+      "id": "weave.ai.agent-evaluation",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/agentic-solutions/agent-evaluation"
+    },
+    {
+      "id": "weave.poc.poc-scope",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/poc-engineering/poc-scope"
+    },
+    {
+      "id": "weave.poc.poc-implementation",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/poc-engineering/poc-implementation"
+    },
+    {
+      "id": "weave.poc.poc-evaluation-handover",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/poc-engineering/poc-evaluation-handover"
+    },
+    {
+      "id": "weave.integration.connector-design",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/integrations/connector-design"
+    },
+    {
+      "id": "weave.integration.connector-reliability",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/integrations/connector-reliability"
+    },
+    {
+      "id": "weave.integration.rest-connector",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/integrations/rest-connector"
+    },
+    {
+      "id": "weave.integration.graphql-connector",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/integrations/graphql-connector"
+    },
+    {
+      "id": "weave.evaluation.evaluation-datasets",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/solution-evaluation/evaluation-datasets"
+    },
+    {
+      "id": "weave.evaluation.solution-scorecard",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/solution-evaluation/solution-scorecard"
+    },
+    {
+      "id": "weave.evaluation.business-value-analysis",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/business-value/business-value-analysis"
+    },
+    {
+      "id": "weave.presales.rfp-compliance",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/presales/rfp-compliance"
+    },
+    {
+      "id": "weave.presales.proposal-estimation",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/presales/proposal-estimation"
+    },
+    {
+      "id": "weave.presales.demo-objections",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/presales/demo-objections"
+    },
+    {
+      "id": "weave.transition.gap-analysis",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/production-transition/gap-analysis"
+    },
+    {
+      "id": "weave.transition.operational-readiness",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/production-transition/operational-readiness"
+    },
+    {
+      "id": "weave.transition.handover",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/skills/production-transition/handover"
+    },
+    {
+      "id": "weave.integration.microsoft-graph-connector",
+      "status": "IMPLEMENTED_DRAFT",
+      "path": "enterprise/integrations/microsoft-graph-connector"
+    }
+  ],
+  "implementationEvidence": {
+    "testsPassed": 110,
+    "productionDelivered": false,
+    "deploymentExecuted": false
+  }
+}

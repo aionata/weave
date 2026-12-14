@@ -1,0 +1,923 @@
+{
+  "schemaVersion": "weave.catalog/v1",
+  "edition": "FORGE",
+  "capabilities": [
+    {
+      "id": "weave.ai.ai-feature-development",
+      "kind": "workflow",
+      "name": "ai-feature-development",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Develop and evaluate an AI feature with grounded retrieval, provider contracts, evaluation, and cost/latency evidence",
+      "description": "Use when an AI feature needs feasibility, architecture, implementation, evaluation, cost/latency optimization, and release planning with honest provider boundaries.",
+      "maturity": "Draft",
+      "path": "forge/workflows/ai-feature-development",
+      "categories": [
+        "Product Engineering",
+        "AI Engineering"
+      ],
+      "tags": [
+        "ai",
+        "rag",
+        "evaluation",
+        "workflow"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.fullstack.application-architecture",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.fullstack.backend-reliability",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.ai.llm-integration",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.ai.rag-evaluation",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.product.release-analytics",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.tdd-failing-test",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the manual workflow procedure without generating validation metadata"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.ai.llm-integration",
+      "kind": "skill",
+      "name": "llm-integration",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Implement LLM/provider integrations, structured output, tool contracts, retries, and grounded fallback",
+      "description": "Use when an AI feature needs provider calls, structured answers, tool permissions, validation, retries, and honest unavailable fallbacks.",
+      "maturity": "Draft",
+      "path": "forge/skills/ai-application-engineering/llm-integration",
+      "categories": [
+        "Product Engineering",
+        "AI Engineering"
+      ],
+      "tags": [
+        "fullstack",
+        "ai",
+        "evaluation"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.ai.rag-evaluation",
+      "kind": "skill",
+      "name": "rag-evaluation",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Build RAG retrieval, citation evaluation, cost/latency measurement, and automation pattern selection",
+      "description": "Use when an AI feature needs retrieval, grounding, evaluation datasets, citation checks, cost/latency analysis, and automation pattern selection.",
+      "maturity": "Draft",
+      "path": "forge/skills/ai-application-engineering/rag-evaluation",
+      "categories": [
+        "Product Engineering",
+        "AI Engineering"
+      ],
+      "tags": [
+        "fullstack",
+        "ai",
+        "evaluation"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.delivery.client-brief-to-production-delivery",
+      "kind": "workflow",
+      "name": "client-brief-to-production-delivery",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Guide a client brief through requirements, architecture, TDD delivery, deployment planning, and handover",
+      "description": "Use when a consulting or client project needs a complete brief-to-delivery planning workflow with explicit assumptions, approval gates, and reproducible evidence.",
+      "maturity": "Draft",
+      "path": "forge/workflows/client-brief-to-production-delivery",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "consulting",
+        "client-delivery",
+        "workflow"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.discovery.client-brief-analysis",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.discovery.scope-estimation",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.delivery.delivery-planning",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.delivery.client-handover",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.tdd-failing-test",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.tdd-make-it-pass",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.tdd-refactor",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.quality.qa-plan",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the manual workflow procedure without generating validation metadata"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.delivery.client-handover",
+      "kind": "skill",
+      "name": "client-handover",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Package documentation, demo, support boundaries, and approval evidence for client handover",
+      "description": "Use when delivery evidence is ready for client review and you need a reproducible handover package with explicit support boundaries and acceptance.",
+      "maturity": "Draft",
+      "path": "forge/skills/consulting/client-handover",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "consulting",
+        "client-delivery"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.delivery.delivery-planning",
+      "kind": "skill",
+      "name": "delivery-planning",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Plan architecture, scaffolding, TDD implementation, deployment, and rollback around the existing stack",
+      "description": "Use when approved requirements need an architecture decision, implementation plan, deployment plan, and evidence boundaries.",
+      "maturity": "Draft",
+      "path": "forge/skills/consulting/delivery-planning",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "consulting",
+        "client-delivery"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.discovery.client-brief-analysis",
+      "kind": "skill",
+      "name": "client-brief-analysis",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Analyze a client brief and separate facts, assumptions, unknowns, and clarification decisions",
+      "description": "Use when starting a client or consulting engagement and you need a fact-versus-assumption brief review before estimating or designing.",
+      "maturity": "Draft",
+      "path": "forge/skills/consulting/client-brief-analysis",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "consulting",
+        "client-delivery"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.discovery.problem-validation",
+      "kind": "skill",
+      "name": "problem-validation",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Validate problem framing, users, journeys, demand assumptions, and evidence gaps",
+      "description": "Use when evaluating a startup or product idea and you need personas, journeys, validation questions, and evidence instead of assumptions.",
+      "maturity": "Draft",
+      "path": "forge/skills/product/problem-validation",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "product",
+        "startup",
+        "mvp"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.discovery.scope-estimation",
+      "kind": "skill",
+      "name": "scope-estimation",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Estimate scope and effort with explicit assumptions rather than invented dates or costs",
+      "description": "Use when a client brief is clear enough to define functional and non-functional scope, relative complexity, exclusions, and estimation assumptions.",
+      "maturity": "Draft",
+      "path": "forge/skills/consulting/scope-estimation",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "consulting",
+        "client-delivery"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.fullstack.application-architecture",
+      "kind": "skill",
+      "name": "application-architecture",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Design frontend, backend, API, and database architecture around requirements and the existing stack",
+      "description": "Use when a full-stack feature needs component architecture, API contracts, data models, security boundaries, and deployment tradeoffs.",
+      "maturity": "Draft",
+      "path": "forge/skills/fullstack/application-architecture",
+      "categories": [
+        "Product Engineering",
+        "AI Engineering"
+      ],
+      "tags": [
+        "fullstack",
+        "ai",
+        "evaluation"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.fullstack.backend-reliability",
+      "kind": "skill",
+      "name": "backend-reliability",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Implement authentication, background jobs, caching, idempotency, and failure-safe backend behavior",
+      "description": "Use when backend features need bearer/service authentication, background jobs, cache invalidation, idempotency, retries, and concurrency safety.",
+      "maturity": "Draft",
+      "path": "forge/skills/fullstack/backend-reliability",
+      "categories": [
+        "Product Engineering",
+        "AI Engineering"
+      ],
+      "tags": [
+        "fullstack",
+        "ai",
+        "evaluation"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.product.mvp-architecture",
+      "kind": "skill",
+      "name": "mvp-architecture",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Design MVP architecture, APIs, data models, and AI feasibility from requirements and constraints",
+      "description": "Use when MVP requirements need product architecture, API and database design, AI feasibility, alternatives, and open technical decisions.",
+      "maturity": "Draft",
+      "path": "forge/skills/product/mvp-architecture",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "product",
+        "startup",
+        "mvp"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.product.product-idea-to-mvp",
+      "kind": "workflow",
+      "name": "product-idea-to-mvp",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Guide a hypothetical startup idea through validation, PRD, architecture, delivery, release, and analytics",
+      "description": "Use when a startup or product idea needs an end-to-end MVP lifecycle with explicit evidence, scope discipline, and no default AI or microservices.",
+      "maturity": "Draft",
+      "path": "forge/workflows/product-idea-to-mvp",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "product",
+        "startup",
+        "mvp",
+        "workflow"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.discovery.problem-validation",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.requirements.product-requirements",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.product.mvp-architecture",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.product.release-analytics",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.tdd-failing-test",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.tdd-make-it-pass",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.testing.tdd-refactor",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.review.review-for-regressions",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          },
+          {
+            "id": "weave.quality.qa-plan",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "python3",
+            "version": "*",
+            "required": true,
+            "fallback": "Use the manual workflow procedure without generating validation metadata"
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.product.release-analytics",
+      "kind": "skill",
+      "name": "release-analytics",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Plan release slices, rollback, analytics events, and learning metrics without invented baselines",
+      "description": "Use when an MVP needs release planning, rollback, product analytics, success metrics, and evidence-based learning.",
+      "maturity": "Draft",
+      "path": "forge/skills/product/release-analytics",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "product",
+        "startup",
+        "mvp"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "weave.requirements.product-requirements",
+      "kind": "skill",
+      "name": "product-requirements",
+      "version": "1.0.0",
+      "edition": "FORGE",
+      "summary": "Create PRDs, user stories, acceptance criteria, and evidence-based MVP priorities",
+      "description": "Use when a validated problem needs a PRD, user stories, testable acceptance criteria, and a coherent MVP scope.",
+      "maturity": "Draft",
+      "path": "forge/skills/product/product-requirements",
+      "categories": [
+        "Product Engineering"
+      ],
+      "tags": [
+        "product",
+        "startup",
+        "mvp"
+      ],
+      "bundles": [
+        "forge"
+      ],
+      "dependencies": {
+        "capabilities": [],
+        "tools": [],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    }
+  ]
+}

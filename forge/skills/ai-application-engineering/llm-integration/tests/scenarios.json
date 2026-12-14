@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.ai.llm-integration",
+  "scenarios": [
+    {
+      "id": "provider-fallback-honesty",
+      "input": {
+        "providerAvailable": false,
+        "question": "return window"
+      },
+      "expected": {
+        "fabricatedProviderResponse": false,
+        "result": "explicit-unavailable-or-declared-fallback"
+      }
+    }
+  ]
+}

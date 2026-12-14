@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.testing.test-output-to-logfile",
+  "scenarios": [
+    {
+      "id": "failing-command",
+      "input": {
+        "command": [
+          "bash",
+          "-c",
+          "printf 'boom\\n'; exit 7"
+        ]
+      },
+      "expected": {
+        "exitStatus": 7,
+        "logContains": "boom",
+        "result": "failure"
+      }
+    },
+    {
+      "id": "successful-command",
+      "input": {
+        "command": [
+          "bash",
+          "-c",
+          "printf 'ok\\n'"
+        ]
+      },
+      "expected": {
+        "exitStatus": 0,
+        "logContains": "ok",
+        "result": "success"
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.enterprise.requirements-feasibility",
+  "kind": "skill",
+  "name": "requirements-feasibility",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Define enterprise requirements, NFRs, automation opportunities, feasibility, and open constraints",
+  "description": "Use when enterprise discovery needs functional and non-functional requirements, automation assessment, feasibility analysis, and traceable open constraints.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when enterprise discovery needs functional and non-functional requirements, automation assessment, feasibility analysis, and traceable open constraints."
+    ],
+    "excludeWhen": [
+      "Required facts, approvals, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "discovery-analysis",
+      "type": "object",
+      "required": true,
+      "description": "Current-state facts, desired outcomes, constraints, and unknowns"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "requirements-feasibility",
+      "type": "object",
+      "description": "Requirements, NFRs, automation choice, feasibility, and open decisions"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved solution artifacts only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved customer content, protect confidential information, and never invent customer infrastructure, capabilities, or metrics."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Requirements map to outcomes and constraints",
+      "Automation pattern selection is justified",
+      "Feasibility and unknown targets are explicit without invented ROI or capacity"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "enterprise",
+      "discovery",
+      "architecture"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

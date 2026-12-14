@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.fullstack.backend-reliability",
+  "kind": "skill",
+  "name": "backend-reliability",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Implement authentication, background jobs, caching, idempotency, and failure-safe backend behavior",
+  "description": "Use when backend features need bearer/service authentication, background jobs, cache invalidation, idempotency, retries, and concurrency safety.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when backend features need bearer/service authentication, background jobs, cache invalidation, idempotency, retries, and concurrency safety."
+    ],
+    "excludeWhen": [
+      "Required evidence, provider contracts, or safety boundaries are missing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "application-architecture",
+      "type": "object",
+      "required": true,
+      "description": "API contracts, data model, and operational constraints"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "reliability-behavior",
+      "type": "object",
+      "description": "Authentication, idempotency, jobs, cache behavior, concurrency, and failure evidence"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [],
+    "tools": [],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "optional",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the same procedure sequentially in the main session"
+    },
+    {
+      "condition": "Provider or model is unavailable",
+      "action": "Use the declared deterministic fallback or report unavailable without inventing provider success"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved application changes and evaluation artifacts"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use synthetic or approved content, protect credentials and customer data, and never fabricate provider execution or external writes."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [],
+  "examples": [
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "Authentication and permission checks are enforced",
+      "Idempotency and conflict behavior prevent duplicate writes",
+      "Cache and background-job behavior reflects actual state"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Product Engineering",
+      "AI Engineering"
+    ],
+    "tags": [
+      "fullstack",
+      "ai",
+      "evaluation"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  }
+}
