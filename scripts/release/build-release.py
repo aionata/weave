@@ -90,7 +90,7 @@ def main():
         "sourceIdentity": {"status": "PENDING_EXTERNAL_BINDING", "record": CURRENT_REFERENCE},
         "toolchainRecord": CURRENT_REFERENCE,
         "compatibility": {"verifiedHosts": 0, "status": "Untested", "report": "releases/v0.1.0/compatibility.md"},
-        "demos": ["examples/forge/queueless", "examples/forge/product-idea-to-mvp", "examples/enterprise/poc-template", "examples/enterprise/solution-evaluation", "examples/enterprise/api-to-reusable-connector"],
+        "demos": ["examples/forge/queueless", "examples/forge/product-idea-to-mvp", "enterprise/workflows/problem-to-poc/assets/poc-template", "examples/enterprise/solution-evaluation", "examples/enterprise/api-to-reusable-connector"],
         "inputs": inputs,
         "releaseBlockers": ["Private security-reporting destination verification", "Complete host execution evidence and approved support scope", "Maintainer public-release approval"],
     }

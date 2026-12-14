@@ -31,7 +31,7 @@
   "demos": [
     "examples/forge/queueless",
     "examples/forge/product-idea-to-mvp",
-    "examples/enterprise/poc-template",
+    "enterprise/workflows/problem-to-poc/assets/poc-template",
     "examples/enterprise/solution-evaluation",
     "examples/enterprise/api-to-reusable-connector"
   ],
