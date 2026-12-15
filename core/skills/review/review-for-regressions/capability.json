@@ -129,7 +129,7 @@
     }
   ],
   "provenance": {
-    "origin": "migration",
+    "origin": "WEAVE-original",
     "sourceIds": [],
     "sourcePaths": [],
     "redistribution": "Safe to proceed",

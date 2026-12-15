@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "aet.performance.baseline/v1",
+  "schemaVersion": "weave.performance.baseline/v1",
   "date": "2026-12-12",
   "platform": "macOS 26.5.2 arm64",
   "node": "20.19.4",

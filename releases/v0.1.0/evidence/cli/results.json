@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "aet.cli.acceptance/v1",
+  "schemaVersion": "weave.cli.acceptance/v1",
   "date": "2026-12-12",
   "platform": "macOS arm64",
   "aetCommit": null,

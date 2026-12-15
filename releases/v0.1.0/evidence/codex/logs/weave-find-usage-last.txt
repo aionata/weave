@@ -1,4 +1,0 @@
-- **Definition:** [`billing.py:1`](/Users/jiteshnasigari/Drive/personal/repos/toolkit/AET/tests/host-execution/codex/installation/weave-workspace/billing.py:1) defines `calculate_total(items)`.
-- **Invocation:** [`billing.py:6`](/Users/jiteshnasigari/Drive/personal/repos/toolkit/AET/tests/host-execution/codex/installation/weave-workspace/billing.py:6) calls it from `invoice_total(invoice)`, passing `invoice["items"]`.
-
-The production search found one definition and one direct invocation. Test code was excluded.

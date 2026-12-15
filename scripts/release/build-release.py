@@ -77,14 +77,14 @@ def main():
         "status": "CANDIDATE_NOT_APPROVED",
         "capabilities": 73,
         "industryPacks": 6,
-        "editions": {"CORE": "24 migrated skills and 3 integrations", "FORGE": "12 skills and 3 workflows", "ENTERPRISE": "21 skills, 3 integrations, and 7 workflows"},
+        "editions": {"CORE": "24 Core skills and 3 integrations", "FORGE": "12 skills and 3 workflows", "ENTERPRISE": "21 skills, 3 integrations, and 7 workflows"},
         "validation": {
             "testsPassed": None,
             "status": "SEE_CURRENT_GATE_A_EXECUTION_RECORD",
             "command": "npm --prefix packages/validator test",
             "executionRecord": CURRENT_REFERENCE,
             "hostExecution": True,
-            "hostExecutionScope": "Current Codex and Kimi WEAVE find-usage only; pending independent review",
+            "hostExecutionScope": "Frozen-candidate Kimi Code find-usage only; all other hosts and scopes untested",
             "liveProviders": False,
         },
         "sourceIdentity": {"status": "PENDING_EXTERNAL_BINDING", "record": CURRENT_REFERENCE},
@@ -96,7 +96,7 @@ def main():
     }
     manifest["phase8Qualification"] = {
         "status": "NO_GO", "frozenCommit": False, "releaseCommit": None, "ownershipApproved": True, "rootLicense": "MIT", "securityReportingVerified": False,
-        "hostExecution": {"claude-code": "BLOCKED_AUTHENTICATION", "codex": "REPRESENTATIVE_FIND_USAGE_PASSED_PENDING_REVIEW", "kimi-code": "REPRESENTATIVE_FIND_USAGE_PASSED_PENDING_REVIEW"},
+        "hostExecution": {"claude-code": "UNTESTED", "codex": "UNTESTED", "kimi-code": "FROZEN_CANDIDATE_FIND_USAGE_PASSED"},
         "cli": {"macos": "PASSED", "linux": "UNTESTED", "windows": "UNTESTED"}, "industryPacks": "6_SYNTHETIC_SCENARIOS_PASSED", "workflowRecovery": "MANUAL_ONLY", "maintainerApproval": False,
         "maintainerSignoffIntent": True, "evidencePackage": "releases/v0.1.0/evidence", "signoff": "releases/v0.1.0/signoff/approval-record.md",
     }
@@ -104,13 +104,13 @@ def main():
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (OUT / "compatibility.md").write_text("""# WEAVE v0.1 compatibility report
 
-No host is fully Verified. Codex and Kimi have representative find-usage evidence pending independent review; Claude execution remains blocked.
+Canonical compatibility remains Untested overall. Only Kimi Code 2.10.0 with `weave.design.find-usage` 1.0.0 has frozen-candidate execution evidence, limited to the synthetic macOS billing pilot.
 
-| Host | Adapter | Detected version | Status | Evidence boundary |
+| Host | Adapter | Recorded version | Status | Evidence boundary |
 |---|---|---|---|---|
-| claude-code | 0.1.0 | 2.1.308 | Untested | CLI detected; generated plugin tested; no WEAVE host invocation |
-| codex | 0.1.1 | 0.177.3 | Untested overall | 24 skills discovered; find-usage execution passed; other scopes and independent review pending |
-| kimi-code | 0.1.0 | 2.10.0 | Untested overall | Native find-usage invocation passed with Grep/Read; other scopes and independent review pending |
+| claude-code | 0.1.0 | 2.1.308 | Untested | Excluded; no current frozen-candidate invocation |
+| codex | 0.1.1 | 0.177.3 | Untested | Excluded; no current frozen-candidate invocation |
+| kimi-code | 0.1.0 | 2.10.0 | Limited synthetic pilot only | Two actual find-usage invocations passed on macOS; all other scopes unverified |
 
 See `docs/compatibility/matrix.md`. Future host evidence must record scenarios, versions, timestamps, results, and limitations.
 """)
@@ -122,7 +122,7 @@ This is a maintainer-review candidate. Neither controlled internal distribution 
 
 ## Implemented scope
 
-- 24 migrated Core skills and three Core integrations with canonical schemas and validation.
+- 24 Core skills and three Core integrations with canonical schemas and validation.
 - 12 Forge skills and three synthetic product/delivery workflows.
 - 21 Enterprise skills, three integrations, and seven workflows spanning discovery through transition.
 - Six industry knowledge packs with synthetic evaluation cases and regulatory review gates.
@@ -161,7 +161,7 @@ Gate A preparation is not distribution approval. A maintainer-controlled local p
 
 The registry contains 73 capabilities and six packs. Synthetic workflows demonstrate success and failure gates without live provider writes. Adapter output and CLI ownership protections are tested. No external deployment or production customer outcome occurred.
 
-Canonical compatibility remains **Untested**. Representative Codex/Kimi records do not qualify broader hosts, workflows, or platforms.
+Canonical compatibility remains **Untested** overall. Current Kimi Code find-usage evidence qualifies only the synthetic macOS pilot and does not extend to other hosts, workflows, or platforms.
 
 {summary}
 

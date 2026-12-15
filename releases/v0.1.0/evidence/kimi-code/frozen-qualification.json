@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "weave.host.qualified-evidence/v1",
+  "sourceCommit": "8aa990712597443303a3d0a830fd9c138cf03925",
+  "candidateSha256": "6080970acf9c77cfb4096fe7ec9391b77072442349c79351083402be4df4317a",
+  "host": "kimi-code",
+  "hostVersion": "2.10.0",
+  "adapterVersion": "0.1.0",
+  "capabilityId": "weave.design.find-usage",
+  "capabilityVersion": "1.0.0",
+  "os": "macOS 26.5.2 arm64",
+  "project": "Synthetic simple billing pilot",
+  "model": "Existing default managed OAuth model; model identity not independently captured in the output stream",
+  "recordedAt": "2026-12-14T19:50:43.599071+00:00",
+  "evidenceLevels": {
+    "structuralAdapterValidity": "passed",
+    "hostDiscovery": "passed for /skill:find-usage",
+    "actualHostInvocation": "passed",
+    "runtimeExecution": "passed with real Grep",
+    "functionalCorrectness": "passed",
+    "repeatability": "passed two independent invocations"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "exitCode": 0,
+      "toolsObserved": [
+        "Glob",
+        "Glob",
+        "Grep",
+        "Read",
+        "Read"
+      ],
+      "definition": "billing.py:1",
+      "productionInvocation": "billing.py:6",
+      "functionalResult": "passed",
+      "evidence": "host-kimi/final-run-1.jsonl"
+    },
+    {
+      "run": 2,
+      "exitCode": 0,
+      "toolsObserved": [
+        "Grep"
+      ],
+      "definition": "billing.py:1",
+      "productionInvocation": "billing.py:6",
+      "functionalResult": "passed",
+      "evidence": "host-kimi/final-run-2.jsonl"
+    }
+  ],
+  "limitations": [
+    "Only weave.design.find-usage on the synthetic macOS pilot is qualified",
+    "No actual-host Enterprise workflow or integration qualification",
+    "Claude Code and Codex are excluded from this pilot",
+    "Linux and Windows remain unqualified",
+    "No production readiness is claimed"
+  ],
+  "distributionAuthorized": false
+}

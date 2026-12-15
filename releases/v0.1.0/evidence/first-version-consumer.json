@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "weave.consumer-qualification/v1",
+  "sourceCommit": null,
+  "sourceIdentityStatus": "PENDING_NEW_SOURCE_FREEZE",
+  "workingTreeBaseCommit": "83544305a1408b30c1c40dfafaa98c6cd4183dd9",
+  "candidateSha256": "c1ef280cd2ed0519633c7c9f28675bc62e81e7c7b7289f736ba6add99e8a0402",
+  "canonicalCapabilitiesValidated": 73,
+  "canonicalCapabilityFailures": [],
+  "industryPacksValidated": 6,
+  "sourceReadsDeniedBySandbox": true,
+  "workflows": {
+    "problem-to-poc": {"status": "POC_COMPLETE_NOT_PRODUCTION_READY", "approval": "pending", "execution": "passed"},
+    "api-to-reusable-connector": {"status": "CONNECTOR_COMPLETE_NOT_PRODUCTION_VERIFIED", "approval": "pending", "restAndGraphqlTestExits": [0, 0]}
+  },
+  "candidateVerification": "passed in both independent builds",
+  "productionReadiness": false,
+  "distributionAuthorized": false
+}

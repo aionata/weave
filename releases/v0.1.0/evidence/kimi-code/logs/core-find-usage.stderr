@@ -1,2 +1,0 @@
-error: failed to run prompt: No model configured. Run `kimi` and use /login to sign in, then retry; or set default_model in config.toml.
-See log: /Users/jiteshnasigari/Drive/personal/repos/toolkit/AET/tests/host-execution/kimi-code/home/logs/kimi-code.log

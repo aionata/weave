@@ -5,7 +5,7 @@
 
 | Asset class | Redistribution basis | License treatment | Result |
 |---|---|---|---|
-| Migrated Core capabilities | Explicit complete-set owner declaration | MIT authorized; source attribution/provenance retained | VERIFIED_OWNED |
+| Core capabilities | Explicit complete-set owner declaration | MIT authorized; source attribution/provenance retained | VERIFIED_OWNED |
 | WEAVE-original Core/Forge/Enterprise | Explicit owner declaration | MIT authorized | VERIFIED_OWNED |
 | Industry packs | Explicit owner declaration | `license: MIT` in each pack manifest | VERIFIED_OWNED |
 | Shared source and documentation | Explicit owner declaration | MIT authorized | VERIFIED_OWNED |

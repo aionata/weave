@@ -43,7 +43,7 @@ Private security-labelled issues are not GitHub private vulnerability reporting.
 
 The approved candidate remains bound to source commit `8aa990712597443303a3d0a830fd9c138cf03925` and SHA-256 `6080970acf9c77cfb4096fe7ec9391b77072442349c79351083402be4df4317a`.
 
-Later documentation updates create a new source HEAD and do not make the existing candidate current for that HEAD. A new candidate identity and qualification cycle are required before treating any changed source as a release baseline. The recorded candidate itself was not modified.
+Later documentation updates create a new source HEAD and do not make the existing candidate current for that HEAD. The first-version cleanup produces a distinct candidate with SHA-256 `c1ef280cd2ed0519633c7c9f28675bc62e81e7c7b7289f736ba6add99e8a0402`; it requires a new source freeze and human decision. Predecessor-containing generated artifacts were removed from the qualification package by owner request, while the earlier textual decision record remains historical.
 
 ## Distribution boundary
 

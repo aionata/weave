@@ -61,7 +61,7 @@
         },
         {
           "path": "enterprise/skills/agentic-solutions/agent-evaluation/capability.json",
-          "sha256": "9dcc3eacb7a708204392f61394068cf8fafaf740b83d28a79c1330cd64d01b40"
+          "sha256": "f479fb7d2b1d00c06873b518ea36c3fdda469a50b8c8797cf731a7bc73a782e6"
         },
         {
           "path": "enterprise/skills/agentic-solutions/agent-evaluation/examples/workflow.md",
@@ -69,7 +69,7 @@
         },
         {
           "path": "enterprise/skills/agentic-solutions/agent-evaluation/tests/scenarios.json",
-          "sha256": "c05bee57c5dfd2b347c876fbe37bacac31fba3fe5cdc5077663ac6aeee49e3a3"
+          "sha256": "90ac47b0da8cb56346ac338d38085aa19109abbf3ef3c8db11e6890384808cbd"
         }
       ]
     },
@@ -115,7 +115,7 @@
         },
         {
           "path": "enterprise/skills/agentic-solutions/agent-solution-design/capability.json",
-          "sha256": "ae26892ab07b20f72c9d9a74e4e39dc31e903033914393e73d849a54262fc4c1"
+          "sha256": "cc3cfc6d666cd29a71e95d6d3df5c28316ec4231cd5729c7c616168f55a00e05"
         },
         {
           "path": "enterprise/skills/agentic-solutions/agent-solution-design/examples/workflow.md",
@@ -123,7 +123,7 @@
         },
         {
           "path": "enterprise/skills/agentic-solutions/agent-solution-design/tests/scenarios.json",
-          "sha256": "5f193e80f518067664e66da9633d6867b5bdbc1dc51a93f6ab110b17cc98a113"
+          "sha256": "35bb5e2ab144722c3720ff0f1eddb5375caae3b2fb45386ffedb23929e676691"
         }
       ]
     },
@@ -208,11 +208,11 @@
       "files": [
         {
           "path": "forge/workflows/ai-feature-development/WORKFLOW.md",
-          "sha256": "5c7033317ed643d864d72f57c937bea972274e3da098931dfb79cce723eec01e"
+          "sha256": "bc63b7a7ffef42a9d73c47d22d2c3efc07ef5b77c82db866b318bec5fe27ef84"
         },
         {
           "path": "forge/workflows/ai-feature-development/capability.json",
-          "sha256": "ca751b578a7073b759c4d85fcdfd4c41174973653dce52f4756fc6935ae5a88d"
+          "sha256": "8adda0b43412eb223271e4a691a23b749f47a22fe0c522c40813f92b40f24f68"
         },
         {
           "path": "forge/workflows/ai-feature-development/examples/workflow.md",
@@ -220,11 +220,11 @@
         },
         {
           "path": "forge/workflows/ai-feature-development/scripts/run-workflow.py",
-          "sha256": "c949b6424a39de90ce88ed293205ad5affec733602ad110a9c0ee8990f7903c8"
+          "sha256": "1266d235e0fdfea7cdf9e692830355891d1e4730967f64279d341e623f4d7de9"
         },
         {
           "path": "forge/workflows/ai-feature-development/tests/scenarios.json",
-          "sha256": "71ced812d154eee557504815cb4764cd290ae2148f4cff52b80c5858380dee2b"
+          "sha256": "b522eca2577e7a3b754a4ed26c0ea06b60f19f0122bd6a5353f6b61d467bd69e"
         }
       ]
     },
@@ -270,7 +270,7 @@
         },
         {
           "path": "enterprise/skills/agentic-solutions/automation-pattern-selection/capability.json",
-          "sha256": "09a5c3a9d6a5d7f42be4437edde92e2c5a6def21c0898deda0de200b67685b30"
+          "sha256": "df04bda613e2a65826d37d28fed40b78c7af27f3f149ae1bb8049569167c0bc0"
         },
         {
           "path": "enterprise/skills/agentic-solutions/automation-pattern-selection/examples/workflow.md",
@@ -278,7 +278,7 @@
         },
         {
           "path": "enterprise/skills/agentic-solutions/automation-pattern-selection/tests/scenarios.json",
-          "sha256": "1000de1639abb4bdcbe2233899cea73995c4bfee458f8f72c837a4272c49b37a"
+          "sha256": "3062bbb812cd37900f321c8d363babf87c674dc59d8d64f2e222f412c0cb3c43"
         }
       ]
     },
@@ -324,7 +324,7 @@
         },
         {
           "path": "forge/skills/ai-application-engineering/llm-integration/capability.json",
-          "sha256": "419e4096325c32d9fe33f1b28d12806fbba49f560f4fbd507cd000a309e9b69d"
+          "sha256": "16c1765fd51fc6723893121e3cff58f51b549098d80306da9743e8dfb3a4159c"
         },
         {
           "path": "forge/skills/ai-application-engineering/llm-integration/examples/workflow.md",
@@ -332,7 +332,7 @@
         },
         {
           "path": "forge/skills/ai-application-engineering/llm-integration/tests/scenarios.json",
-          "sha256": "3f8dcae25927500479adf48b38b0b2d48b1e666d7ee8773211cd465ac3008f82"
+          "sha256": "22d7c78c3d95530ebfe498465411369829cccc47c789562f300eb8de19eaaf1a"
         }
       ]
     },
@@ -378,7 +378,7 @@
         },
         {
           "path": "forge/skills/ai-application-engineering/rag-evaluation/capability.json",
-          "sha256": "1aa7442ec44230afbeed9e14471469029ee808c85fbd84bb902fda97e67f4931"
+          "sha256": "ca8ae030d1254ed9bda5f4943a7f5f1bf6f32982eea1df599da74effef1d31fd"
         },
         {
           "path": "forge/skills/ai-application-engineering/rag-evaluation/examples/workflow.md",
@@ -386,7 +386,7 @@
         },
         {
           "path": "forge/skills/ai-application-engineering/rag-evaluation/tests/scenarios.json",
-          "sha256": "68b0ac4685b441604bf6e48d85a3258f064ee17f207e383db0dfde2c6b702849"
+          "sha256": "91f72dda40598d0213ee524ee48792a44c32af7aac35dc81a54d29c9c8d1a736"
         }
       ]
     },
@@ -432,7 +432,7 @@
         },
         {
           "path": "enterprise/skills/solution-architecture/architecture-decisions/capability.json",
-          "sha256": "865d87f9635f7a89b110119e7db8ab08889cf2525ac04739ffc8bf58647125a8"
+          "sha256": "844092f391a02b83869f120d73eb8a195cc2611ce8273c0938e81e44843aa690"
         },
         {
           "path": "enterprise/skills/solution-architecture/architecture-decisions/examples/workflow.md",
@@ -440,7 +440,7 @@
         },
         {
           "path": "enterprise/skills/solution-architecture/architecture-decisions/tests/scenarios.json",
-          "sha256": "d7fafe682cd918a74ec2d3145a9d79b622b41864432f3a94baacf2c5370d7f3e"
+          "sha256": "bdadeb1bf43af719c40795510b7464768ed1a92c767b2da4610c66af628520ae"
         }
       ]
     },
@@ -486,7 +486,7 @@
         },
         {
           "path": "enterprise/skills/solution-architecture/solution-blueprint/capability.json",
-          "sha256": "8386498b122a7778cdab2df213464b88cf70015861063202df13f40876f28a52"
+          "sha256": "51196c22885e43baf01160c03570a158356562b0970e327764ebac6483cd0374"
         },
         {
           "path": "enterprise/skills/solution-architecture/solution-blueprint/examples/workflow.md",
@@ -494,7 +494,7 @@
         },
         {
           "path": "enterprise/skills/solution-architecture/solution-blueprint/tests/scenarios.json",
-          "sha256": "1f946f5e447c1d306f9085225c9ca5e3adf2d89b75018b28808fc3f5d18434d0"
+          "sha256": "e653e83df2fe76cf5ff7cc3ae77dc767cee518441a413960a95c0d32acf972c0"
         }
       ]
     },
@@ -506,7 +506,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -515,11 +515,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -557,7 +553,7 @@
         },
         {
           "path": "core/skills/context/context-audit/capability.json",
-          "sha256": "2bdbc333199cd433cef13b153431b221a7d9bd76632abf60b28f91130e9109a2"
+          "sha256": "8941b92dbb7778b196b120c0f6512b3d461dc3c5a321a2db3a230b8493ca0c25"
         },
         {
           "path": "core/skills/context/context-audit/examples/workflow.md",
@@ -581,7 +577,7 @@
         },
         {
           "path": "core/skills/context/context-audit/tests/scenarios.json",
-          "sha256": "24e8d44e8e43f945f2aee274f203df07ea48b4f423731901569a673fb35948d4"
+          "sha256": "aba9b41292699da29f960ed0d84eb96455ab7cc2c064e3a02fcfe870a9f1fdb9"
         }
       ]
     },
@@ -676,11 +672,11 @@
       "files": [
         {
           "path": "forge/workflows/client-brief-to-production-delivery/WORKFLOW.md",
-          "sha256": "6e96477f1430f01f80a6143522e870ce8d8825ddb6130e18cd50bf25ab173215"
+          "sha256": "8465a399f27751076054b857ced0e26f755d4e7b516f54023851dd2fb026251d"
         },
         {
           "path": "forge/workflows/client-brief-to-production-delivery/capability.json",
-          "sha256": "e2c610b9eec26621e98a114081493e0ff89b7d77783baf1356585bfed425a571"
+          "sha256": "3c5389da6f2ccfadbe656d4ed6b8780eb21dc92d89f891e974976b2ecf9ccaf7"
         },
         {
           "path": "forge/workflows/client-brief-to-production-delivery/examples/workflow.md",
@@ -688,11 +684,11 @@
         },
         {
           "path": "forge/workflows/client-brief-to-production-delivery/scripts/run-workflow.py",
-          "sha256": "0369e68b58fa0aa27d09f70429b2204f208d61f0c2ce274b0f86eea7d35ec439"
+          "sha256": "986a3904ea0920a5ca2073178003c769530027a4a1d7c678d45dd50f2ac91d3f"
         },
         {
           "path": "forge/workflows/client-brief-to-production-delivery/tests/scenarios.json",
-          "sha256": "238dbd19b59b14916ee25472a0eb16935156d837d7c7a84e5b766313fd792cac"
+          "sha256": "9f3d29b0f12de4727471103d581cc758aa91b778c6f9943b475a88683a95d9b6"
         }
       ]
     },
@@ -738,7 +734,7 @@
         },
         {
           "path": "forge/skills/consulting/client-handover/capability.json",
-          "sha256": "3cb64e614fae6ac27731866d0331c594c067bd8d32f632d9803e139fff17e0ed"
+          "sha256": "124d7f48dac8bae60115372fcea56526b6be8e4f232db50e10bb81782c247752"
         },
         {
           "path": "forge/skills/consulting/client-handover/examples/workflow.md",
@@ -746,7 +742,7 @@
         },
         {
           "path": "forge/skills/consulting/client-handover/tests/scenarios.json",
-          "sha256": "4b870bb5fb6afce7c8e1bdee403d34699b4d6cfe9f2911e6a36a54a4cc6f4188"
+          "sha256": "981613b880ef6a035b7e187d9f6322dacc944a17c9529ec4ebfc9bb970ef9741"
         }
       ]
     },
@@ -792,7 +788,7 @@
         },
         {
           "path": "forge/skills/consulting/delivery-planning/capability.json",
-          "sha256": "68ea17dab57f076a1536d54d834a0bc2badb2a52a7c226da0bd96f8924602321"
+          "sha256": "ce5fd242634144dd69019a386f549689126ab1fbee815800c9b08876205626e9"
         },
         {
           "path": "forge/skills/consulting/delivery-planning/examples/workflow.md",
@@ -800,7 +796,7 @@
         },
         {
           "path": "forge/skills/consulting/delivery-planning/tests/scenarios.json",
-          "sha256": "96718fb4ccf656d01d95482a47da5c5cb9f52272b54d149a8176853912935041"
+          "sha256": "4ed580be0e70650eeb73f7aa07bf0db6f79e479ce2d3f400fee31306967b4a20"
         }
       ]
     },
@@ -812,7 +808,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -821,11 +817,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -850,7 +842,7 @@
         },
         {
           "path": "core/skills/design/design-patterns/capability.json",
-          "sha256": "5f628f1e1592ef8266b154f631b48275d465d576770706a56e9b0adbbc43ed5d"
+          "sha256": "00bdf84aa7eb08ec5cef9049265d36f4f1b6fae17784cc6afd3d73078dd1685f"
         },
         {
           "path": "core/skills/design/design-patterns/examples/workflow.md",
@@ -958,7 +950,7 @@
         },
         {
           "path": "core/skills/design/design-patterns/tests/scenarios.json",
-          "sha256": "1513824fe46910f7b9b3a46bf85a9a7cb6f798f07f87bc4c4914a1795d96eba6"
+          "sha256": "b411ffcc45c77ee7b40e8e036f51cc4f2ef35adc4708577a57c9ee4776d5bc0f"
         }
       ]
     },
@@ -970,7 +962,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -979,11 +971,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -1008,7 +996,7 @@
         },
         {
           "path": "core/skills/design/find-usage/capability.json",
-          "sha256": "325559aae6e75137f50ac7149bac7f9eac17bf62fa4caccb24a3d76c74343571"
+          "sha256": "b7e759697a84e421f00e76f4e6d262fe7368cf949b65ed001c375f5f6dab95b2"
         },
         {
           "path": "core/skills/design/find-usage/examples/workflow.md",
@@ -1016,7 +1004,7 @@
         },
         {
           "path": "core/skills/design/find-usage/tests/scenarios.json",
-          "sha256": "875468351c25bcb6c2bea53396bab8d4a879b347c47526dfd78c9329dd6c756a"
+          "sha256": "cdc3cda0d4af61d867c654ea2b09ed9c95310fb2e60b6ecc009c4628c6671807"
         }
       ]
     },
@@ -1028,7 +1016,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -1037,11 +1025,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -1066,7 +1050,7 @@
         },
         {
           "path": "core/skills/design/refactor/capability.json",
-          "sha256": "78271e63714a8f41fd23bca9c0014a7ec288fe46bec636c06e899c5d94879677"
+          "sha256": "41402335f2161d59e7acb57d5b62798966e84d0215b90417275e6276ac901032"
         },
         {
           "path": "core/skills/design/refactor/examples/workflow.md",
@@ -1078,7 +1062,7 @@
         },
         {
           "path": "core/skills/design/refactor/tests/scenarios.json",
-          "sha256": "aa171341a5cf233922392be7d1dca48d811365d9f08f0edb0a7bd8be84d99047"
+          "sha256": "ff99032f58483cb9f6aac98ce8f2e9d426c28edc2f9b6f2dcdec794a9b8d53bc"
         }
       ]
     },
@@ -1090,7 +1074,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -1099,11 +1083,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -1128,7 +1108,7 @@
         },
         {
           "path": "core/skills/design/review-design-doc/capability.json",
-          "sha256": "fd018a3caac8789fb911426f2cbdc7ee6c317dcd97ff09d7757105542ed83e15"
+          "sha256": "56b14a75df0e6850eb8b52104fc44c60001df4fcddb555369d1e1aed8b3165c5"
         },
         {
           "path": "core/skills/design/review-design-doc/examples/workflow.md",
@@ -1136,7 +1116,7 @@
         },
         {
           "path": "core/skills/design/review-design-doc/tests/scenarios.json",
-          "sha256": "62a82de937c8ae8caad1ff8e95ee10cb5d7a0b83673a5b7c28761ef6359909ce"
+          "sha256": "2de262f0d59cfaebdd8ec30e5a294b7a7dc5ab5d321cb26fc0427212cd19f817"
         }
       ]
     },
@@ -1178,11 +1158,11 @@
       "files": [
         {
           "path": "forge/skills/consulting/client-brief-analysis/SKILL.md",
-          "sha256": "e5fb7d43d9348c02fbd9a16bb6168ad4e4cf3267c669c428169a3063065ed784"
+          "sha256": "e6ead234e09b8a68e46f242f77493efee7f5968fc5cf4551dfb2487f0a8ebdf3"
         },
         {
           "path": "forge/skills/consulting/client-brief-analysis/capability.json",
-          "sha256": "b3eda137d6d436c6405ac9e73ae706b08ee005178bbab10241d020793b8cd4c2"
+          "sha256": "cb6e7114d8bd6ae8e6ac6ea239cea99d205f42944ea2efe791b9e3f26d01faad"
         },
         {
           "path": "forge/skills/consulting/client-brief-analysis/examples/workflow.md",
@@ -1190,7 +1170,7 @@
         },
         {
           "path": "forge/skills/consulting/client-brief-analysis/tests/scenarios.json",
-          "sha256": "dd44636e766d5e92ae07635c6c86e5fe0dbfd1e553b267aa48eb199ef8520677"
+          "sha256": "bf7ba16cb1763ff04af5f169dcf7bd4225d5aaa82ed23280694c0703ecdb5cf0"
         }
       ]
     },
@@ -1236,7 +1216,7 @@
         },
         {
           "path": "forge/skills/product/problem-validation/capability.json",
-          "sha256": "ab5d5057d71d16f89ccb72d8de67d489cc033b78593570e661faa4b8a7656b44"
+          "sha256": "4f58659310c46e2c73eacf65c2007040efcc4669f4ff2910f384ca1e1ffed6e9"
         },
         {
           "path": "forge/skills/product/problem-validation/examples/workflow.md",
@@ -1244,7 +1224,7 @@
         },
         {
           "path": "forge/skills/product/problem-validation/tests/scenarios.json",
-          "sha256": "77cfebf8412abdb237fb370fbd3b1c16702b9da491b2f1bceff75f7366a9a937"
+          "sha256": "165a64f00e795faf73948165df4d3082343112fce4bacb7d30e31db930ba7886"
         }
       ]
     },
@@ -1290,7 +1270,7 @@
         },
         {
           "path": "forge/skills/consulting/scope-estimation/capability.json",
-          "sha256": "3015f9adc15a910d7dfd6710ebd047c07f8840176afa21b8a68c503e0e4920df"
+          "sha256": "d077d8a6f981527fa7848809114e41f464c8ff9818d1009ea3569aaaec5900cd"
         },
         {
           "path": "forge/skills/consulting/scope-estimation/examples/workflow.md",
@@ -1298,7 +1278,7 @@
         },
         {
           "path": "forge/skills/consulting/scope-estimation/tests/scenarios.json",
-          "sha256": "64a611b7cf5a33c911c5b5ef21c8cbf9ed407b2d8a8238afa598295da663a964"
+          "sha256": "39b52770811211918ada55939ee0e0183873fb56d173986d1513042cbd793f83"
         }
       ]
     },
@@ -1373,11 +1353,11 @@
       "files": [
         {
           "path": "enterprise/workflows/ai-solution-design-and-evaluation/WORKFLOW.md",
-          "sha256": "a703ad8197098bfa5980e47adc1bf66f341812b7a637e37feabb94bb8e8c9b2e"
+          "sha256": "0b83f0c829ae5acb54a22abd674d56a0a096e4f696fe37b1427abcab98b3cd06"
         },
         {
           "path": "enterprise/workflows/ai-solution-design-and-evaluation/capability.json",
-          "sha256": "c925064d41757678970589421fb31d0b05b8c54c6cab5d5d200b956a26df9c0a"
+          "sha256": "806ab1779964e9484ad312434096c20518096ac1413c029bb3be6ea694d5f577"
         },
         {
           "path": "enterprise/workflows/ai-solution-design-and-evaluation/examples/workflow.md",
@@ -1385,11 +1365,11 @@
         },
         {
           "path": "enterprise/workflows/ai-solution-design-and-evaluation/scripts/run-workflow.py",
-          "sha256": "e284a7d450b6d6618e22fb33402364eb5143d614f1cd824b8d0aed64790cc12e"
+          "sha256": "2b928ef447e6f5853aa829ed1b82d3e222d5f9db9576eefee1631ce54ba452b9"
         },
         {
           "path": "enterprise/workflows/ai-solution-design-and-evaluation/tests/scenarios.json",
-          "sha256": "266b2c9ee376793846b61884b3cdf625496c0ea61b6055a3bdaf4f0bad7daebd"
+          "sha256": "de20f165c8e4049aa5dbd3da7285e75a4f8ac0b77282f1a3ed6d5ef1f0e9dfd0"
         }
       ]
     },
@@ -1488,11 +1468,11 @@
       "files": [
         {
           "path": "enterprise/workflows/api-to-reusable-connector/WORKFLOW.md",
-          "sha256": "d109071252e8989ff511d04295ed132bd8487ff97964c1cb199e1a26c0b19f46"
+          "sha256": "a4e4ccd616ea0730bb7aecc82ea8a230561d2eedc14452fbfa74da9cbf10ef2e"
         },
         {
           "path": "enterprise/workflows/api-to-reusable-connector/capability.json",
-          "sha256": "6e651739a71f7e64fad89e3e548eadb099fece1075e670af07d0ccc9b1b015f9"
+          "sha256": "2928661eae2b163c210c5bfdb10b40eaa7ba365efc27eb6bcd02d91b54b37270"
         },
         {
           "path": "enterprise/workflows/api-to-reusable-connector/examples/workflow.md",
@@ -1500,11 +1480,11 @@
         },
         {
           "path": "enterprise/workflows/api-to-reusable-connector/scripts/run-workflow.py",
-          "sha256": "6a4b61487f0b3d5382ccfaf8ac27e65863c56d4fe08b4e8f2c5d1435c26dd227"
+          "sha256": "d24152f84c37d8ae590646b36913d4d5b593952cdc5831910ea1e3a3622da33e"
         },
         {
           "path": "enterprise/workflows/api-to-reusable-connector/tests/scenarios.json",
-          "sha256": "6c5beec48abc0eebd58105cc3c247384529ab5687859958f61cc8171d1d6adbd"
+          "sha256": "99960273269faf6c3c390ed892fc8c2b6cd52cd34c44ff3c94100599b2b11a44"
         }
       ]
     },
@@ -1550,7 +1530,7 @@
         },
         {
           "path": "enterprise/skills/discovery/discovery-analysis/capability.json",
-          "sha256": "cc53278c6031ee66231f06031df759f91381875b0db6c5142116deaf817f7de9"
+          "sha256": "f33cd855d0fbc4281787dceac4a431635b3de4c0e7cbf19d8269224c61046fb5"
         },
         {
           "path": "enterprise/skills/discovery/discovery-analysis/examples/workflow.md",
@@ -1558,7 +1538,7 @@
         },
         {
           "path": "enterprise/skills/discovery/discovery-analysis/tests/scenarios.json",
-          "sha256": "c4b9cfba60e270689882e28bc29bfc9e477c182201e41830672cf4290996d8bc"
+          "sha256": "5320d8658fecb11ccbb1f120720f72b8a7e11558a0f3346e61872344c5469115"
         }
       ]
     },
@@ -1643,11 +1623,11 @@
       "files": [
         {
           "path": "enterprise/workflows/discovery-to-solution-blueprint/WORKFLOW.md",
-          "sha256": "cca85307638a167cea001f4411e3fc2443f70044437be90200eaeba1dd797be5"
+          "sha256": "d104e47ac8d8388d07cf1f1c39c7bb31ad2bca3784cad3f2d3811bcde68908d3"
         },
         {
           "path": "enterprise/workflows/discovery-to-solution-blueprint/capability.json",
-          "sha256": "3b98658af610796f28a79ebb92bb500f84992a2ad76a8662d6b564b730b19c9c"
+          "sha256": "cd854f1cd5b75656c80591686b48aabb467b1788e9c06febc6b052cc402a1230"
         },
         {
           "path": "enterprise/workflows/discovery-to-solution-blueprint/examples/workflow.md",
@@ -1655,11 +1635,11 @@
         },
         {
           "path": "enterprise/workflows/discovery-to-solution-blueprint/scripts/run-workflow.py",
-          "sha256": "47a7a15730a1cf0aaf8e5d29c45e9ccf82799e85d1798902529dac925fe66aa1"
+          "sha256": "7b057dd5959e69a5008caed6b9fdd51ff78ffec314e375c3bc327b7f6b765d76"
         },
         {
           "path": "enterprise/workflows/discovery-to-solution-blueprint/tests/scenarios.json",
-          "sha256": "b370d72c4352018cabef02aff4f1e12289e13f8a53597fb77c199a0253469e1a"
+          "sha256": "a37608d4b255ec78b338fccae214cb3dd97f95ff7446cd48d47c27198f08be4b"
         }
       ]
     },
@@ -1724,11 +1704,11 @@
       "files": [
         {
           "path": "enterprise/workflows/poc-to-production/WORKFLOW.md",
-          "sha256": "a41f7896e587360e6dc6fe881901b77f70f5636afc6c734e2d4b6e8a01621d39"
+          "sha256": "e52d2570789bd907ba0ed18fe3fa755e0e2edd0e9bfbb0114356eea683abfa08"
         },
         {
           "path": "enterprise/workflows/poc-to-production/capability.json",
-          "sha256": "0e27525d1bdb932e78942dfa6eba3b5f3b505cb133f4addff85d872de32bde11"
+          "sha256": "c8ce241ff6a5ca8ca4ac5f3e41bc95f43f8f7ad9893cee5221b113155b9d4a21"
         },
         {
           "path": "enterprise/workflows/poc-to-production/examples/workflow.md",
@@ -1736,11 +1716,11 @@
         },
         {
           "path": "enterprise/workflows/poc-to-production/scripts/run-workflow.py",
-          "sha256": "ade5f60ad58817f6e17e8624a61b51f9100a9a5822def3b831301d8cb5c12dec"
+          "sha256": "4b16a467317834fbcbb8c74b44438cf464891e162d6492aaf364c5646a40db90"
         },
         {
           "path": "enterprise/workflows/poc-to-production/tests/scenarios.json",
-          "sha256": "ff4c107f2eb67abc164fe4c2ec7f5b161074ebc97da205143eb86a231ef69551"
+          "sha256": "38fde5937549c8cdeb85f7fc0bab4631d96fa3840e310da9bfbb59325e55949b"
         }
       ]
     },
@@ -1820,23 +1800,23 @@
       "files": [
         {
           "path": "enterprise/workflows/problem-to-poc/WORKFLOW.md",
-          "sha256": "56be914b6cbcb7e4916a5f91d426bc566e9efead159ade5b11994ea1be60eda3"
+          "sha256": "6b5d1c7689d48dd9d5ad241eedc5bb59d50aa78603242bda948dfb3f290d6c20"
         },
         {
           "path": "enterprise/workflows/problem-to-poc/capability.json",
-          "sha256": "bdc54f299fd15cb8399d63e4478deaf08800be5682e20f819b969ba5158df0de"
+          "sha256": "91a8a5c0ad192db702f25670a75ae7373cc254cdb3297f932ccffb48293d5be4"
         },
         {
           "path": "enterprise/workflows/problem-to-poc/examples/workflow.md",
-          "sha256": "0ab5415bde79818f06f54c0d3ccf3f24d2080bc1292c7c4c45fe3402b4c37375"
+          "sha256": "3137881d78ad9bcfd694ab844e8c0dde0e8f2962f8babeaf52bc6d3be7eb7b29"
         },
         {
           "path": "enterprise/workflows/problem-to-poc/scripts/run-workflow.py",
-          "sha256": "6a2d0a496b1e8329eb634735f9e959cb73aa0ec8a42b7bdac38e443219e54f7d"
+          "sha256": "bbd9c429bbd6728f6b0d955bc0a5b841946d780cbaeaa856351cc645616dd0fb"
         },
         {
           "path": "enterprise/workflows/problem-to-poc/tests/scenarios.json",
-          "sha256": "c55797b7e65a6fad797da1765c7798aaefe2f8c9aeae128dd212b0d75766fc34"
+          "sha256": "2fcb5fcc3f76c738d5b17346a217b799636224ae0320b833ed390bb71f19f41f"
         }
       ]
     },
@@ -1882,7 +1862,7 @@
         },
         {
           "path": "enterprise/skills/discovery/requirements-feasibility/capability.json",
-          "sha256": "80c70cfe348a1b4274b80ef4265cf285e7175d0dd971b15809df2c78676b7c2e"
+          "sha256": "5c9a647cddbd7afda25ce4f7df10206c2b7bd3b065eb4f1e8417cf77f4e0bd23"
         },
         {
           "path": "enterprise/skills/discovery/requirements-feasibility/examples/workflow.md",
@@ -1890,7 +1870,7 @@
         },
         {
           "path": "enterprise/skills/discovery/requirements-feasibility/tests/scenarios.json",
-          "sha256": "c3e83199de10291a0e31fbab9382f85309d78228044e82c7b280ec9821cb0d4f"
+          "sha256": "710b8ff074d88580c07fc668680474a01c33c962aad8ec9de79e161cb4c1c4c8"
         }
       ]
     },
@@ -1955,11 +1935,11 @@
       "files": [
         {
           "path": "enterprise/workflows/rfp-to-technical-proposal/WORKFLOW.md",
-          "sha256": "e5879791f80d32f2a157a821617ceef92ec47db1714cca7daaa28c441a856eb8"
+          "sha256": "bac7427827ba3a05bbbad0e689c7fd6234539cfaeeb7df63c8ce7a0f05f2cf52"
         },
         {
           "path": "enterprise/workflows/rfp-to-technical-proposal/capability.json",
-          "sha256": "141ee4da8e167a52644a5bf18348d81a075453bad683a3d39e3edda580c25de5"
+          "sha256": "b1f72aaa39e18f13b41807656ec624db9344e9aa07af8db6eedd4dfedebad39f"
         },
         {
           "path": "enterprise/workflows/rfp-to-technical-proposal/examples/workflow.md",
@@ -1967,11 +1947,11 @@
         },
         {
           "path": "enterprise/workflows/rfp-to-technical-proposal/scripts/run-workflow.py",
-          "sha256": "aabe7a24f8cdcd768c406d476529859e753f39b9fe4a34f477fca36530465402"
+          "sha256": "4e361258f90b2f3087f5f2f1a4b2458bbad3fc7f603d7aebb26c10e6d5a16b11"
         },
         {
           "path": "enterprise/workflows/rfp-to-technical-proposal/tests/scenarios.json",
-          "sha256": "7483c6004894c43ae02d26c51c231f450641ac1eea8cafe260761bb056558d68"
+          "sha256": "9036e0e50bc94886dc3fad6a075f157d174cd5f678552f25fe7c3225d271106c"
         }
       ]
     },
@@ -2046,11 +2026,11 @@
       "files": [
         {
           "path": "enterprise/workflows/solution-evaluation/WORKFLOW.md",
-          "sha256": "006a60fb9ed0afadf429453cf556c6eb204f88c0bf0eb95622e76a5497b2c3ad"
+          "sha256": "dd9a0c987017d95303d1ad9cd954a9cb94737be4b8be2a88e3cd5d450555ca90"
         },
         {
           "path": "enterprise/workflows/solution-evaluation/capability.json",
-          "sha256": "f07b448e0c97712a677799679294b92a7e8d66fbf90ae9bd00d729fec76060a2"
+          "sha256": "997194a581accf00b9d81354e6f672177b03db028677a62f0542910b368dcacc"
         },
         {
           "path": "enterprise/workflows/solution-evaluation/examples/workflow.md",
@@ -2058,11 +2038,11 @@
         },
         {
           "path": "enterprise/workflows/solution-evaluation/scripts/run-workflow.py",
-          "sha256": "aeb98e6b72dae5e953ae4a49817dc38095d46ca6a407b15e966c571f530fbdaf"
+          "sha256": "3e352b72fbe2e0b2b2332f58ee6aad9b1c87f27fe1a18081b98db51abf69eeaa"
         },
         {
           "path": "enterprise/workflows/solution-evaluation/tests/scenarios.json",
-          "sha256": "d2b0ea8a4ade4cf350d9742f5669fc47e526a73b8205a8032b172922ad41ce50"
+          "sha256": "be8b4a9f1c1d2f600de322341a1d19b8169c7a3b106be636a2641006ca93c429"
         }
       ]
     },
@@ -2108,7 +2088,7 @@
         },
         {
           "path": "enterprise/skills/business-value/business-value-analysis/capability.json",
-          "sha256": "c8e9cd89927a7b35d5639d4142cde2202acf755583f7c93f34dc0b4cc9e50e04"
+          "sha256": "b3822c31af2869e1a21f771174cfe7575a00dbb504a1f947a837e7aaf04ad2cb"
         },
         {
           "path": "enterprise/skills/business-value/business-value-analysis/examples/workflow.md",
@@ -2116,7 +2096,7 @@
         },
         {
           "path": "enterprise/skills/business-value/business-value-analysis/tests/scenarios.json",
-          "sha256": "8483070076bd732c92874cb9df8ead107870d80b4498c25cc5c23145fc1c0325"
+          "sha256": "a611ff1cf6fa4b4e49997756de9a2abea770433d6cc3340a5823b1f6dbaac317"
         }
       ]
     },
@@ -2162,7 +2142,7 @@
         },
         {
           "path": "enterprise/skills/solution-evaluation/evaluation-datasets/capability.json",
-          "sha256": "30619f77dbdae7e055f44625295e7e8152ddf934ecc60808e2c98d9fb323fec2"
+          "sha256": "20a5a6ff5fe34ea6a78c6bc5a522e47cb2e1c595ff36e073ed9e690ee6833905"
         },
         {
           "path": "enterprise/skills/solution-evaluation/evaluation-datasets/examples/workflow.md",
@@ -2170,7 +2150,7 @@
         },
         {
           "path": "enterprise/skills/solution-evaluation/evaluation-datasets/tests/scenarios.json",
-          "sha256": "da4d35a0e00b2ab5b48076c4ddb87508fe3d461ce8f833b4147edda3c1a03d43"
+          "sha256": "c83a46b10141862fbb91aa7d746d34b0e1c21cb0c31200511e934cb43ea7f027"
         }
       ]
     },
@@ -2216,7 +2196,7 @@
         },
         {
           "path": "enterprise/skills/solution-evaluation/solution-scorecard/capability.json",
-          "sha256": "cf1bac32d632800a3051b9e69f2ac18b98cc42df8b2e1a7d645c77034fbdc7c6"
+          "sha256": "3d7e5536f6657a5208c65040af7b1a0e3edba7840d2212fd0c6effd29054df05"
         },
         {
           "path": "enterprise/skills/solution-evaluation/solution-scorecard/examples/workflow.md",
@@ -2224,7 +2204,7 @@
         },
         {
           "path": "enterprise/skills/solution-evaluation/solution-scorecard/tests/scenarios.json",
-          "sha256": "7955fec7a23e183d696f595f5e4f727681b54020ff8f5a853ba7f550b60083b6"
+          "sha256": "f7149577095c4bd5d1c76914ac3561526800dd151870a8c240b360d6fbbda23c"
         }
       ]
     },
@@ -2236,7 +2216,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -2245,11 +2225,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -2274,11 +2250,11 @@
         },
         {
           "path": "core/integrations/github/capability.json",
-          "sha256": "e4f112f615a60e085cefa61d5590fcd2b42742b0d5869c90f098eafbfee7cc19"
+          "sha256": "20faee0b1d953706a3936de985ba9ef30da5f15571ecb4f250e40c353b48359d"
         },
         {
           "path": "core/integrations/github/tests/scenarios.json",
-          "sha256": "5da0d3dc14f909fca2aa2c2557cb74c875c2be79981e7f7bb823a3a76066ea1b"
+          "sha256": "119afd8c9ee697af8610ed8d6bd5cd04019af0fad1cb059f491ad5b9321b3de8"
         }
       ]
     },
@@ -2290,7 +2266,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -2299,11 +2275,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -2328,11 +2300,11 @@
         },
         {
           "path": "core/integrations/gitlab/capability.json",
-          "sha256": "cb4ac3177000e1531f049c56a1f7811095f3cf95180c2732435e4d87f60a45b3"
+          "sha256": "0f5b5d93e631267aa89f5fa3df98f81b7d871232f8380cbfb3fb8ff07b56e254"
         },
         {
           "path": "core/integrations/gitlab/tests/scenarios.json",
-          "sha256": "bec6f3ed4efec156242a32a70ecb41adf0837b5d9c3a13e2095cfdc4eb714192"
+          "sha256": "2d6148c7240325ae0f2d63b85e1421e4519a224ef51208197831f5fa2c676e9b"
         }
       ]
     },
@@ -2378,7 +2350,7 @@
         },
         {
           "path": "forge/skills/fullstack/application-architecture/capability.json",
-          "sha256": "58d849145fdc4c229f984ba3c134af211165280a5524878aa143ea0503f99858"
+          "sha256": "826ffa6c5c1108b5e055c70a57eaabe48bb219b252aac6c7939ab733b2744252"
         },
         {
           "path": "forge/skills/fullstack/application-architecture/examples/workflow.md",
@@ -2386,7 +2358,7 @@
         },
         {
           "path": "forge/skills/fullstack/application-architecture/tests/scenarios.json",
-          "sha256": "1a1a74078f89e40aa5976cbcdfb983b07c1630d570a570b404b4e9eba87d670f"
+          "sha256": "67fdba98269409a45c93d744586fb76514efd68d2282a16aa49ecd2cdd335004"
         }
       ]
     },
@@ -2432,7 +2404,7 @@
         },
         {
           "path": "forge/skills/fullstack/backend-reliability/capability.json",
-          "sha256": "263e97d6b149208b682e2ec66938fec67c6dd2ddfccdadb125cbe730069618ca"
+          "sha256": "5b479f39e552b5a0b1dfc5e8407276ff61ce22673c92bfec2dd4e880577f4d93"
         },
         {
           "path": "forge/skills/fullstack/backend-reliability/examples/workflow.md",
@@ -2440,7 +2412,7 @@
         },
         {
           "path": "forge/skills/fullstack/backend-reliability/tests/scenarios.json",
-          "sha256": "32934f83e7179234f4fb92fac477b429a82684a9a969482e9ba46c5a9c3b8109"
+          "sha256": "9ff45cb661a0860220094d83ad5fff4e950484460bf707aec10f2cae8911e792"
         }
       ]
     },
@@ -2452,7 +2424,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -2461,11 +2433,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -2540,7 +2508,7 @@
         },
         {
           "path": "core/skills/git/create-mr/capability.json",
-          "sha256": "82fe748af632765df35d6df9f29b529ad2d1601ad009873fb47f2e2b98f0072e"
+          "sha256": "2220cc4a735ab0fc206a08942d48d825f563af24df8fcb9b26b610b8e1957ac3"
         },
         {
           "path": "core/skills/git/create-mr/examples/workflow.md",
@@ -2548,7 +2516,7 @@
         },
         {
           "path": "core/skills/git/create-mr/tests/scenarios.json",
-          "sha256": "bb640ab6549846c3d0ff6ad077c8fc4470719634313d2fbeafcacefbcbc948bf"
+          "sha256": "8bc8197c2f1eaf6c1c2ce3066dc7a8fda40b66ca485c9785e8f6614a007063e8"
         }
       ]
     },
@@ -2560,7 +2528,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -2569,11 +2537,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -2656,11 +2620,11 @@
       "files": [
         {
           "path": "core/skills/git/fix-mr/SKILL.md",
-          "sha256": "76d2be41b06432dbafad7630ad7450fb05c92138d0cd449c3f5e3ac2b045b75a"
+          "sha256": "9f52e76d86936f73772b760a90f843dc66ff15a2046bfdd4226eda7d6afabf54"
         },
         {
           "path": "core/skills/git/fix-mr/capability.json",
-          "sha256": "2f122d1ec5c02bc29b0cf3c7327855cdcfcd1eca5f7b7cfe9dc72d6368be483c"
+          "sha256": "df3d9da43e09e996303d93f5869bb1e87afe789851efcd25b6dc36eb2dd93c7c"
         },
         {
           "path": "core/skills/git/fix-mr/examples/workflow.md",
@@ -2668,7 +2632,7 @@
         },
         {
           "path": "core/skills/git/fix-mr/tests/scenarios.json",
-          "sha256": "36dd75a87748532b2bc10a93d3d1821dd99c6531af0f50c48e5600b0124865e4"
+          "sha256": "0d296e391a77b492db086b717090dc9e46165532e9704c3c67fa1dfd890fbe55"
         }
       ]
     },
@@ -2680,7 +2644,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -2689,11 +2653,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -2731,7 +2691,7 @@
         },
         {
           "path": "core/skills/git/git-commit/capability.json",
-          "sha256": "eceede51a66b8130375ca4cca07de1fa56ea405db786fd2e13b98bb85b301265"
+          "sha256": "931442c9b698110165be078f3e0b3cb780bf9e784c7c7b2898e769ae8f19a5a4"
         },
         {
           "path": "core/skills/git/git-commit/examples/workflow.md",
@@ -2747,7 +2707,7 @@
         },
         {
           "path": "core/skills/git/git-commit/tests/scenarios.json",
-          "sha256": "6c43eef9b1393c63be08f8d3401bc8df79723fc37ef51f9cc87a73ff64f983cf"
+          "sha256": "6fe119171b08e61c4f9a1f2a7bd61a5da2a4d92bfb07d5d23c6324cb8c34c75e"
         }
       ]
     },
@@ -2759,7 +2719,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -2768,11 +2728,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -2810,7 +2766,7 @@
         },
         {
           "path": "core/skills/git/git-pr-diff/capability.json",
-          "sha256": "205771bcbe320eeb45119f13ec8b88b9fcb664589d7d6873323e60c26d066684"
+          "sha256": "ab6899e63b1f0b0a8615c62185342a6ce859a95a61edde0077e5696b394deec0"
         },
         {
           "path": "core/skills/git/git-pr-diff/examples/workflow.md",
@@ -2818,7 +2774,7 @@
         },
         {
           "path": "core/skills/git/git-pr-diff/tests/scenarios.json",
-          "sha256": "647de7d9d20778f6498fb356dd6472f198c3ba286336b5711e053931038b77e0"
+          "sha256": "f7836b4e4bf9cd076d53d82130222c336fb70dc21b3ffcf57452a035dc525c5b"
         }
       ]
     },
@@ -2830,7 +2786,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -2839,11 +2795,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -2888,7 +2840,7 @@
         },
         {
           "path": "core/skills/git/organize-commits/capability.json",
-          "sha256": "949e91a4831a224ae9a527314a606fd04ff2137b4c6aef4c045c4fcbacb71619"
+          "sha256": "9d2b920aa97f345c898e2221419e9c527969c8fd72b14f20e0b0ee50c3c0a95c"
         },
         {
           "path": "core/skills/git/organize-commits/examples/workflow.md",
@@ -2896,7 +2848,7 @@
         },
         {
           "path": "core/skills/git/organize-commits/tests/scenarios.json",
-          "sha256": "db1a3f59de8b40d4e6b9ac7533482efecb74c0fce0efdf1bbaad4edbf4d1227a"
+          "sha256": "a1cc46adf2a7ae71307cf6def8c1a0193ac18b16ae960947aced724bcbf0e500"
         }
       ]
     },
@@ -2942,7 +2894,7 @@
         },
         {
           "path": "enterprise/skills/integrations/connector-design/capability.json",
-          "sha256": "123cb7d9fb774a520da1f4008dec0e5a73735282ee26893c10886286ab9a81fc"
+          "sha256": "83e08be8abe8c2cf56fd6d35be777ee9f19ca034d9596396d5a4cabd9009831b"
         },
         {
           "path": "enterprise/skills/integrations/connector-design/examples/workflow.md",
@@ -2950,7 +2902,7 @@
         },
         {
           "path": "enterprise/skills/integrations/connector-design/tests/scenarios.json",
-          "sha256": "4a4ac7966dee6fefa5dc5a46046c7a7676d64f760fe0de5660c37502376670b7"
+          "sha256": "134facaa7193d2e2d163bfaa2eabad1a80b9274ea4f67ac75b0c1dba528cba50"
         }
       ]
     },
@@ -2996,7 +2948,7 @@
         },
         {
           "path": "enterprise/skills/integrations/connector-reliability/capability.json",
-          "sha256": "f990fdc63d55c8ae4ce2a9a65f7331f0fa53c883eeaec6411a7d9a99748eb77b"
+          "sha256": "57eb51d2e48625623dbddebff7ed69951e4966cbf5cee6cbdfca2a59bea3f07c"
         },
         {
           "path": "enterprise/skills/integrations/connector-reliability/examples/workflow.md",
@@ -3004,7 +2956,7 @@
         },
         {
           "path": "enterprise/skills/integrations/connector-reliability/tests/scenarios.json",
-          "sha256": "e6907e62f1454b37a2456fdb9ded8865197a411c74cb94336ab4a800bc5468ca"
+          "sha256": "685c99f6d48980b62c1d19725ef2061afc9b203c750231d2f659ddd512679529"
         }
       ]
     },
@@ -3050,7 +3002,7 @@
         },
         {
           "path": "enterprise/integrations/graphql-connector/capability.json",
-          "sha256": "5169b27cc68f9451bd6609cf4701dffaf894e24a06314603034909d8127a2cd1"
+          "sha256": "b1f465d9e1690f469c674aa6e8cd0781f29455b22b675b56ed2b2cef88962bad"
         },
         {
           "path": "enterprise/integrations/graphql-connector/connector.py",
@@ -3062,7 +3014,7 @@
         },
         {
           "path": "enterprise/integrations/graphql-connector/tests/scenarios.json",
-          "sha256": "3db90adfd1127e2ceb4c065e5689ca0e223b39e012808a0ea592dee7bc9bd309"
+          "sha256": "62a45ebd2769ec3ec66ba7e60c52ba9d55833690d432264c1e1439b11f60fc1f"
         }
       ]
     },
@@ -3116,15 +3068,15 @@
       "files": [
         {
           "path": "enterprise/integrations/microsoft-graph-connector/INTEGRATION.md",
-          "sha256": "8810e52d898a938d7d8f630048312b6317f35771936542b67b4ebb7003a3cdcd"
+          "sha256": "e2e56a45bbb353dcaeb0768d0adbfd958e60e55c050e014ce5497d39b74d02ae"
         },
         {
           "path": "enterprise/integrations/microsoft-graph-connector/capability.json",
-          "sha256": "182d4528baa8489908be4ce1a0e444fd11850cc35b651093aabd1ea58fb37927"
+          "sha256": "e80a33f9f9ec8e1c60615af8604f10348940b036c569b5fb35cf03be00e6e692"
         },
         {
           "path": "enterprise/integrations/microsoft-graph-connector/connector.py",
-          "sha256": "a56de082d9121bf58f7a8088ffdab235585a83f4ba008c0c8a84aee29c1a9422"
+          "sha256": "12c962650c14441009040a2d80a95cfceb57f0da0f7616be7e81cb1c0705efde"
         },
         {
           "path": "enterprise/integrations/microsoft-graph-connector/examples/workflow.md",
@@ -3136,7 +3088,7 @@
         },
         {
           "path": "enterprise/integrations/microsoft-graph-connector/tests/scenarios.json",
-          "sha256": "aef2f3deb4c6df1f86c29f050becdbfb1e708160fb61cda5248c8b36ee0c0ab2"
+          "sha256": "8d02f05ab0b377b797e2d29a709a6efe33291e86cf05a1074237e084013bee12"
         }
       ]
     },
@@ -3178,11 +3130,11 @@
       "files": [
         {
           "path": "enterprise/integrations/rest-connector/INTEGRATION.md",
-          "sha256": "828526d3e983d7c72810b17900cf4255ec7c8850c87c2b9a160bf15320795b1f"
+          "sha256": "be314b294280552bc8038870557018b0f24ffe3066c98a5b7cb9536a08c946d6"
         },
         {
           "path": "enterprise/integrations/rest-connector/capability.json",
-          "sha256": "1c858ca864df3c7b8b75fc223f68da8758dbdc5eea3cc9acab318bfe13d5b6e1"
+          "sha256": "ec53d9d1e1b6508f41f8d95ee4e087f0959492a083cfddf4087eab67b9f63560"
         },
         {
           "path": "enterprise/integrations/rest-connector/connector.py",
@@ -3194,7 +3146,7 @@
         },
         {
           "path": "enterprise/integrations/rest-connector/tests/scenarios.json",
-          "sha256": "eacad2ec8ba0702e6dca1c614a35dd8c074b01d0f5289e1a472431508d8505dd"
+          "sha256": "63949cac6b76a8b2350dffb244751df40399559a0babf1a4362d451889a50298"
         }
       ]
     },
@@ -3206,7 +3158,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -3215,11 +3167,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -3263,7 +3211,7 @@
         },
         {
           "path": "core/skills/platform/dockerfile-guidelines/capability.json",
-          "sha256": "89d7e44287f147aed69bf2ace898871372973b601334c4710395b08786f012ef"
+          "sha256": "3f14dac23bf6e997662e0ec1e0b5609c2091bdb7d226a1a512d8b1a649407ded"
         },
         {
           "path": "core/skills/platform/dockerfile-guidelines/examples/workflow.md",
@@ -3271,7 +3219,7 @@
         },
         {
           "path": "core/skills/platform/dockerfile-guidelines/tests/scenarios.json",
-          "sha256": "9a3c1012d82e9059384942eb506c55d4c50e47fc26bb61010f29ee209264b2b5"
+          "sha256": "c0b30a2d12ec53265e1520ab064e1a879b2f5531323e78ff223bb349855142cd"
         }
       ]
     },
@@ -3317,7 +3265,7 @@
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-evaluation-handover/capability.json",
-          "sha256": "878b41bbb1c1a31e0e399237882fddd199b482656f60b3224b695b6ef62c9605"
+          "sha256": "1632b58417f9cf299947fd27e455d224dcb1f86cbb674e01a317f686ac0f352c"
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-evaluation-handover/examples/workflow.md",
@@ -3325,7 +3273,7 @@
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-evaluation-handover/tests/scenarios.json",
-          "sha256": "545566a6505b0079f280b3a14cf2bd8c3e9c4d92c41a85d71023e493b88339c7"
+          "sha256": "f919427c4c7531b7450cda61ab85e55696f0e165682a46028b9b608c9f261790"
         }
       ]
     },
@@ -3371,7 +3319,7 @@
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-implementation/capability.json",
-          "sha256": "c55de7110c4af77d1cbc7c2034c06c28d9d52de07078e80b0071ccc87c7cba92"
+          "sha256": "45986abbaf608425ffc4971fe26afcda8766ba973b8484a03a7d2228a56351c3"
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-implementation/examples/workflow.md",
@@ -3379,7 +3327,7 @@
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-implementation/tests/scenarios.json",
-          "sha256": "f5c8f16cf90256cbd053486c35a16f9f00bae5c74e0c98a5c630910b56d69c0a"
+          "sha256": "e1848ff9d83bacf9d7c6f0e476baa2f2a99e9f5151f4f8c3efd4993e3c784b47"
         }
       ]
     },
@@ -3425,7 +3373,7 @@
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-scope/capability.json",
-          "sha256": "2790dfe147d1de9bcffcafba8f83577be5c498e06dc4352c3f8d985719d653af"
+          "sha256": "69c9270604a8f37dd8414a82e43f92fc137586353fe1c3431ce348e00c94c861"
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-scope/examples/workflow.md",
@@ -3433,7 +3381,7 @@
         },
         {
           "path": "enterprise/skills/poc-engineering/poc-scope/tests/scenarios.json",
-          "sha256": "2a281058a389752fe8adc2c644e4a8497734cca5ec89d4f021a2d2ddc9455717"
+          "sha256": "06867d684b878c52732be49a8d227781a4bdc072d3f355d4eb3018b541e45088"
         }
       ]
     },
@@ -3479,7 +3427,7 @@
         },
         {
           "path": "enterprise/skills/presales/demo-objections/capability.json",
-          "sha256": "64fc2d523fd8163fdd2efef46bb854304b990362ce419987b02b7939dd6fc203"
+          "sha256": "331054ba5e4b5a2755027f1a5b17192573b13b83db133315bafa4bc7058d77ec"
         },
         {
           "path": "enterprise/skills/presales/demo-objections/examples/workflow.md",
@@ -3487,7 +3435,7 @@
         },
         {
           "path": "enterprise/skills/presales/demo-objections/tests/scenarios.json",
-          "sha256": "0d892c94ec64771e1e5170f2747ec78607797a5e63076587047db1f43e5994da"
+          "sha256": "dd1488af57d76c55e167e277e1a3f10c05bc3f2e9976293ebcd37c7417eb7beb"
         }
       ]
     },
@@ -3533,7 +3481,7 @@
         },
         {
           "path": "enterprise/skills/presales/proposal-estimation/capability.json",
-          "sha256": "dd203acce45391e7876a1546b5506716f917fe13441008787bfda397e3d4d15a"
+          "sha256": "ad39ef0ebe4fea6083f42d2d0990b27518f0b58a6fa2fe6bd254e03f064a66c8"
         },
         {
           "path": "enterprise/skills/presales/proposal-estimation/examples/workflow.md",
@@ -3541,7 +3489,7 @@
         },
         {
           "path": "enterprise/skills/presales/proposal-estimation/tests/scenarios.json",
-          "sha256": "dca7addd60df8d44a4c0212ff18c68bbfc76dc42804a7d41bbf7ecd77fc71d0c"
+          "sha256": "36f7bd386ea527d311a88e5e2e585189a9469e98c7b9dfb52867e08f1bb7c4f9"
         }
       ]
     },
@@ -3587,7 +3535,7 @@
         },
         {
           "path": "enterprise/skills/presales/rfp-compliance/capability.json",
-          "sha256": "b851589febaa3bd8e70f26341533d2977393df683703eaec926df37383ba301c"
+          "sha256": "47413f1284b1039729240ef3a9a0742ce89c2ac50eead6ec9591ad44d3172759"
         },
         {
           "path": "enterprise/skills/presales/rfp-compliance/examples/workflow.md",
@@ -3595,7 +3543,7 @@
         },
         {
           "path": "enterprise/skills/presales/rfp-compliance/tests/scenarios.json",
-          "sha256": "390827ba8e9e9877398403ab8e9f8b5cf80fb14db48bbf56b5d9ccb552245b64"
+          "sha256": "f1b882533c565dcf7abf74052622011502a62c73f4e80b7fd16981ca8609ba09"
         }
       ]
     },
@@ -3641,7 +3589,7 @@
         },
         {
           "path": "forge/skills/product/mvp-architecture/capability.json",
-          "sha256": "90905b38406a3d82b045be575a7fb26daa4d0af36b3e11b1633865f13a841492"
+          "sha256": "44101d3fa31af224db004a9134082dc85af3ceb5816d9101ddc53bbd0e2e1020"
         },
         {
           "path": "forge/skills/product/mvp-architecture/examples/workflow.md",
@@ -3649,7 +3597,7 @@
         },
         {
           "path": "forge/skills/product/mvp-architecture/tests/scenarios.json",
-          "sha256": "e5ece6758dba0b934ed43f33250f9fa56cf6671ff0b1fc1754a1ca3cad7bc7e4"
+          "sha256": "4307a57456a28df28553a4571574e7c183cb0e4c052e7d05bfe07a9afeb166c8"
         }
       ]
     },
@@ -3744,11 +3692,11 @@
       "files": [
         {
           "path": "forge/workflows/product-idea-to-mvp/WORKFLOW.md",
-          "sha256": "00ca96056692e435e75c45cf15b1aab3590a54e567fff3eee2449979a9ab6187"
+          "sha256": "094dba0570116386f2e0f1859e4deb60e9ef879cabe3254e5f1409dd1615a6e7"
         },
         {
           "path": "forge/workflows/product-idea-to-mvp/capability.json",
-          "sha256": "d76ad625872c28a920aeb3995e3d365de8d6dd12fab00ac9e339a464e2e00de7"
+          "sha256": "f17bd58df0654c98a597a48a6bd3c881f6c2acffeb8c597c6324e60becdb30db"
         },
         {
           "path": "forge/workflows/product-idea-to-mvp/examples/workflow.md",
@@ -3756,11 +3704,11 @@
         },
         {
           "path": "forge/workflows/product-idea-to-mvp/scripts/run-workflow.py",
-          "sha256": "3c2ed92d0e4cea334ae8b4a5f22820fb8d148ffa17123c996652a9ef386d6208"
+          "sha256": "374e971825b78c6235aec94e4d1a123928dd1ec864b6f6b02ba3045f7fec1e5c"
         },
         {
           "path": "forge/workflows/product-idea-to-mvp/tests/scenarios.json",
-          "sha256": "a8a3c90947f1c2a59e4bd36fa7ab9dbabb12373486828bd56451bfbedb845923"
+          "sha256": "158e32034bdba2ad40417a40e7ab0263dce13925dbec79225c1b773c1a8e4779"
         }
       ]
     },
@@ -3806,7 +3754,7 @@
         },
         {
           "path": "forge/skills/product/release-analytics/capability.json",
-          "sha256": "247fb5934b9c3fd2af39c3e85d7fcdfc7effa526255ffa21d45b55285248de92"
+          "sha256": "085ec4917e5b0fd4ccc38e400757c9dec94f6f2873509108d7885e7cd131962f"
         },
         {
           "path": "forge/skills/product/release-analytics/examples/workflow.md",
@@ -3814,7 +3762,7 @@
         },
         {
           "path": "forge/skills/product/release-analytics/tests/scenarios.json",
-          "sha256": "87c8462d718e2eaf79723b9c04179314d3f5ebb39d303955c550136e0aaefb19"
+          "sha256": "27e7bc57c37116a27f9d82b99eb706918f47d4d21bac8c222d726758fcc095d7"
         }
       ]
     },
@@ -3826,7 +3774,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -3835,11 +3783,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -3877,7 +3821,7 @@
         },
         {
           "path": "core/skills/quality/python-lint-fix/capability.json",
-          "sha256": "3b85e60adcc6cd07ed1a4d6d2f949d908da0030a2a26395c455e7c23b58fadca"
+          "sha256": "cd5a636c7eea7678fdef1c03a5368f7160aa08ffb1eaca9bd9a77f77b65d7f17"
         },
         {
           "path": "core/skills/quality/python-lint-fix/examples/workflow.md",
@@ -3885,7 +3829,7 @@
         },
         {
           "path": "core/skills/quality/python-lint-fix/tests/scenarios.json",
-          "sha256": "7992138af3de2b384a296c489e657cb9039a184082837802b7d56bca13525dba"
+          "sha256": "2b058a7be01daf5f6917749aa49f0e15ab942853f10396239da54ff088c83838"
         }
       ]
     },
@@ -3897,7 +3841,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -3906,11 +3850,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -3966,7 +3906,7 @@
         },
         {
           "path": "core/skills/quality/qa-plan/capability.json",
-          "sha256": "a696193c6d1c5212b84b5495eac65576641dd1e7c44664798e90eee5980b2b56"
+          "sha256": "8545fd2bcddebefbed8de45ffa753bd9d564a8180fde55a0728d42b7a06bce12"
         },
         {
           "path": "core/skills/quality/qa-plan/examples/workflow.md",
@@ -3974,7 +3914,7 @@
         },
         {
           "path": "core/skills/quality/qa-plan/tests/scenarios.json",
-          "sha256": "3c192f199c53d59bf16215cee4a0c86ca29359f138b5444b2a35317484e0b7c1"
+          "sha256": "1c1ec1d0afd78533a51b95b8912ed6ef39529b97bb8038d37155aee739ebb19e"
         }
       ]
     },
@@ -3986,7 +3926,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -3995,11 +3935,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4084,7 +4020,7 @@
         },
         {
           "path": "core/skills/quality/snyk-js/capability.json",
-          "sha256": "ba63c0030386b4b4f910fcf76eb1bbd546ba97c70c82789943928e8aee1c6d43"
+          "sha256": "81b385d663f53ff11c7ff1ba71bedae88cb9b10ed3cf0490338afce66b6b90fe"
         },
         {
           "path": "core/skills/quality/snyk-js/examples/workflow.md",
@@ -4092,7 +4028,7 @@
         },
         {
           "path": "core/skills/quality/snyk-js/tests/scenarios.json",
-          "sha256": "84e5fb73e62236c7085c6d9892f02d003ccefe1fc751a8dfd05b8b1fa1122448"
+          "sha256": "d00bcf738b783217eeaf611c6692402db63389d11fcd01f6ef45c2238f6f3aff"
         }
       ]
     },
@@ -4138,7 +4074,7 @@
         },
         {
           "path": "forge/skills/product/product-requirements/capability.json",
-          "sha256": "18a77dfb67f1be6f162a8d4d332c313b1aaa4bff63e541b432eb1e6cafbffcb4"
+          "sha256": "c385f6852f8563d74f79f5eb371ff8678286463bea562da009fe1c4d3c4d1c2b"
         },
         {
           "path": "forge/skills/product/product-requirements/examples/workflow.md",
@@ -4146,7 +4082,7 @@
         },
         {
           "path": "forge/skills/product/product-requirements/tests/scenarios.json",
-          "sha256": "54261faa87f1fb7fce35eb3ac085ff0cdb12fc108809fffad555820369d9b3a2"
+          "sha256": "6fd57d8e097b3147ba9911391ffbd4cb1c719d4fa141be6c469e99260a89fa07"
         }
       ]
     },
@@ -4158,7 +4094,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4167,11 +4103,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4196,7 +4128,7 @@
         },
         {
           "path": "core/skills/review/review-for-regressions/capability.json",
-          "sha256": "af0d5f31173f2bd0fcc8cfdc0ac1e0c94092329bcfb1a1a09886d50c6f31b488"
+          "sha256": "bf13fe5ac284ec17c0d04e93942e940cafbf2a8b232b46921446e7ce56a06e90"
         },
         {
           "path": "core/skills/review/review-for-regressions/examples/workflow.md",
@@ -4204,7 +4136,7 @@
         },
         {
           "path": "core/skills/review/review-for-regressions/tests/scenarios.json",
-          "sha256": "213276470fa5cf0eeb86ca6cd74ce53231915267adbd76c1a60216fb0492547b"
+          "sha256": "fd7af487f1149455c479abfddea43d1c6b031de87aa1f4cdfe6b61fd8ae4c9c2"
         }
       ]
     },
@@ -4216,7 +4148,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4225,11 +4157,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4254,7 +4182,7 @@
         },
         {
           "path": "core/skills/review/review-your-work/capability.json",
-          "sha256": "b087e44a7a54faabdef8f2f1ae68f27554b1aa3489aa68f06f4596fe71221f25"
+          "sha256": "8b266305a9cab9dd50152d4163e5a717540ee8cbee61fbf7f6c33ca4b01d74a4"
         },
         {
           "path": "core/skills/review/review-your-work/examples/workflow.md",
@@ -4262,7 +4190,7 @@
         },
         {
           "path": "core/skills/review/review-your-work/tests/scenarios.json",
-          "sha256": "134f9e38da0f3ff42e0d9b366ee599a97bfbad2861f492e7fcd10de02467f30e"
+          "sha256": "1da7880de0cb7e420380da813b04b6f3f1451d77c6217088bf84c75ba35f48e2"
         }
       ]
     },
@@ -4274,7 +4202,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4283,11 +4211,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4312,11 +4236,11 @@
         },
         {
           "path": "core/integrations/snyk/capability.json",
-          "sha256": "a4fcbe2b8e04b1845ad00c1acb9d45a532a71073bef56cafc47e28a7e01a5cf4"
+          "sha256": "9eead2ab213177d8a8c59cf09d4520a54efefa1a6718aaedd2adaec57374cd63"
         },
         {
           "path": "core/integrations/snyk/tests/scenarios.json",
-          "sha256": "25c17fa579c2aa33a678db8f0d5c5bc17b9d011da853f495380d9f1269191f00"
+          "sha256": "0582e7664daa91eaa12eb4881333016657714e7b1901a036123d379a3641a8e9"
         }
       ]
     },
@@ -4328,7 +4252,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4337,11 +4261,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4373,7 +4293,7 @@
         },
         {
           "path": "core/skills/testing/clean-changed-files/capability.json",
-          "sha256": "fe03225a976537c5435d9437b5183a1e191aa32d48bea3e7fcf6892f54eb6f55"
+          "sha256": "d3039a5b37ce7850b244245734667d2bf4320c5f2ad0d1530ba2a8b3abd99bd0"
         },
         {
           "path": "core/skills/testing/clean-changed-files/examples/workflow.md",
@@ -4381,7 +4301,7 @@
         },
         {
           "path": "core/skills/testing/clean-changed-files/tests/scenarios.json",
-          "sha256": "67b9ba8951913c8a6463f32e751f5021abd3c80bcedc7e4128452f4e7b994399"
+          "sha256": "210460e33c22d0510dde08b810b3523fd43cdcff6822674ed485acdba6108f3d"
         }
       ]
     },
@@ -4393,7 +4313,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4402,11 +4322,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4431,7 +4347,7 @@
         },
         {
           "path": "core/skills/testing/fix-test-contexts/capability.json",
-          "sha256": "22ebfa612f4f8c42e930ed3f6f415dae6217a24dbd82e131de052bf952762bc4"
+          "sha256": "ff1e9dc42bd0801843d68359407c7ea16d97f890129782d83f9eee9708b1110f"
         },
         {
           "path": "core/skills/testing/fix-test-contexts/examples/workflow.md",
@@ -4439,7 +4355,7 @@
         },
         {
           "path": "core/skills/testing/fix-test-contexts/tests/scenarios.json",
-          "sha256": "978914ddd47d95136608241ee09ab20dfcb3eab6af1f8476b6463725982af8b3"
+          "sha256": "a59123d544d43090adf732ed72bf554f840c155aa461f0ff30b01bb40f65287f"
         }
       ]
     },
@@ -4451,7 +4367,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4460,11 +4376,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4489,7 +4401,7 @@
         },
         {
           "path": "core/skills/testing/generate-tests/capability.json",
-          "sha256": "cccd64b9f3ac479db2d8d07ddf626003684ea83505c0e15f029e78dc328d8dcd"
+          "sha256": "59e007fd51fe6a835d80d32712c156e11c8eaad36c6401ab0c39215651d006d8"
         },
         {
           "path": "core/skills/testing/generate-tests/examples/workflow.md",
@@ -4497,7 +4409,7 @@
         },
         {
           "path": "core/skills/testing/generate-tests/tests/scenarios.json",
-          "sha256": "3e1fd08cae5456895c73d110bf116bf1208993bf0dadd6f9c9c7613c244af4b4"
+          "sha256": "e00cd34f2dde10e1692854e9eac19a9befcf6d6b4ae60e4af665988686cc0fe9"
         }
       ]
     },
@@ -4509,7 +4421,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4518,11 +4430,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4547,7 +4455,7 @@
         },
         {
           "path": "core/skills/testing/incremental-development/capability.json",
-          "sha256": "abf5b72c363a465585d664f5c91cee41d7771e15e74d300734a9508dc93408d1"
+          "sha256": "1fa55f2ff4a7cd94606df6b503815a27430d907cbae640daff9b3f420b187156"
         },
         {
           "path": "core/skills/testing/incremental-development/examples/workflow.md",
@@ -4555,7 +4463,7 @@
         },
         {
           "path": "core/skills/testing/incremental-development/tests/scenarios.json",
-          "sha256": "b9a8ffedc891f90382bfb765ddb8a4a9a3f77d386a3805b250e753d5b65ebe3c"
+          "sha256": "012d2a7bfd63dd380b6f35f25ff5a8bab79b983adaba29c35601a89ea71bbee2"
         }
       ]
     },
@@ -4567,7 +4475,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4576,11 +4484,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4642,7 +4546,7 @@
         },
         {
           "path": "core/skills/testing/tdd-failing-test/capability.json",
-          "sha256": "3febc0458825fd3cd81940f99727710130d93c9b532409aed3181b8b364d18fa"
+          "sha256": "5bb6c11bb67cdca092d9f1e4897d45af8549d7c35d647385e19695406513db5f"
         },
         {
           "path": "core/skills/testing/tdd-failing-test/examples/workflow.md",
@@ -4650,7 +4554,7 @@
         },
         {
           "path": "core/skills/testing/tdd-failing-test/tests/scenarios.json",
-          "sha256": "6e101055435c9d65bef41e640832c8a986ac7c8af0af58f36ffab46b1e681592"
+          "sha256": "464c7309a600c783f09ac95b61063539fbb07d26624dceb93255785726e53de5"
         }
       ]
     },
@@ -4662,7 +4566,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4671,11 +4575,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4713,7 +4613,7 @@
         },
         {
           "path": "core/skills/testing/tdd-make-it-pass/capability.json",
-          "sha256": "300f88d15666983d140ad0322aee5079247c521d7626a4c13900a0d135fe97f6"
+          "sha256": "657f2ac569aaafa19afe790a9e94207abe7c16e9385a3108c867a137d28af1b3"
         },
         {
           "path": "core/skills/testing/tdd-make-it-pass/examples/workflow.md",
@@ -4721,7 +4621,7 @@
         },
         {
           "path": "core/skills/testing/tdd-make-it-pass/tests/scenarios.json",
-          "sha256": "4756df0273e9c46b7faa37a4e4201f9e088377d8a58324b3421c4f92c5d42e9d"
+          "sha256": "7409dd3b2db968b85e95e9196300274a2fe2ef9d8cff3ca46afdc0aa982e4257"
         }
       ]
     },
@@ -4733,7 +4633,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4742,11 +4642,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4807,11 +4703,11 @@
       "files": [
         {
           "path": "core/skills/testing/tdd-refactor/SKILL.md",
-          "sha256": "63fe3843d1b7d91eecc9c2a89fd2526c6e3060c6ef6400cc9102ddb7be66b6e6"
+          "sha256": "bcfd92fa875579bcd827e483fc8187506b45599ec2fc6c194f8d9fd2c462ad98"
         },
         {
           "path": "core/skills/testing/tdd-refactor/capability.json",
-          "sha256": "76e20b0a70d63de132bc82c607da692767b9f63018e0801fa85624d831057344"
+          "sha256": "e6456c19dea8842f56092ba7fc98e018d15d24bc259887afb5bb5dc8cdbcef57"
         },
         {
           "path": "core/skills/testing/tdd-refactor/examples/workflow.md",
@@ -4819,7 +4715,7 @@
         },
         {
           "path": "core/skills/testing/tdd-refactor/tests/scenarios.json",
-          "sha256": "0bdc8366771f3521df354dadaa56743581e6680c17024bc83f7ca9e97cf8bb87"
+          "sha256": "bdcf9bc0fcbdf280b7d60d282d6766357741d6e68fefac4aadb0f9ede949488b"
         }
       ]
     },
@@ -4831,7 +4727,7 @@
       "edition": "CORE",
       "version": "1.0.0",
       "originalSource": {
-        "origin": "migration",
+        "origin": "WEAVE-original",
         "repository": null,
         "commit": null,
         "sourceIds": [],
@@ -4840,11 +4736,7 @@
         "sourceCommitAuthors": [],
         "authorshipEvidence": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "ownershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -4869,7 +4761,7 @@
         },
         {
           "path": "core/skills/testing/test-output-to-logfile/capability.json",
-          "sha256": "c11d82eed57afa3a53e501b464a5f275e912efee51e61b2db4f84899017f3474"
+          "sha256": "3d228f552cfa360499b1e0fab8f345b77dfac2bf461bd7833a4e3c771553603b"
         },
         {
           "path": "core/skills/testing/test-output-to-logfile/examples/workflow.md",
@@ -4877,7 +4769,7 @@
         },
         {
           "path": "core/skills/testing/test-output-to-logfile/tests/scenarios.json",
-          "sha256": "ccfc9a012b43f90108634affda1456c0d2979d52a613249b6ac1675beb00ae79"
+          "sha256": "5f71aebc8a31b6c03f2d089f0eee71ef0fc997472139a8216ba3577d1e6cd717"
         }
       ]
     },
@@ -4923,7 +4815,7 @@
         },
         {
           "path": "enterprise/skills/production-transition/gap-analysis/capability.json",
-          "sha256": "c7b4c353f717c3ed38ae3817d0ed08bb798c4a90af6fb14030953bf78637a03e"
+          "sha256": "79b860116f8946810c3db5af91b3b5681a773870fb39b92d281b81d082a03718"
         },
         {
           "path": "enterprise/skills/production-transition/gap-analysis/examples/workflow.md",
@@ -4931,7 +4823,7 @@
         },
         {
           "path": "enterprise/skills/production-transition/gap-analysis/tests/scenarios.json",
-          "sha256": "3596588536798320b1ee561eb7aaa5a26d9fbb6bac3756dccffd5a438e3e1c3e"
+          "sha256": "e2fd5067e1a1c8ff33ae77d4c7f4114c1a78507ed40bd28259e51e9cd496c161"
         }
       ]
     },
@@ -4977,7 +4869,7 @@
         },
         {
           "path": "enterprise/skills/production-transition/handover/capability.json",
-          "sha256": "b069aeaea2b6cbc0e3058ad26ab74b0625fe8999d886316c4605153f6f30553a"
+          "sha256": "49e75bfa9f7c8d75374e0b84f9f205db5244565227b96994527ac0b853765591"
         },
         {
           "path": "enterprise/skills/production-transition/handover/examples/workflow.md",
@@ -4985,7 +4877,7 @@
         },
         {
           "path": "enterprise/skills/production-transition/handover/tests/scenarios.json",
-          "sha256": "e1656bf1a6b87efdd3ebd3b18290daffc604e4c3f58157af9eee3f7313ff4ce9"
+          "sha256": "17792447d5a54ecf68661938f94b2ee82ee19802b0effc076e8e61635e63e3a1"
         }
       ]
     },
@@ -5031,7 +4923,7 @@
         },
         {
           "path": "enterprise/skills/production-transition/operational-readiness/capability.json",
-          "sha256": "65321ab9584e7d2dfbafc8d4467b3e72e132698995f12227a0cb3120fbae907f"
+          "sha256": "e24666c1e27785caad5fa59aa8056dc10b36c2be10cea32a8e752ea11db5947c"
         },
         {
           "path": "enterprise/skills/production-transition/operational-readiness/examples/workflow.md",
@@ -5039,7 +4931,7 @@
         },
         {
           "path": "enterprise/skills/production-transition/operational-readiness/tests/scenarios.json",
-          "sha256": "d0caace1dddfdf6d21a17eb5b1a60ac088190eef7062c81a13de0ada94e554ab"
+          "sha256": "2c002f10ba6e4a3aea7823c41c5d3c1945973897a66c29c2078b081c08ad4a76"
         }
       ]
     }
@@ -5094,7 +4986,7 @@
         },
         {
           "path": "industry-packs/enterprise-it/evaluation-datasets/cases.json",
-          "sha256": "0381df7f82893b561d70b8fc0d857a0855bb45269c5e91e2c87f10b16320b3b0"
+          "sha256": "03ab67e599e8a15bd9578bbb41746e53ea7ec253d033ee717556f3307d73271d"
         },
         {
           "path": "industry-packs/enterprise-it/glossary.md",
@@ -5110,7 +5002,7 @@
         },
         {
           "path": "industry-packs/enterprise-it/pack.json",
-          "sha256": "df9f3cb9275a7ead65fa460c93b276414e8978f022dec336a371243b4d65be46"
+          "sha256": "4d8925bd3b1bc27f790103872d0006188c91cfa333128b2739cb0fa47a7a53a3"
         },
         {
           "path": "industry-packs/enterprise-it/reference-architectures.md",
@@ -5175,7 +5067,7 @@
         },
         {
           "path": "industry-packs/financial-services/evaluation-datasets/cases.json",
-          "sha256": "98ab8011196e5bf2d3c7652cd84c27f401c5fda6b37e5fb4b89dd655f5844539"
+          "sha256": "8bb350c402256d6d0b8ba4792bb88895afd84f6680331b2be2514add519bb7ec"
         },
         {
           "path": "industry-packs/financial-services/glossary.md",
@@ -5191,7 +5083,7 @@
         },
         {
           "path": "industry-packs/financial-services/pack.json",
-          "sha256": "99237fdbccf7c21607a45ced213d61f80119609053e8b82f8a36d2a0485d891e"
+          "sha256": "2b9883fd6a75f4bc9886ee855a067f599813fd906203fb232e500c56f42694f3"
         },
         {
           "path": "industry-packs/financial-services/reference-architectures.md",
@@ -5256,7 +5148,7 @@
         },
         {
           "path": "industry-packs/healthcare/evaluation-datasets/cases.json",
-          "sha256": "c76b5f3856a64e695788cf290a672ed915b115eceba457659b11eca1f6876b8a"
+          "sha256": "9f829a09aac05316c099a136818d70bc7d343a0598f1beeac539df01be8ad40e"
         },
         {
           "path": "industry-packs/healthcare/glossary.md",
@@ -5272,7 +5164,7 @@
         },
         {
           "path": "industry-packs/healthcare/pack.json",
-          "sha256": "b6991ac9db070bd7fa09a2be0c3a0a24a03bd18b8476c4ceef3706a8b0720c98"
+          "sha256": "d9c0a9d058d4fc8f44f80218e34a9b8e590efd640c5b0cc1f88e8ad249dac17c"
         },
         {
           "path": "industry-packs/healthcare/reference-architectures.md",
@@ -5337,7 +5229,7 @@
         },
         {
           "path": "industry-packs/manufacturing/evaluation-datasets/cases.json",
-          "sha256": "66162369c3b9ddfcb8efd8bb317d71cd1f8fd698e85c4ff19d0e11b129acae34"
+          "sha256": "3233c9e30fb28297ae11e9ea10f0b38891cb9cea6ad8b8c78d039e94e5f07b5a"
         },
         {
           "path": "industry-packs/manufacturing/glossary.md",
@@ -5353,7 +5245,7 @@
         },
         {
           "path": "industry-packs/manufacturing/pack.json",
-          "sha256": "e02a6482b046ede2e7f7407009ea564590068aa6b95406039bea060c29ae7506"
+          "sha256": "b69b491526530726eba9f4edb94d6bc423f0ce7a480e8854ba0597aa04630b22"
         },
         {
           "path": "industry-packs/manufacturing/reference-architectures.md",
@@ -5418,7 +5310,7 @@
         },
         {
           "path": "industry-packs/retail/evaluation-datasets/cases.json",
-          "sha256": "4e7f21275f3d971133d8b036fdce119ccade543327457488a0459e4f8e8b996e"
+          "sha256": "f6cf194c285f1d10c9a9d97a3572cfda1998d2244f424b4050b2717c6944455b"
         },
         {
           "path": "industry-packs/retail/glossary.md",
@@ -5434,7 +5326,7 @@
         },
         {
           "path": "industry-packs/retail/pack.json",
-          "sha256": "7ab28f9192bad35769bf8e12e8e9489c7dae6425dd3a32232106e3b6d7ca065b"
+          "sha256": "3b8a50b3b25037d650644731700001f5ede45df3793222759fc1a36393ddf053"
         },
         {
           "path": "industry-packs/retail/reference-architectures.md",
@@ -5499,7 +5391,7 @@
         },
         {
           "path": "industry-packs/telecom/evaluation-datasets/cases.json",
-          "sha256": "739ffee0d3ea87efe1deaba31ef463da18d00ad3b10ae968e74d900b4ea96b2e"
+          "sha256": "1aaf355f81cfebf9217e7be4af9d5cc21252e5c1e7d011994ec8b7ef264387f4"
         },
         {
           "path": "industry-packs/telecom/glossary.md",
@@ -5515,7 +5407,7 @@
         },
         {
           "path": "industry-packs/telecom/pack.json",
-          "sha256": "85a82ab197783db35cc299b94866e57a5fb100901c43e645109494f10b85a34c"
+          "sha256": "0b9fba4ffe443b27bea1820a7b2ab36f07ea6f7350213b0a0429e0fe825f2ce9"
         },
         {
           "path": "industry-packs/telecom/reference-architectures.md",
@@ -6328,11 +6220,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6362,11 +6250,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6396,11 +6280,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6430,11 +6310,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6464,11 +6340,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6498,11 +6370,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6532,11 +6400,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6566,11 +6430,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6600,11 +6460,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6712,11 +6568,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6759,11 +6611,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6806,11 +6654,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6853,11 +6697,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6900,11 +6740,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6947,11 +6783,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -6994,11 +6826,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7041,11 +6869,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7088,11 +6912,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7122,11 +6942,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7156,11 +6972,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7190,11 +7002,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7224,11 +7032,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7258,11 +7062,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7292,11 +7092,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7326,11 +7122,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7360,11 +7152,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7394,11 +7182,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7428,11 +7212,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7462,11 +7242,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7496,11 +7272,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7530,11 +7302,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7564,11 +7332,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7598,11 +7362,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7632,11 +7392,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7666,11 +7422,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7700,11 +7452,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7734,11 +7482,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7768,11 +7512,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7802,11 +7542,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7836,11 +7572,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7870,11 +7602,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7904,11 +7632,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7938,11 +7662,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -7972,11 +7692,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8006,11 +7722,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8040,11 +7752,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8074,11 +7782,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8108,11 +7812,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8142,11 +7842,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8176,11 +7872,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8210,11 +7902,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8244,11 +7932,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8278,11 +7962,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8312,11 +7992,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8346,11 +8022,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8380,11 +8052,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8414,11 +8082,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8448,11 +8112,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8482,11 +8142,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8516,11 +8172,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8600,11 +8252,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8684,11 +8332,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8768,11 +8412,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8852,11 +8492,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -8948,11 +8584,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9044,11 +8676,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9140,11 +8768,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9236,11 +8860,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9283,11 +8903,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9330,11 +8946,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9377,11 +8989,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9424,11 +9032,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9471,11 +9075,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9518,11 +9118,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9565,11 +9161,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9612,11 +9204,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9659,11 +9247,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9706,11 +9290,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9760,11 +9340,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9814,11 +9390,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9868,11 +9440,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9922,11 +9490,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -9975,11 +9539,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10028,11 +9588,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10081,11 +9637,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10134,11 +9686,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10181,11 +9729,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10228,11 +9772,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10275,11 +9815,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10322,11 +9858,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10387,11 +9919,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10452,11 +9980,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10517,11 +10041,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10582,11 +10102,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10676,11 +10192,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10770,11 +10282,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10864,11 +10372,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10958,11 +10462,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -10992,11 +10492,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11026,11 +10522,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11060,11 +10552,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11094,11 +10582,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11128,11 +10612,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11162,11 +10642,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11196,11 +10672,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11230,11 +10702,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11271,11 +10739,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11312,11 +10776,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11353,11 +10813,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11394,11 +10850,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11428,11 +10880,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11462,11 +10910,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11496,11 +10940,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11530,11 +10970,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11564,11 +11000,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11598,11 +11030,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11632,11 +11060,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11666,11 +11090,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11700,11 +11120,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11734,11 +11150,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11768,11 +11180,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11802,11 +11210,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11873,11 +11277,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -11944,11 +11344,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12015,11 +11411,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12086,11 +11478,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12133,11 +11521,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12180,11 +11564,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12227,11 +11607,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12274,11 +11650,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12348,11 +11720,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12422,11 +11790,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12496,11 +11860,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12570,11 +11930,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12604,11 +11960,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12638,11 +11990,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],
@@ -12672,11 +12020,7 @@
         "sourcePaths": [],
         "sourceCommit": null
       },
-      "migrationHistory": {
-        "action": "RETAINED_GENERIC_CAPABILITY",
-        "migrationStatus": "MIGRATED_REFINED_DRAFT",
-        "note": "Neutral maintainer-owned provenance; organization-specific links removed"
-      },
+      "migrationHistory": null,
       "authorOrOwnershipEvidence": [
         "docs/release/ownership/ownership-declaration.md"
       ],

@@ -8,9 +8,9 @@ Gate A preparation is not distribution approval. A maintainer-controlled local p
 
 The registry contains 73 capabilities and six packs. Synthetic workflows demonstrate success and failure gates without live provider writes. Adapter output and CLI ownership protections are tested. No external deployment or production customer outcome occurred.
 
-Canonical compatibility remains **Untested**. Representative Codex/Kimi records do not qualify broader hosts, workflows, or platforms.
+Canonical compatibility remains **Untested** overall. Current Kimi Code find-usage evidence qualifies only the synthetic macOS pilot and does not extend to other hosts, workflows, or platforms.
 
-Current Gate A validation uses `releases/v0.1.0/evidence/gate-a-current.json`: 2 recorded validation run(s), latest result 247/247 tests passed; all recorded runs passed. Command: `npm --prefix packages/validator test`.
+Current Gate A validation uses `releases/v0.1.0/evidence/gate-a-current.json`: 2 recorded validation run(s), latest result 248/248 tests passed; all recorded runs passed. Command: `npm --prefix packages/validator test`.
 
 ## Blocking gates
 

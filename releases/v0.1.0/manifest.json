@@ -5,7 +5,7 @@
   "capabilities": 73,
   "industryPacks": 6,
   "editions": {
-    "CORE": "24 migrated skills and 3 integrations",
+    "CORE": "24 Core skills and 3 integrations",
     "FORGE": "12 skills and 3 workflows",
     "ENTERPRISE": "21 skills, 3 integrations, and 7 workflows"
   },
@@ -15,7 +15,7 @@
     "command": "npm --prefix packages/validator test",
     "executionRecord": "releases/v0.1.0/evidence/gate-a-current.json",
     "hostExecution": true,
-    "hostExecutionScope": "Current Codex and Kimi WEAVE find-usage only; pending independent review",
+    "hostExecutionScope": "Frozen-candidate Kimi Code find-usage only; all other hosts and scopes untested",
     "liveProviders": false
   },
   "sourceIdentity": {
@@ -62,111 +62,111 @@
     },
     {
       "path": "core/integrations/github/capability.json",
-      "sha256": "a2c682bfac43c51f4ed1a6a15ea62647891e901cf5509090959781b5e9471084"
+      "sha256": "20faee0b1d953706a3936de985ba9ef30da5f15571ecb4f250e40c353b48359d"
     },
     {
       "path": "core/integrations/gitlab/capability.json",
-      "sha256": "9da61458b9ff3bc4f95e57be84fcdb6361ebde5827f517c749d04ac2d71d99ab"
+      "sha256": "0f5b5d93e631267aa89f5fa3df98f81b7d871232f8380cbfb3fb8ff07b56e254"
     },
     {
       "path": "core/integrations/snyk/capability.json",
-      "sha256": "18c942c88d9a13fbb5c5764cc681b5577abd79b06a5609bf90b31eb9f000c1f8"
+      "sha256": "9eead2ab213177d8a8c59cf09d4520a54efefa1a6718aaedd2adaec57374cd63"
     },
     {
       "path": "core/skills/context/context-audit/capability.json",
-      "sha256": "3da299abfd071ed4b48fbdf9cae6800813a043c6207fd2495a66a624a4aa3d7d"
+      "sha256": "8941b92dbb7778b196b120c0f6512b3d461dc3c5a321a2db3a230b8493ca0c25"
     },
     {
       "path": "core/skills/design/design-patterns/capability.json",
-      "sha256": "4a58741c7ee29640c1f9eaed34e890cb19100313c13a953981219a1685b649da"
+      "sha256": "00bdf84aa7eb08ec5cef9049265d36f4f1b6fae17784cc6afd3d73078dd1685f"
     },
     {
       "path": "core/skills/design/find-usage/capability.json",
-      "sha256": "695c28ce8d1fdbe3793517fa8bae3573dd9e46c08fe1c7f0eb91d23beb5b043c"
+      "sha256": "b7e759697a84e421f00e76f4e6d262fe7368cf949b65ed001c375f5f6dab95b2"
     },
     {
       "path": "core/skills/design/refactor/capability.json",
-      "sha256": "755e2f9398e3d838f4aeb4f615d534f7c163f3dea35a48538b73d928ce2ab1ba"
+      "sha256": "41402335f2161d59e7acb57d5b62798966e84d0215b90417275e6276ac901032"
     },
     {
       "path": "core/skills/design/review-design-doc/capability.json",
-      "sha256": "b538efe7dfb0835be8fef9edcd727aceb77eb4c6c36d110dbf6df6f8888f491d"
+      "sha256": "56b14a75df0e6850eb8b52104fc44c60001df4fcddb555369d1e1aed8b3165c5"
     },
     {
       "path": "core/skills/git/create-mr/capability.json",
-      "sha256": "e41138514f679edddad1169464ff94fb626666e863ba36313059f17155dab065"
+      "sha256": "2220cc4a735ab0fc206a08942d48d825f563af24df8fcb9b26b610b8e1957ac3"
     },
     {
       "path": "core/skills/git/fix-mr/capability.json",
-      "sha256": "97c2ae01fe8469ac8dbb4774d114aab759c4f710c212e6511521cc2353171165"
+      "sha256": "df3d9da43e09e996303d93f5869bb1e87afe789851efcd25b6dc36eb2dd93c7c"
     },
     {
       "path": "core/skills/git/git-commit/capability.json",
-      "sha256": "32cde917db927fdef0e03b04828bd6743ef4327094fbd2367a4b0c13eff71522"
+      "sha256": "931442c9b698110165be078f3e0b3cb780bf9e784c7c7b2898e769ae8f19a5a4"
     },
     {
       "path": "core/skills/git/git-pr-diff/capability.json",
-      "sha256": "df74f9575a28517cef5503e1296274b541d7af1b869483ccfb4c8676be3d99ad"
+      "sha256": "ab6899e63b1f0b0a8615c62185342a6ce859a95a61edde0077e5696b394deec0"
     },
     {
       "path": "core/skills/git/organize-commits/capability.json",
-      "sha256": "6ddebb402048c3e958432bc3d5b5c29cac40b7212b2d6871dfd538a334f66fca"
+      "sha256": "9d2b920aa97f345c898e2221419e9c527969c8fd72b14f20e0b0ee50c3c0a95c"
     },
     {
       "path": "core/skills/platform/dockerfile-guidelines/capability.json",
-      "sha256": "7364c9ad2e0c4bc5b2cfba38ef47382b4f8ca754a9cf05f5dfb3a237abc6e671"
+      "sha256": "3f14dac23bf6e997662e0ec1e0b5609c2091bdb7d226a1a512d8b1a649407ded"
     },
     {
       "path": "core/skills/quality/python-lint-fix/capability.json",
-      "sha256": "55bc2762a351b76dc6e57103e2e888ff78b0baeedf320247763d57e916ad3601"
+      "sha256": "cd5a636c7eea7678fdef1c03a5368f7160aa08ffb1eaca9bd9a77f77b65d7f17"
     },
     {
       "path": "core/skills/quality/qa-plan/capability.json",
-      "sha256": "e178f4e1b5247b740ce5d5c84108f6124c4d0fe31a6b6b0e1c797b6848e9c2f0"
+      "sha256": "8545fd2bcddebefbed8de45ffa753bd9d564a8180fde55a0728d42b7a06bce12"
     },
     {
       "path": "core/skills/quality/snyk-js/capability.json",
-      "sha256": "d9cb87b59939f1ece764167e32746b4a5f77fb4b058c65299ff3f434f1286f7b"
+      "sha256": "81b385d663f53ff11c7ff1ba71bedae88cb9b10ed3cf0490338afce66b6b90fe"
     },
     {
       "path": "core/skills/review/review-for-regressions/capability.json",
-      "sha256": "49dea6c142479fcc3af920b4c13954b845f4b12e044dff708b636bb47bc2952c"
+      "sha256": "bf13fe5ac284ec17c0d04e93942e940cafbf2a8b232b46921446e7ce56a06e90"
     },
     {
       "path": "core/skills/review/review-your-work/capability.json",
-      "sha256": "31cc0054fed1c6ed7336d421d04ee744d25287240caf469c1c8325fc55116b73"
+      "sha256": "8b266305a9cab9dd50152d4163e5a717540ee8cbee61fbf7f6c33ca4b01d74a4"
     },
     {
       "path": "core/skills/testing/clean-changed-files/capability.json",
-      "sha256": "2048d1614f51195b1f659a270aaf294095974976dcaedeec945a32b285cd81f1"
+      "sha256": "d3039a5b37ce7850b244245734667d2bf4320c5f2ad0d1530ba2a8b3abd99bd0"
     },
     {
       "path": "core/skills/testing/fix-test-contexts/capability.json",
-      "sha256": "e67ac42fbde7edc575dbd3277f46e79114caa4f9e146ef57188fcb83ad104c70"
+      "sha256": "ff1e9dc42bd0801843d68359407c7ea16d97f890129782d83f9eee9708b1110f"
     },
     {
       "path": "core/skills/testing/generate-tests/capability.json",
-      "sha256": "68744c079f10bd1ef139758b3da1ab8040b8b45a67222849abc4d0722f333754"
+      "sha256": "59e007fd51fe6a835d80d32712c156e11c8eaad36c6401ab0c39215651d006d8"
     },
     {
       "path": "core/skills/testing/incremental-development/capability.json",
-      "sha256": "8c7c0bcc967ca7981ae346b14ee750e36f8ed9a4036d88cf0d66af9559d28968"
+      "sha256": "1fa55f2ff4a7cd94606df6b503815a27430d907cbae640daff9b3f420b187156"
     },
     {
       "path": "core/skills/testing/tdd-failing-test/capability.json",
-      "sha256": "af45c3a1f768897e3a4753281187918d2f0dcede3a765e1001a4ee6438dbf944"
+      "sha256": "5bb6c11bb67cdca092d9f1e4897d45af8549d7c35d647385e19695406513db5f"
     },
     {
       "path": "core/skills/testing/tdd-make-it-pass/capability.json",
-      "sha256": "7f7bedb8b354059a053fd61cbc6c6554d427d8e2fbe34238a378874176326c81"
+      "sha256": "657f2ac569aaafa19afe790a9e94207abe7c16e9385a3108c867a137d28af1b3"
     },
     {
       "path": "core/skills/testing/tdd-refactor/capability.json",
-      "sha256": "f26da23f1b0713ba60ea5e2e0e403f7b3ba9160710f8a5850b89f8df1f17c450"
+      "sha256": "e6456c19dea8842f56092ba7fc98e018d15d24bc259887afb5bb5dc8cdbcef57"
     },
     {
       "path": "core/skills/testing/test-output-to-logfile/capability.json",
-      "sha256": "15e9cfa288917edf280144cace34927858f0f49e0b6e9f597a1692e75ee8885e"
+      "sha256": "3d228f552cfa360499b1e0fab8f345b77dfac2bf461bd7833a4e3c771553603b"
     },
     {
       "path": "forge/skills/ai-application-engineering/llm-integration/capability.json",
@@ -418,9 +418,9 @@
     "rootLicense": "MIT",
     "securityReportingVerified": false,
     "hostExecution": {
-      "claude-code": "BLOCKED_AUTHENTICATION",
-      "codex": "REPRESENTATIVE_FIND_USAGE_PASSED_PENDING_REVIEW",
-      "kimi-code": "REPRESENTATIVE_FIND_USAGE_PASSED_PENDING_REVIEW"
+      "claude-code": "UNTESTED",
+      "codex": "UNTESTED",
+      "kimi-code": "FROZEN_CANDIDATE_FIND_USAGE_PASSED"
     },
     "cli": {
       "macos": "PASSED",

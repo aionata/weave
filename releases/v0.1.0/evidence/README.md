@@ -1,5 +1,7 @@
-# Evidence identity boundary
+# WEAVE evidence identity
 
-Raw files in this directory include AET-era host execution and installation evidence. AET is the former name of WEAVE. These files are historical records and do not establish compatibility for renamed WEAVE packages.
+WEAVE is the first product version and has no predecessor or predecessor namespace.
 
-Current WEAVE evidence uses `weave-plugin`, `weave-workspace`, and `weave-qualified-results.json`. Historical AET records are retained separately. See `../rebrand-migration.md` for the naming and compatibility policy.
+This directory contains WEAVE execution and installation evidence. Records with no frozen source identity remain working-tree evidence and are not promoted to frozen-candidate qualification. Current frozen-candidate Kimi Code evidence is recorded in `kimi-code/frozen-qualification.json`.
+
+Generated files, host detection, and schema identifiers do not establish host execution. No predecessor records or compatibility aliases are retained.

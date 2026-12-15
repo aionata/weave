@@ -17,7 +17,6 @@ test("canonical capabilities, schemas, packages, and CLI use WEAVE identity", ()
         const manifest = JSON.parse(readFileSync(resolve(root, capability.path, "capability.json"), "utf8"));
         assert.match(manifest.schemaVersion, /^weave\./);
         assert.match(manifest.id, /^weave\./);
-        assert.doesNotMatch(JSON.stringify(manifest), /aet\.[a-z]/);
     }
     const packs = JSON.parse(readFileSync(resolve(root, "catalogs/industry-packs.json"), "utf8"));
     assert.ok(packs.packs.every((pack: { id: string }) => pack.id.startsWith("weave.industry.")));
@@ -43,4 +42,33 @@ test("presentation and generated host packages use WEAVE with Aionata endorsemen
     assert.equal(JSON.parse(readFileSync(join(directory, ".codex-plugin/plugin.json"), "utf8")).name, "weave");
     assert.equal(report.capabilities[0].id, "weave.design.find-usage");
     assert.ok(existsSync(join(directory, ".agents/skills/find-usage/SKILL.md")));
+});
+
+test("current source and evidence contain only first-version WEAVE identity", () => {
+    const script = `
+import json, re, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+identifier = re.compile(r"\\b" + "a" + "et" + "\\b", re.I)
+terms = re.compile("previous " + "name|former " + "name|re" + "brand", re.I)
+findings = []
+for path in root.rglob("*"):
+    relative = path.relative_to(root)
+    if any(part in {".git", "node_modules", "dist", "__pycache__"} for part in relative.parts):
+        continue
+    if identifier.search(relative.as_posix()):
+        findings.append(str(relative))
+    if not path.is_file() or path.suffix == ".pyc":
+        continue
+    try:
+        text = path.read_text()
+    except (UnicodeDecodeError, OSError):
+        continue
+    if identifier.search(text) or terms.search(text):
+        findings.append(str(relative))
+print(json.dumps({"findings": sorted(set(findings))}))
+raise SystemExit(1 if findings else 0)
+`;
+    const result = spawnSync("python3", ["-c", script, root], { encoding: "utf8" });
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
 });

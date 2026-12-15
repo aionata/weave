@@ -1,7 +1,7 @@
 # CLI installation and lifecycle acceptance
 
 **Platform executed:** macOS 26.5.2 arm64, Node.js 20.19.4  
-**AET commit:** unavailable  
+**Source commit:** unavailable at original execution  
 **Overall:** macOS lifecycle scenarios passed; cross-platform gate remains PARTIAL.
 
 ## 8.6.1 Clean installation

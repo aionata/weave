@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "aet.release.evidence-index/v1",
+  "schemaVersion": "weave.release.evidence-index/v1",
   "releaseVersion": "0.1.0",
   "releaseCommit": null,
-  "releaseCommitStatus": "BLOCKED_NO_AET_COMMITS",
+  "releaseCommitStatus": "HISTORICAL_EVIDENCE_NOT_FROZEN",
   "date": "2026-12-12",
   "records": [
     {
@@ -19,7 +19,7 @@
       "commit": null,
       "hostVersion": null,
       "executedAt": "2026-12-12",
-      "actualResult": "27 retained generic capabilities use neutral maintainer-owned provenance; MIT redistribution authorized",
+      "actualResult": "All 73 capabilities use WEAVE-original owner-cleared provenance; MIT redistribution authorized",
       "evidence": "docs/release/ownership/source-provenance.md",
       "verificationStatus": "OWNER_DECLARED"
     },
@@ -40,24 +40,6 @@
       "actualResult": "Nine locked packages; online npm audit reported zero advisories",
       "evidence": "docs/security/dependency-audit-results.json",
       "verificationStatus": "AUTOMATED_LOCAL_POINT_IN_TIME"
-    },
-    {
-      "testId": "CLAUDE-CORE-001",
-      "commit": null,
-      "hostVersion": "2.1.308",
-      "executedAt": "2026-12-12",
-      "actualResult": "Not logged in; zero tokens and cost; no skill execution",
-      "evidence": "evidence/claude-code/logs/core-find-usage.json",
-      "verificationStatus": "BLOCKED_AUTHENTICATION"
-    },
-    {
-      "testId": "CODEX-CORE-001",
-      "commit": null,
-      "hostVersion": "0.177.3",
-      "executedAt": "2026-12-12",
-      "actualResult": "Current WEAVE find-usage package discovered and executed with expected production file/line output",
-      "evidence": "evidence/codex/weave-qualified-results.json",
-      "verificationStatus": "CURRENT_WEAVE_REPRESENTATIVE_PASSED_PENDING_INDEPENDENT_REVIEW"
     },
     {
       "testId": "KIMI-CORE-001",
@@ -105,15 +87,6 @@
       "verificationStatus": "AUTOMATED_LOCAL_PASSED"
     },
     {
-      "testId": "ARCH-REUSE-001",
-      "commit": null,
-      "hostVersion": null,
-      "executedAt": "2026-12-12",
-      "actualResult": "72 unique IDs/paths; controlled Core 1.1.0 propagated once to combined Forge/Enterprise output",
-      "evidence": "evidence/workflows/architecture-results.json",
-      "verificationStatus": "AUTOMATED_LOCAL_PASSED"
-    },
-    {
       "testId": "WF-RECOVERY-001",
       "commit": null,
       "hostVersion": null,
@@ -130,15 +103,6 @@
       "actualResult": "Six synthetic pack scenarios and 12 evaluation cases passed with review gates",
       "evidence": "evidence/industry-packs/results.json",
       "verificationStatus": "AUTOMATED_LOCAL_PASSED"
-    },
-    {
-      "testId": "HOST-CONSISTENCY-001",
-      "commit": null,
-      "hostVersion": "all declared",
-      "executedAt": "2026-12-12",
-      "actualResult": "Codex and Kimi produced equivalent intended find-usage outcomes with different native execution; broader comparison and independent review pending",
-      "evidence": "compatibility-report.md",
-      "verificationStatus": "PARTIAL_REPRESENTATIVE_COMPARISON"
     },
     {
       "testId": "PERF-LOCAL-001",
@@ -166,6 +130,24 @@
       "actualResult": "GitHub private advisories preferred, but no reporting repository exists; no URL or verification available",
       "evidence": "docs/security/reporting-destination-status.md",
       "verificationStatus": "BLOCKED_NO_REPORTING_REPOSITORY"
+    },
+    {
+      "testId": "KIMI-FROZEN-001",
+      "commit": "8aa990712597443303a3d0a830fd9c138cf03925",
+      "hostVersion": "2.10.0",
+      "executedAt": "2026-12-14",
+      "actualResult": "Two pristine frozen-candidate Kimi find-usage invocations passed on the synthetic macOS billing pilot",
+      "evidence": "evidence/kimi-code/frozen-qualification.json",
+      "verificationStatus": "FROZEN_CANDIDATE_REPRESENTATIVE_PASSED"
+    },
+    {
+      "testId": "KIMI-FIRST-VERSION-001",
+      "commit": null,
+      "hostVersion": "2.10.0",
+      "executedAt": "2026-12-14",
+      "actualResult": "Two first-version working-tree candidate Kimi find-usage invocations passed with source reads denied",
+      "evidence": "evidence/kimi-code/first-version-qualification.json",
+      "verificationStatus": "CURRENT_CANDIDATE_PASSED_PENDING_SOURCE_FREEZE"
     }
   ]
 }

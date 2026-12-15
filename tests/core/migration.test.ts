@@ -28,7 +28,7 @@ test("retains neutral owner-cleared provenance and host-neutral canonical instru
     for (const [name, domain] of Object.entries(domains)) {
         const directory = resolve(root, "core/skills", domain, name);
         const manifest = JSON.parse(readFileSync(join(directory, "capability.json"), "utf8"));
-        assert.equal(manifest.provenance.origin, "migration");
+        assert.equal(manifest.provenance.origin, "WEAVE-original");
         assert.deepEqual(manifest.provenance.sourceIds, []);
         assert.deepEqual(manifest.provenance.sourcePaths, []);
         assert.equal(manifest.maturity, "Draft");

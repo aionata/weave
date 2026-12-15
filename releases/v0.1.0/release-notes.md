@@ -4,7 +4,7 @@ This is a maintainer-review candidate. Neither controlled internal distribution 
 
 ## Implemented scope
 
-- 24 migrated Core skills and three Core integrations with canonical schemas and validation.
+- 24 Core skills and three Core integrations with canonical schemas and validation.
 - 12 Forge skills and three synthetic product/delivery workflows.
 - 21 Enterprise skills, three integrations, and seven workflows spanning discovery through transition.
 - Six industry knowledge packs with synthetic evaluation cases and regulatory review gates.
@@ -13,13 +13,13 @@ This is a maintainer-review candidate. Neither controlled internal distribution 
 
 ## Validation
 
-Current Gate A validation uses `releases/v0.1.0/evidence/gate-a-current.json`: 2 recorded validation run(s), latest result 247/247 tests passed; all recorded runs passed. Command: `npm --prefix packages/validator test`.
+Current Gate A validation uses `releases/v0.1.0/evidence/gate-a-current.json`: 2 recorded validation run(s), latest result 248/248 tests passed; all recorded runs passed. Command: `npm --prefix packages/validator test`.
 
 Historical execution records are retained separately and are not rewritten as current results. The static release manifest distinguishes 92 source inputs from the packaged candidate file count and points to the current execution record instead of embedding an unverified test total.
 
 Exact toolchain: Node.js 20.19.4, npm 10.8.2, Python 3.14.7, TypeScript 5.9.3.
 
-Candidate SHA-256: `457f591368cf51b2a30eaaa4072098a7186ed5aad3c81a99ee4642b3da9a3459`; 638 packaged files. Source identity: `PENDING_HUMAN_AUTHORIZED_SOURCE_FREEZE`. Integrity evidence is not artifact authenticity or proof of origin.
+Candidate SHA-256: `c1ef280cd2ed0519633c7c9f28675bc62e81e7c7b7289f736ba6add99e8a0402`; 638 packaged files. Source identity: `PENDING_NEW_SOURCE_FREEZE`. Integrity evidence is not artifact authenticity or proof of origin.
 
 ## Known limitations
 

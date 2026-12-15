@@ -7,9 +7,9 @@ Private internal channels and responsible roles have been established for the li
 | Capability | Current status |
 |---|---|
 | Private security intake | Private security-labelled issues in `aionata/weave`; delivery verified |
-| Security lead | Current session user — project-owner assigned |
+| Security lead | WEAVE maintainer — project-owner assigned |
 | Ordinary defect and feedback intake | Private repository issues; delivery verified |
-| Support and incident coordinator | Current session user — project-owner assigned |
+| Support and incident coordinator | WEAVE maintainer — project-owner assigned |
 | Delivery and access tests | Synthetic channel and loopback exercises completed; real recipient provisioning not performed |
 
 These channels are limited to the three reconciled collaborators and the synthetic pilot. They are not GitHub private vulnerability reporting. Do not distribute the candidate or send sensitive reports through public or unverified channels.
@@ -17,7 +17,7 @@ These channels are limited to the three reconciled collaborators and the synthet
 ## Completed channel configuration
 
 1. Ordinary defects use private `aionata/weave` issues; security reports use the same private repository with the `security` label.
-2. The project owner assigned security and support responsibilities to the current session user.
+2. The project owner assigned security and support responsibilities to the WEAVE maintainer.
 3. All three existing collaborators were explicitly approved for the synthetic pilot's issue visibility.
 4. Synthetic issues #1 and #2 verified delivery and were closed without real vulnerability content.
 5. Anonymous repository access returns HTTP 404.
@@ -61,6 +61,6 @@ The support coordinator acknowledges, routes, and tracks the item. Capability au
 
 ## Support and escalation
 
-Support and incident coordination are assigned to the current session user. The final Gate A decision identifies report routing, escalation, recipient communication, and replacement tracking for the limited synthetic pilot.
+Support and incident coordination are assigned to the WEAVE maintainer. The final Gate A decision identifies report routing, escalation, recipient communication, and replacement tracking for the limited synthetic pilot.
 
 No real recipient notification or production incident exercise is claimed from repository or synthetic tests.

@@ -23,7 +23,7 @@ Do not open a public issue, merge request, discussion, or catalog entry for a su
 
 No verified private vulnerability-reporting destination is currently available. WEAVE does not yet have a public repository with private security advisories enabled.
 
-For the approved limited synthetic pilot, security reports use private security-labelled issues in `aionata/weave`; synthetic issue #2 verified delivery and was closed. The current session user is the assigned security lead. This restricted internal issue route is not GitHub private vulnerability reporting and is unavailable to external reporters. See the [Gate A security and support procedure](releases/v0.1.0/gate-a/security-and-support.md). Additional recipients and any broader rollout require separate access and suitability decisions.
+For the approved limited synthetic pilot, security reports use private security-labelled issues in `aionata/weave`; synthetic issue #2 verified delivery and was closed. The WEAVE maintainer is the assigned security lead. This restricted internal issue route is not GitHub private vulnerability reporting and is unavailable to external reporters. See the [Gate A security and support procedure](releases/v0.1.0/gate-a/security-and-support.md). Additional recipients and any broader rollout require separate access and suitability decisions.
 
 Do not report suspected vulnerabilities through public issues, merge requests, discussions, catalog entries, or unverified contact channels. Sensitive details should remain private until maintainers establish an authorized destination.
 

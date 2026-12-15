@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "aet.cli.interruption-acceptance/v1",
+  "schemaVersion": "weave.cli.interruption-acceptance/v1",
   "date": "2026-12-12",
   "result": {
     "attempted": true,

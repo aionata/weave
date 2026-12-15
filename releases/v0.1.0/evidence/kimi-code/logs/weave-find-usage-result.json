@@ -7,5 +7,5 @@
   "exitCode": 0,
   "timedOut": false,
   "durationSeconds": 12.594,
-  "log": "tests/host-execution/kimi-code/logs/weave-find-usage.jsonl"
+  "log": "releases/v0.1.0/evidence/kimi-code/logs/weave-find-usage.jsonl"
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "aet.cli.update-acceptance/v1",
+  "schemaVersion": "weave.cli.update-acceptance/v1",
   "results": [
     {
       "initialInstallExit": 0,
