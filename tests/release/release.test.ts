@@ -58,8 +58,20 @@ test("v0.1 candidate is reproducible, visibly untested, and no-go for public rel
     const manifest = JSON.parse(read("releases/v0.1.0/manifest.json"));
     assert.equal(manifest.version, "0.1.0");
     assert.equal(manifest.status, "CANDIDATE_NOT_APPROVED");
-    assert.equal(manifest.capabilities, 73);
-    assert.equal(manifest.industryPacks, 6);
+    const registry = JSON.parse(read("registry.json"));
+    const industryCatalog = JSON.parse(read("catalogs/industry-packs.json"));
+    assert.equal(manifest.capabilities, registry.capabilities.length);
+    assert.equal(manifest.industryPacks, industryCatalog.packs.length);
+    const forgeWorkflows = registry.capabilities.filter((item: { edition: string; kind: string }) => item.edition === "FORGE" && item.kind === "workflow").length;
+    const enterpriseWorkflows = registry.capabilities.filter((item: { edition: string; kind: string }) => item.edition === "ENTERPRISE" && item.kind === "workflow").length;
+    assert.equal(forgeWorkflows, 4);
+    assert.match(manifest.editions.FORGE, new RegExp(`${forgeWorkflows} workflows`));
+    assert.match(manifest.editions.ENTERPRISE, new RegExp(`${enterpriseWorkflows} workflows`));
+    const expectedInputs = 1 + readdirSync(resolve(root, "catalogs")).filter(name => name.endsWith(".json")).length
+        + registry.capabilities.length + industryCatalog.packs.length
+        + readdirSync(resolve(root, "schemas")).filter(name => name.endsWith(".json")).length;
+    assert.equal(expectedInputs, 93);
+    assert.equal(manifest.inputs.length, expectedInputs);
     assert.equal(manifest.validation.testsPassed, null);
     assert.equal(manifest.validation.executionRecord, "releases/v0.1.0/evidence/gate-a-current.json");
     assert.equal(manifest.sourceIdentity.status, "PENDING_EXTERNAL_BINDING");
@@ -81,6 +93,10 @@ test("v0.1 candidate is reproducible, visibly untested, and no-go for public rel
     assert.ok(readiness.includes("NO-GO"));
     assert.ok(readiness.includes("ownership"));
     assert.ok(readiness.includes("Untested"));
+    assert.ok(readiness.includes(`The registry contains ${registry.capabilities.length} capabilities and ${industryCatalog.packs.length} packs`));
+    const releaseNotes = read("releases/v0.1.0/release-notes.md");
+    assert.ok(releaseNotes.includes(`${forgeWorkflows} synthetic workflows`));
+    assert.ok(releaseNotes.includes(`${expectedInputs} source inputs`));
     const check = spawnSync("python3", [resolve(root, "scripts/release/check-release.py")], { encoding: "utf8", cwd: root });
     assert.equal(check.status, 0, check.stderr);
     assert.equal(JSON.parse(check.stdout).reproducible, true);

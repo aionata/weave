@@ -141,7 +141,7 @@ test("internal candidate packages are deterministic, inspectable, and reject tam
         assert.equal(result.status, 0, result.stderr);
         const report = JSON.parse(result.stdout);
         assert.equal(report.version, "0.1.0");
-        assert.equal(report.capabilities, 73);
+        assert.equal(report.capabilities, 74);
         assert.equal(report.integrityVerified, true);
         assert.ok(report.files > 500);
     }
@@ -376,7 +376,7 @@ test("clean consumers validate identical packages and execute installed workflow
             const validate = run(process.execPath, [cli(consumer), "validate"], consumer);
             assert.equal(validate.status, 0, validate.stderr);
             const report = JSON.parse(validate.stdout);
-            assert.equal(report.capabilities, 73);
+            assert.equal(report.capabilities, 74);
             assert.deepEqual(report.failures, []);
             validations.push(report);
         }

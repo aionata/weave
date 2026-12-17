@@ -2,11 +2,11 @@
   "schemaVersion": "weave.release/v1",
   "version": "0.1.0",
   "status": "CANDIDATE_NOT_APPROVED",
-  "capabilities": 73,
+  "capabilities": 74,
   "industryPacks": 6,
   "editions": {
     "CORE": "24 Core skills and 3 integrations",
-    "FORGE": "12 skills and 3 workflows",
+    "FORGE": "12 skills and 4 workflows",
     "ENTERPRISE": "21 skills, 3 integrations, and 7 workflows"
   },
   "validation": {
@@ -38,11 +38,11 @@
   "inputs": [
     {
       "path": "registry.json",
-      "sha256": "68de9884c4770501ca75748347785503e1439457b8deb643dba61a044f1dd30d"
+      "sha256": "4ddb7bfe829fd98229a04120f356642f3066937ee255fed8ef0acb808743002e"
     },
     {
       "path": "catalogs/all.json",
-      "sha256": "378cd578ca9639006f862e86ea29370111aee560d4ee3026e166b77da1f7e031"
+      "sha256": "6804f2923d3303956cc2b78dbd68f50f729bed564bca9a791d1192cb43bb0a8f"
     },
     {
       "path": "catalogs/core.json",
@@ -54,7 +54,7 @@
     },
     {
       "path": "catalogs/forge.json",
-      "sha256": "36084b8dc0f0c344ea7b85c8d6ef98de8f6ddac85550ae32aad3988ab6220bc8"
+      "sha256": "ba38a382f8951afb61768d1b7b01c23fd113a5e386cc91fa5f87ea3f648d38ec"
     },
     {
       "path": "catalogs/industry-packs.json",
@@ -219,6 +219,10 @@
     {
       "path": "forge/workflows/ai-feature-development/capability.json",
       "sha256": "8adda0b43412eb223271e4a691a23b749f47a22fe0c522c40813f92b40f24f68"
+    },
+    {
+      "path": "forge/workflows/automation-test/capability.json",
+      "sha256": "d43a981a7a9d224b6c7f560472c797514fe3eb5f8ffe0f74865a92aa61c9e57a"
     },
     {
       "path": "forge/workflows/client-brief-to-production-delivery/capability.json",

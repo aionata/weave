@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "weave.automation-test.scope/v1",
+  "project": "synthetic-local-site",
+  "baseUrl": "http://localhost:3000",
+  "output": {
+    "approved": true,
+    "overwrite": false
+  },
+  "evidence": {
+    "screenshot": true,
+    "domSnapshot": true
+  },
+  "cases": [
+    {
+      "id": "home",
+      "description": "Verify the synthetic home page",
+      "path": "/",
+      "steps": [
+        {
+          "action": "expectText",
+          "selector": "h1",
+          "value": "Synthetic Home"
+        }
+      ]
+    }
+  ]
+}

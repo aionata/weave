@@ -67,17 +67,26 @@ def main():
     OUT = ROOT / "releases/v0.1.0"
     OUT.mkdir(parents=True, exist_ok=True)
     capabilities = [path for edition in ["core", "forge", "enterprise"] for path in sorted((ROOT / edition).rglob("capability.json"))]
-    paths = [ROOT / "registry.json", *sorted((ROOT / "catalogs").glob("*.json")), *capabilities, *sorted((ROOT / "industry-packs").glob("*/pack.json")), *sorted((ROOT / "schemas").glob("*.json"))]
+    industry_packs = sorted((ROOT / "industry-packs").glob("*/pack.json"))
+    paths = [ROOT / "registry.json", *sorted((ROOT / "catalogs").glob("*.json")), *capabilities, *industry_packs, *sorted((ROOT / "schemas").glob("*.json"))]
     for path in capabilities:
         assert_manifest_contained(path)
     inputs = [{"path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()} for path in paths]
+
+    def edition_count(edition, kind):
+        return sum(1 for path in capabilities if path.relative_to(ROOT).parts[0] == edition and json.loads(path.read_text())["kind"] == kind)
+
     manifest = {
         "schemaVersion": "weave.release/v1",
         "version": "0.1.0",
         "status": "CANDIDATE_NOT_APPROVED",
-        "capabilities": 73,
-        "industryPacks": 6,
-        "editions": {"CORE": "24 Core skills and 3 integrations", "FORGE": "12 skills and 3 workflows", "ENTERPRISE": "21 skills, 3 integrations, and 7 workflows"},
+        "capabilities": len(capabilities),
+        "industryPacks": len(industry_packs),
+        "editions": {
+            "CORE": f"{edition_count('core', 'skill')} Core skills and {edition_count('core', 'integration')} integrations",
+            "FORGE": f"{edition_count('forge', 'skill')} skills and {edition_count('forge', 'workflow')} workflows",
+            "ENTERPRISE": f"{edition_count('enterprise', 'skill')} skills, {edition_count('enterprise', 'integration')} integrations, and {edition_count('enterprise', 'workflow')} workflows",
+        },
         "validation": {
             "testsPassed": None,
             "status": "SEE_CURRENT_GATE_A_EXECUTION_RECORD",
@@ -122,10 +131,10 @@ This is a maintainer-review candidate. Neither controlled internal distribution 
 
 ## Implemented scope
 
-- 24 Core skills and three Core integrations with canonical schemas and validation.
-- 12 Forge skills and three synthetic product/delivery workflows.
-- 21 Enterprise skills, three integrations, and seven workflows spanning discovery through transition.
-- Six industry knowledge packs with synthetic evaluation cases and regulatory review gates.
+- {edition_count('core', 'skill')} Core skills and {edition_count('core', 'integration')} Core integrations with canonical schemas and validation.
+- {edition_count('forge', 'skill')} Forge skills and {edition_count('forge', 'workflow')} synthetic workflows.
+- {edition_count('enterprise', 'skill')} Enterprise skills, {edition_count('enterprise', 'integration')} integrations, and {edition_count('enterprise', 'workflow')} workflows spanning discovery through transition.
+- {len(industry_packs)} industry knowledge packs with synthetic evaluation cases and regulatory review gates.
 - Claude Code, Codex, and Kimi Code generation adapters; TypeScript CLI with dry-run, pinning, update, removal, and ownership protection.
 - Deterministic registry/catalogues, documentation, CI validation, security/license checks, and community templates.
 
@@ -133,7 +142,7 @@ This is a maintainer-review candidate. Neither controlled internal distribution 
 
 {summary}
 
-Historical execution records are retained separately and are not rewritten as current results. The static release manifest distinguishes 92 source inputs from the packaged candidate file count and points to the current execution record instead of embedding an unverified test total.
+Historical execution records are retained separately and are not rewritten as current results. The static release manifest distinguishes {len(inputs)} source inputs from the packaged candidate file count and points to the current execution record instead of embedding an unverified test total.
 
 Exact toolchain: {toolchain_text}
 
@@ -159,7 +168,7 @@ Gate A preparation is not distribution approval. A maintainer-controlled local p
 
 ## Evidence available
 
-The registry contains 73 capabilities and six packs. Synthetic workflows demonstrate success and failure gates without live provider writes. Adapter output and CLI ownership protections are tested. No external deployment or production customer outcome occurred.
+The registry contains {len(capabilities)} capabilities and {len(industry_packs)} packs. Synthetic workflows demonstrate success and failure gates without live provider writes. Adapter output and CLI ownership protections are tested. No external deployment or production customer outcome occurred.
 
 Canonical compatibility remains **Untested** overall. Current Kimi Code find-usage evidence qualifies only the synthetic macOS pilot and does not extend to other hosts, workflows, or platforms.
 

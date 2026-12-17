@@ -6,7 +6,7 @@ Gate A preparation is not distribution approval. A maintainer-controlled local p
 
 ## Evidence available
 
-The registry contains 73 capabilities and six packs. Synthetic workflows demonstrate success and failure gates without live provider writes. Adapter output and CLI ownership protections are tested. No external deployment or production customer outcome occurred.
+The registry contains 74 capabilities and 6 packs. Synthetic workflows demonstrate success and failure gates without live provider writes. Adapter output and CLI ownership protections are tested. No external deployment or production customer outcome occurred.
 
 Canonical compatibility remains **Untested** overall. Current Kimi Code find-usage evidence qualifies only the synthetic macOS pilot and does not extend to other hosts, workflows, or platforms.
 
