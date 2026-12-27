@@ -10,6 +10,7 @@ const root = resolve(import.meta.dirname, "../../../../..");
 const packager = resolve(root, "scripts/release/package-candidate.py");
 const verifier = resolve(root, "scripts/release/verify-candidate.py");
 const capabilityCount = JSON.parse(readFileSync(resolve(root, "registry.json"), "utf8")).capabilities.length;
+const candidateVersion = JSON.parse(readFileSync(resolve(root, "packages/validator/package.json"), "utf8")).version;
 
 function fixture(t: TestContext): string {
     const directory = mkdtempSync(join(tmpdir(), "weave-internal-release-"));
@@ -141,7 +142,7 @@ test("internal candidate packages are deterministic, inspectable, and reject tam
         const result = verify(packagePath);
         assert.equal(result.status, 0, result.stderr);
         const report = JSON.parse(result.stdout);
-        assert.equal(report.version, "0.1.0");
+        assert.equal(report.version, candidateVersion);
         assert.equal(report.capabilities, capabilityCount);
         assert.equal(report.integrityVerified, true);
         assert.ok(report.files > 500);
@@ -170,6 +171,33 @@ test("internal candidate packages are deterministic, inspectable, and reject tam
     assert.equal(unsafeResult.status, 1);
     assert.equal(existsSync(join(directory, "outside.txt")), false);
     assert.equal(existsSync(join(directory, "must-not-extract")), false);
+});
+
+test("candidate packaging follows the declared package version", t => {
+    const directory = fixture(t);
+    const sourceCopy = join(directory, "source");
+    cpSync(root, sourceCopy, { recursive: true, filter: source => ![".git", ".env", "node_modules"].includes(source.split("/").at(-1) ?? "") });
+    for (const path of ["packages/cli/package.json", "packages/validator/package.json", "packages/validator/package-lock.json"]) {
+        const packagePath = join(sourceCopy, path);
+        const value = JSON.parse(readFileSync(packagePath, "utf8"));
+        value.version = "0.1.1";
+        if (value.packages?.[""]) value.packages[""].version = "0.1.1";
+        writeFileSync(packagePath, JSON.stringify(value, null, 2) + "\n");
+    }
+    const releaseDirectory = join(sourceCopy, "releases/v0.1.1");
+    mkdirSync(releaseDirectory, { recursive: true });
+    const release = JSON.parse(readFileSync(join(sourceCopy, "releases/v0.1.0/manifest.json"), "utf8"));
+    release.version = "0.1.1";
+    writeFileSync(join(releaseDirectory, "manifest.json"), JSON.stringify(release, null, 2) + "\n");
+    npm(sourceCopy);
+    const packagePath = join(directory, "scoped.zip");
+    build(sourceCopy, packagePath);
+    const result = verify(packagePath);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(JSON.parse(result.stdout).version, "0.1.1");
+    const names = archiveNames(packagePath);
+    assert.ok(names.includes("releases/v0.1.1/manifest.json"));
+    assert.equal(names.includes("releases/v0.1.0/manifest.json"), false);
 });
 
 test("packaging rebuilds modified TypeScript and stops on build failure without overwriting artifacts", t => {

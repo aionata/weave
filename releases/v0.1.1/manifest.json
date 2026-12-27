@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "weave.release/v1",
+  "version": "0.1.1",
+  "status": "CANDIDATE_NOT_APPROVED",
+  "capabilities": 75,
+  "industryPacks": 6,
+  "editions": {
+    "CORE": "24 Core skills and 3 integrations",
+    "FORGE": "12 skills and 4 workflows",
+    "ENTERPRISE": "22 skills, 3 integrations, and 7 workflows"
+  },
+  "validation": {
+    "testsPassed": null,
+    "status": "SEE_CURRENT_GATE_A_EXECUTION_RECORD",
+    "command": "npm --prefix packages/validator test",
+    "executionRecord": "releases/v0.1.1/evidence/gate-a-current.json",
+    "hostExecution": false,
+    "hostExecutionScope": "No current-candidate host execution; scoped Kimi Code/macOS qualification pending",
+    "liveProviders": false
+  },
+  "sourceIdentity": {
+    "status": "PENDING_EXTERNAL_BINDING",
+    "record": "releases/v0.1.1/evidence/gate-a-current.json"
+  },
+  "toolchainRecord": "releases/v0.1.1/evidence/gate-a-current.json",
+  "compatibility": {
+    "verifiedHosts": 0,
+    "status": "Untested",
+    "report": "releases/v0.1.1/compatibility.md"
+  },
+  "demos": [
+    "examples/forge/queueless",
+    "examples/forge/product-idea-to-mvp",
+    "enterprise/workflows/problem-to-poc/assets/poc-template",
+    "examples/enterprise/solution-evaluation",
+    "examples/enterprise/api-to-reusable-connector"
+  ],
+  "inputs": [
+    {
+      "path": "registry.json",
+      "sha256": "0bd73fcddd17a1b3752f62fd6ece4df8a608c74e17249145dd77cd5e92813248"
+    },
+    {
+      "path": "catalogs/all.json",
+      "sha256": "2320cc833915d956fe265835e4612126fa8223be0b88f7341f7805841552e3b5"
+    },
+    {
+      "path": "catalogs/core.json",
+      "sha256": "47c4fbc072789f496ae06a385362dce84865ea0df98c8faf8cf2b4fb08124cdd"
+    },
+    {
+      "path": "catalogs/enterprise.json",
+      "sha256": "ef65b25d9270c8a0d3e4b52f5e3fc30463d8592a8971d54f68fc8978ed1ce00d"
+    },
+    {
+      "path": "catalogs/forge.json",
+      "sha256": "ba38a382f8951afb61768d1b7b01c23fd113a5e386cc91fa5f87ea3f648d38ec"
+    },
+    {
+      "path": "catalogs/industry-packs.json",
+      "sha256": "ac89bf6b1aac18ddc30b5ec6165dfc46f9a74208e4a0ff2517e1eadd43ef09ad"
+    },
+    {
+      "path": "core/integrations/github/capability.json",
+      "sha256": "20faee0b1d953706a3936de985ba9ef30da5f15571ecb4f250e40c353b48359d"
+    },
+    {
+      "path": "core/integrations/gitlab/capability.json",
+      "sha256": "0f5b5d93e631267aa89f5fa3df98f81b7d871232f8380cbfb3fb8ff07b56e254"
+    },
+    {
+      "path": "core/integrations/snyk/capability.json",
+      "sha256": "9eead2ab213177d8a8c59cf09d4520a54efefa1a6718aaedd2adaec57374cd63"
+    },
+    {
+      "path": "core/skills/context/context-audit/capability.json",
+      "sha256": "8941b92dbb7778b196b120c0f6512b3d461dc3c5a321a2db3a230b8493ca0c25"
+    },
+    {
+      "path": "core/skills/design/design-patterns/capability.json",
+      "sha256": "00bdf84aa7eb08ec5cef9049265d36f4f1b6fae17784cc6afd3d73078dd1685f"
+    },
+    {
+      "path": "core/skills/design/find-usage/capability.json",
+      "sha256": "b7e759697a84e421f00e76f4e6d262fe7368cf949b65ed001c375f5f6dab95b2"
+    },
+    {
+      "path": "core/skills/design/refactor/capability.json",
+      "sha256": "41402335f2161d59e7acb57d5b62798966e84d0215b90417275e6276ac901032"
+    },
+    {
+      "path": "core/skills/design/review-design-doc/capability.json",
+      "sha256": "56b14a75df0e6850eb8b52104fc44c60001df4fcddb555369d1e1aed8b3165c5"
+    },
+    {
+      "path": "core/skills/git/create-mr/capability.json",
+      "sha256": "2220cc4a735ab0fc206a08942d48d825f563af24df8fcb9b26b610b8e1957ac3"
+    },
+    {
+      "path": "core/skills/git/fix-mr/capability.json",
+      "sha256": "df3d9da43e09e996303d93f5869bb1e87afe789851efcd25b6dc36eb2dd93c7c"
+    },
+    {
+      "path": "core/skills/git/git-commit/capability.json",
+      "sha256": "931442c9b698110165be078f3e0b3cb780bf9e784c7c7b2898e769ae8f19a5a4"
+    },
+    {
+      "path": "core/skills/git/git-pr-diff/capability.json",
+      "sha256": "ab6899e63b1f0b0a8615c62185342a6ce859a95a61edde0077e5696b394deec0"
+    },
+    {
+      "path": "core/skills/git/organize-commits/capability.json",
+      "sha256": "9d2b920aa97f345c898e2221419e9c527969c8fd72b14f20e0b0ee50c3c0a95c"
+    },
+    {
+      "path": "core/skills/platform/dockerfile-guidelines/capability.json",
+      "sha256": "3f14dac23bf6e997662e0ec1e0b5609c2091bdb7d226a1a512d8b1a649407ded"
+    },
+    {
+      "path": "core/skills/quality/python-lint-fix/capability.json",
+      "sha256": "cd5a636c7eea7678fdef1c03a5368f7160aa08ffb1eaca9bd9a77f77b65d7f17"
+    },
+    {
+      "path": "core/skills/quality/qa-plan/capability.json",
+      "sha256": "8545fd2bcddebefbed8de45ffa753bd9d564a8180fde55a0728d42b7a06bce12"
+    },
+    {
+      "path": "core/skills/quality/snyk-js/capability.json",
+      "sha256": "81b385d663f53ff11c7ff1ba71bedae88cb9b10ed3cf0490338afce66b6b90fe"
+    },
+    {
+      "path": "core/skills/review/review-for-regressions/capability.json",
+      "sha256": "bf13fe5ac284ec17c0d04e93942e940cafbf2a8b232b46921446e7ce56a06e90"
+    },
+    {
+      "path": "core/skills/review/review-your-work/capability.json",
+      "sha256": "8b266305a9cab9dd50152d4163e5a717540ee8cbee61fbf7f6c33ca4b01d74a4"
+    },
+    {
+      "path": "core/skills/testing/clean-changed-files/capability.json",
+      "sha256": "d3039a5b37ce7850b244245734667d2bf4320c5f2ad0d1530ba2a8b3abd99bd0"
+    },
+    {
+      "path": "core/skills/testing/fix-test-contexts/capability.json",
+      "sha256": "ff1e9dc42bd0801843d68359407c7ea16d97f890129782d83f9eee9708b1110f"
+    },
+    {
+      "path": "core/skills/testing/generate-tests/capability.json",
+      "sha256": "59e007fd51fe6a835d80d32712c156e11c8eaad36c6401ab0c39215651d006d8"
+    },
+    {
+      "path": "core/skills/testing/incremental-development/capability.json",
+      "sha256": "1fa55f2ff4a7cd94606df6b503815a27430d907cbae640daff9b3f420b187156"
+    },
+    {
+      "path": "core/skills/testing/tdd-failing-test/capability.json",
+      "sha256": "5bb6c11bb67cdca092d9f1e4897d45af8549d7c35d647385e19695406513db5f"
+    },
+    {
+      "path": "core/skills/testing/tdd-make-it-pass/capability.json",
+      "sha256": "657f2ac569aaafa19afe790a9e94207abe7c16e9385a3108c867a137d28af1b3"
+    },
+    {
+      "path": "core/skills/testing/tdd-refactor/capability.json",
+      "sha256": "e6456c19dea8842f56092ba7fc98e018d15d24bc259887afb5bb5dc8cdbcef57"
+    },
+    {
+      "path": "core/skills/testing/test-output-to-logfile/capability.json",
+      "sha256": "3d228f552cfa360499b1e0fab8f345b77dfac2bf461bd7833a4e3c771553603b"
+    },
+    {
+      "path": "forge/skills/ai-application-engineering/llm-integration/capability.json",
+      "sha256": "16c1765fd51fc6723893121e3cff58f51b549098d80306da9743e8dfb3a4159c"
+    },
+    {
+      "path": "forge/skills/ai-application-engineering/rag-evaluation/capability.json",
+      "sha256": "ca8ae030d1254ed9bda5f4943a7f5f1bf6f32982eea1df599da74effef1d31fd"
+    },
+    {
+      "path": "forge/skills/consulting/client-brief-analysis/capability.json",
+      "sha256": "cb6e7114d8bd6ae8e6ac6ea239cea99d205f42944ea2efe791b9e3f26d01faad"
+    },
+    {
+      "path": "forge/skills/consulting/client-handover/capability.json",
+      "sha256": "124d7f48dac8bae60115372fcea56526b6be8e4f232db50e10bb81782c247752"
+    },
+    {
+      "path": "forge/skills/consulting/delivery-planning/capability.json",
+      "sha256": "ce5fd242634144dd69019a386f549689126ab1fbee815800c9b08876205626e9"
+    },
+    {
+      "path": "forge/skills/consulting/scope-estimation/capability.json",
+      "sha256": "d077d8a6f981527fa7848809114e41f464c8ff9818d1009ea3569aaaec5900cd"
+    },
+    {
+      "path": "forge/skills/fullstack/application-architecture/capability.json",
+      "sha256": "826ffa6c5c1108b5e055c70a57eaabe48bb219b252aac6c7939ab733b2744252"
+    },
+    {
+      "path": "forge/skills/fullstack/backend-reliability/capability.json",
+      "sha256": "5b479f39e552b5a0b1dfc5e8407276ff61ce22673c92bfec2dd4e880577f4d93"
+    },
+    {
+      "path": "forge/skills/product/mvp-architecture/capability.json",
+      "sha256": "44101d3fa31af224db004a9134082dc85af3ceb5816d9101ddc53bbd0e2e1020"
+    },
+    {
+      "path": "forge/skills/product/problem-validation/capability.json",
+      "sha256": "4f58659310c46e2c73eacf65c2007040efcc4669f4ff2910f384ca1e1ffed6e9"
+    },
+    {
+      "path": "forge/skills/product/product-requirements/capability.json",
+      "sha256": "c385f6852f8563d74f79f5eb371ff8678286463bea562da009fe1c4d3c4d1c2b"
+    },
+    {
+      "path": "forge/skills/product/release-analytics/capability.json",
+      "sha256": "085ec4917e5b0fd4ccc38e400757c9dec94f6f2873509108d7885e7cd131962f"
+    },
+    {
+      "path": "forge/workflows/ai-feature-development/capability.json",
+      "sha256": "8adda0b43412eb223271e4a691a23b749f47a22fe0c522c40813f92b40f24f68"
+    },
+    {
+      "path": "forge/workflows/automation-test/capability.json",
+      "sha256": "d43a981a7a9d224b6c7f560472c797514fe3eb5f8ffe0f74865a92aa61c9e57a"
+    },
+    {
+      "path": "forge/workflows/client-brief-to-production-delivery/capability.json",
+      "sha256": "3c5389da6f2ccfadbe656d4ed6b8780eb21dc92d89f891e974976b2ecf9ccaf7"
+    },
+    {
+      "path": "forge/workflows/product-idea-to-mvp/capability.json",
+      "sha256": "f17bd58df0654c98a597a48a6bd3c881f6c2acffeb8c597c6324e60becdb30db"
+    },
+    {
+      "path": "enterprise/integrations/graphql-connector/capability.json",
+      "sha256": "b1f465d9e1690f469c674aa6e8cd0781f29455b22b675b56ed2b2cef88962bad"
+    },
+    {
+      "path": "enterprise/integrations/microsoft-graph-connector/capability.json",
+      "sha256": "e80a33f9f9ec8e1c60615af8604f10348940b036c569b5fb35cf03be00e6e692"
+    },
+    {
+      "path": "enterprise/integrations/rest-connector/capability.json",
+      "sha256": "ec53d9d1e1b6508f41f8d95ee4e087f0959492a083cfddf4087eab67b9f63560"
+    },
+    {
+      "path": "enterprise/skills/agentic-solutions/agent-evaluation/capability.json",
+      "sha256": "f479fb7d2b1d00c06873b518ea36c3fdda469a50b8c8797cf731a7bc73a782e6"
+    },
+    {
+      "path": "enterprise/skills/agentic-solutions/agent-solution-design/capability.json",
+      "sha256": "cc3cfc6d666cd29a71e95d6d3df5c28316ec4231cd5729c7c616168f55a00e05"
+    },
+    {
+      "path": "enterprise/skills/agentic-solutions/automation-pattern-selection/capability.json",
+      "sha256": "df04bda613e2a65826d37d28fed40b78c7af27f3f149ae1bb8049569167c0bc0"
+    },
+    {
+      "path": "enterprise/skills/business-value/business-value-analysis/capability.json",
+      "sha256": "b3822c31af2869e1a21f771174cfe7575a00dbb504a1f947a837e7aaf04ad2cb"
+    },
+    {
+      "path": "enterprise/skills/discovery/discovery-analysis/capability.json",
+      "sha256": "f33cd855d0fbc4281787dceac4a431635b3de4c0e7cbf19d8269224c61046fb5"
+    },
+    {
+      "path": "enterprise/skills/discovery/ontology-generator/capability.json",
+      "sha256": "d94c68b3120c829cd58d7677e014dbf649801acf83788a84bd7571589a60fbd8"
+    },
+    {
+      "path": "enterprise/skills/discovery/requirements-feasibility/capability.json",
+      "sha256": "5c9a647cddbd7afda25ce4f7df10206c2b7bd3b065eb4f1e8417cf77f4e0bd23"
+    },
+    {
+      "path": "enterprise/skills/integrations/connector-design/capability.json",
+      "sha256": "83e08be8abe8c2cf56fd6d35be777ee9f19ca034d9596396d5a4cabd9009831b"
+    },
+    {
+      "path": "enterprise/skills/integrations/connector-reliability/capability.json",
+      "sha256": "57eb51d2e48625623dbddebff7ed69951e4966cbf5cee6cbdfca2a59bea3f07c"
+    },
+    {
+      "path": "enterprise/skills/poc-engineering/poc-evaluation-handover/capability.json",
+      "sha256": "1632b58417f9cf299947fd27e455d224dcb1f86cbb674e01a317f686ac0f352c"
+    },
+    {
+      "path": "enterprise/skills/poc-engineering/poc-implementation/capability.json",
+      "sha256": "45986abbaf608425ffc4971fe26afcda8766ba973b8484a03a7d2228a56351c3"
+    },
+    {
+      "path": "enterprise/skills/poc-engineering/poc-scope/capability.json",
+      "sha256": "69c9270604a8f37dd8414a82e43f92fc137586353fe1c3431ce348e00c94c861"
+    },
+    {
+      "path": "enterprise/skills/presales/demo-objections/capability.json",
+      "sha256": "331054ba5e4b5a2755027f1a5b17192573b13b83db133315bafa4bc7058d77ec"
+    },
+    {
+      "path": "enterprise/skills/presales/proposal-estimation/capability.json",
+      "sha256": "ad39ef0ebe4fea6083f42d2d0990b27518f0b58a6fa2fe6bd254e03f064a66c8"
+    },
+    {
+      "path": "enterprise/skills/presales/rfp-compliance/capability.json",
+      "sha256": "47413f1284b1039729240ef3a9a0742ce89c2ac50eead6ec9591ad44d3172759"
+    },
+    {
+      "path": "enterprise/skills/production-transition/gap-analysis/capability.json",
+      "sha256": "79b860116f8946810c3db5af91b3b5681a773870fb39b92d281b81d082a03718"
+    },
+    {
+      "path": "enterprise/skills/production-transition/handover/capability.json",
+      "sha256": "49e75bfa9f7c8d75374e0b84f9f205db5244565227b96994527ac0b853765591"
+    },
+    {
+      "path": "enterprise/skills/production-transition/operational-readiness/capability.json",
+      "sha256": "e24666c1e27785caad5fa59aa8056dc10b36c2be10cea32a8e752ea11db5947c"
+    },
+    {
+      "path": "enterprise/skills/solution-architecture/architecture-decisions/capability.json",
+      "sha256": "844092f391a02b83869f120d73eb8a195cc2611ce8273c0938e81e44843aa690"
+    },
+    {
+      "path": "enterprise/skills/solution-architecture/solution-blueprint/capability.json",
+      "sha256": "51196c22885e43baf01160c03570a158356562b0970e327764ebac6483cd0374"
+    },
+    {
+      "path": "enterprise/skills/solution-evaluation/evaluation-datasets/capability.json",
+      "sha256": "20a5a6ff5fe34ea6a78c6bc5a522e47cb2e1c595ff36e073ed9e690ee6833905"
+    },
+    {
+      "path": "enterprise/skills/solution-evaluation/solution-scorecard/capability.json",
+      "sha256": "3d7e5536f6657a5208c65040af7b1a0e3edba7840d2212fd0c6effd29054df05"
+    },
+    {
+      "path": "enterprise/workflows/ai-solution-design-and-evaluation/capability.json",
+      "sha256": "806ab1779964e9484ad312434096c20518096ac1413c029bb3be6ea694d5f577"
+    },
+    {
+      "path": "enterprise/workflows/api-to-reusable-connector/capability.json",
+      "sha256": "2928661eae2b163c210c5bfdb10b40eaa7ba365efc27eb6bcd02d91b54b37270"
+    },
+    {
+      "path": "enterprise/workflows/discovery-to-solution-blueprint/capability.json",
+      "sha256": "cd854f1cd5b75656c80591686b48aabb467b1788e9c06febc6b052cc402a1230"
+    },
+    {
+      "path": "enterprise/workflows/poc-to-production/capability.json",
+      "sha256": "c8ce241ff6a5ca8ca4ac5f3e41bc95f43f8f7ad9893cee5221b113155b9d4a21"
+    },
+    {
+      "path": "enterprise/workflows/problem-to-poc/capability.json",
+      "sha256": "91a8a5c0ad192db702f25670a75ae7373cc254cdb3297f932ccffb48293d5be4"
+    },
+    {
+      "path": "enterprise/workflows/rfp-to-technical-proposal/capability.json",
+      "sha256": "b1f72aaa39e18f13b41807656ec624db9344e9aa07af8db6eedd4dfedebad39f"
+    },
+    {
+      "path": "enterprise/workflows/solution-evaluation/capability.json",
+      "sha256": "997194a581accf00b9d81354e6f672177b03db028677a62f0542910b368dcacc"
+    },
+    {
+      "path": "industry-packs/enterprise-it/pack.json",
+      "sha256": "4d8925bd3b1bc27f790103872d0006188c91cfa333128b2739cb0fa47a7a53a3"
+    },
+    {
+      "path": "industry-packs/financial-services/pack.json",
+      "sha256": "2b9883fd6a75f4bc9886ee855a067f599813fd906203fb232e500c56f42694f3"
+    },
+    {
+      "path": "industry-packs/healthcare/pack.json",
+      "sha256": "d9c0a9d058d4fc8f44f80218e34a9b8e590efd640c5b0cc1f88e8ad249dac17c"
+    },
+    {
+      "path": "industry-packs/manufacturing/pack.json",
+      "sha256": "b69b491526530726eba9f4edb94d6bc423f0ce7a480e8854ba0597aa04630b22"
+    },
+    {
+      "path": "industry-packs/retail/pack.json",
+      "sha256": "3b8a50b3b25037d650644731700001f5ede45df3793222759fc1a36393ddf053"
+    },
+    {
+      "path": "industry-packs/telecom/pack.json",
+      "sha256": "0b9fba4ffe443b27bea1820a7b2ab36f07ea6f7350213b0a0429e0fe825f2ce9"
+    },
+    {
+      "path": "schemas/agent.schema.json",
+      "sha256": "ed06fb76d8e8f11675a146be536b15a954a64342360495b2f4d9a81748bc8338"
+    },
+    {
+      "path": "schemas/compatibility.schema.json",
+      "sha256": "3c1e3b7808b4e765604ba72b3f2fdfd8672b29483482821ba0349d7ccac936e0"
+    },
+    {
+      "path": "schemas/industry-pack.schema.json",
+      "sha256": "48a378845993df0f643e8183fb218d7e3abbad172604c74412f7736b6881b960"
+    },
+    {
+      "path": "schemas/integration.schema.json",
+      "sha256": "4e20ff7160c5b33e3e6463541f7013eebf04f5a6db256a6aada2d325dc8f8e35"
+    },
+    {
+      "path": "schemas/ontology.schema.json",
+      "sha256": "13d8d6202df9d161b85cacce9ba7f5e73223c43a3402f3609ff7be3fabeb4407"
+    },
+    {
+      "path": "schemas/skill-quality.schema.json",
+      "sha256": "768fd1a42b40c8f7d10fadb949ad4fb184b35fe94d572f8474c3694303d18801"
+    },
+    {
+      "path": "schemas/skill.schema.json",
+      "sha256": "a1a8cf81e5a56fa89552ce70347d8a463ffc7240e0d4d86912c2e171d416e869"
+    },
+    {
+      "path": "schemas/workflow.schema.json",
+      "sha256": "e7cb5477fae6545dd76b078f75adeafc9e71f7d05075673878679b0f595e7ba6"
+    }
+  ],
+  "releaseBlockers": [
+    "Private security-reporting destination verification",
+    "Complete host execution evidence and approved support scope",
+    "Maintainer public-release approval"
+  ],
+  "phase8Qualification": {
+    "status": "NO_GO",
+    "frozenCommit": false,
+    "releaseCommit": null,
+    "ownershipApproved": true,
+    "rootLicense": "MIT",
+    "securityReportingVerified": false,
+    "hostExecution": {
+      "claude-code": "UNTESTED",
+      "codex": "UNTESTED",
+      "kimi-code": "UNTESTED"
+    },
+    "cli": {
+      "macos": "UNTESTED",
+      "linux": "UNTESTED",
+      "windows": "UNTESTED"
+    },
+    "industryPacks": "6_SYNTHETIC_SCENARIOS_PASSED",
+    "workflowRecovery": "MANUAL_ONLY",
+    "maintainerApproval": false,
+    "maintainerSignoffIntent": false,
+    "evidencePackage": "releases/v0.1.1/evidence",
+    "signoff": "releases/v0.1.1/signoff/approval-record.md"
+  },
+  "gateA": {
+    "status": "PREPARATION_PENDING",
+    "distributionAuthorized": false,
+    "approvalRecord": "releases/v0.1.1/signoff/approval-record.md",
+    "readinessChecklist": "releases/v0.1.1/readiness.md"
+  }
+}

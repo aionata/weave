@@ -160,6 +160,18 @@ test("release generator keeps execution evidence outside the static candidate ma
         if (recorded) assert.match(notes, /321\/321/);
         else assert.match(notes, /No current Gate A execution record/);
     }
+
+    const directory = join(base, "recorded");
+    const previousManifest = readFileSync(join(directory, "releases/v0.1.0/manifest.json"));
+    const scoped = spawnSync("python3", [join(directory, "scripts/release/build-release.py"), "--version", "0.1.1"], { encoding: "utf8", cwd: directory });
+    assert.equal(scoped.status, 0, scoped.stderr);
+    const scopedManifest = JSON.parse(readFileSync(join(directory, "releases/v0.1.1/manifest.json"), "utf8"));
+    assert.equal(scopedManifest.version, "0.1.1");
+    assert.equal(scopedManifest.validation.hostExecution, false);
+    assert.equal(scopedManifest.validation.executionRecord, "releases/v0.1.1/evidence/gate-a-current.json");
+    assert.equal(scopedManifest.phase8Qualification.maintainerSignoffIntent, false);
+    assert.equal(scopedManifest.gateA.distributionAuthorized, false);
+    assert.deepEqual(readFileSync(join(directory, "releases/v0.1.0/manifest.json")), previousManifest);
 });
 
 test("legacy registry and release readers reject external manifests before reading", t => {
