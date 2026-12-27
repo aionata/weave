@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 const root = resolve(import.meta.dirname, "../../../../..");
 const packager = resolve(root, "scripts/release/package-candidate.py");
 const verifier = resolve(root, "scripts/release/verify-candidate.py");
+const capabilityCount = JSON.parse(readFileSync(resolve(root, "registry.json"), "utf8")).capabilities.length;
 
 function fixture(t: TestContext): string {
     const directory = mkdtempSync(join(tmpdir(), "weave-internal-release-"));
@@ -141,7 +142,7 @@ test("internal candidate packages are deterministic, inspectable, and reject tam
         assert.equal(result.status, 0, result.stderr);
         const report = JSON.parse(result.stdout);
         assert.equal(report.version, "0.1.0");
-        assert.equal(report.capabilities, 74);
+        assert.equal(report.capabilities, capabilityCount);
         assert.equal(report.integrityVerified, true);
         assert.ok(report.files > 500);
     }
@@ -376,7 +377,7 @@ test("clean consumers validate identical packages and execute installed workflow
             const validate = run(process.execPath, [cli(consumer), "validate"], consumer);
             assert.equal(validate.status, 0, validate.stderr);
             const report = JSON.parse(validate.stdout);
-            assert.equal(report.capabilities, 74);
+            assert.equal(report.capabilities, capabilityCount);
             assert.deepEqual(report.failures, []);
             validations.push(report);
         }

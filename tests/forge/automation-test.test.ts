@@ -18,6 +18,7 @@ import { detectSuite, generateSuite, writeSuiteToProject } from "../../forge/wor
 import { validateCapabilities } from "../../packages/validator/src/validate.js";
 
 const root = resolve(import.meta.dirname, "../../../../..");
+const capabilityCount = JSON.parse(readFileSync(resolve(root, "registry.json"), "utf8")).capabilities.length;
 const baseUrl = "http://localhost:3000";
 const assertion = () => ({ action: "expectText", selector: "h1", value: "Home" });
 
@@ -1757,7 +1758,7 @@ test("installed automation-test output runs from an extracted candidate with enf
         timeout: 120000,
     });
     assert.equal(extraction.status, 0, extraction.stderr);
-    assert.equal(JSON.parse(extraction.stdout).capabilities, 74);
+    assert.equal(JSON.parse(extraction.stdout).capabilities, capabilityCount);
     const runtimeInstall = spawnSync("npm", ["ci", "--ignore-scripts"], {
         encoding: "utf8",
         cwd: join(extracted, "packages/validator"),

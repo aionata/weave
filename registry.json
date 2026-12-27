@@ -2566,6 +2566,71 @@
       "license": "MIT"
     },
     {
+      "id": "weave.industry.ontology-generator",
+      "kind": "skill",
+      "name": "ontology-generator",
+      "version": "1.0.0",
+      "edition": "ENTERPRISE",
+      "summary": "Generate, review, validate, extend, visualize, and export dynamic industry ontologies",
+      "description": "Use when approved natural-language, document, conversational, or existing-ontology inputs need a reviewed canonical ontology and reusable industry context.",
+      "maturity": "Draft",
+      "path": "enterprise/skills/discovery/ontology-generator",
+      "categories": [
+        "Domain Solutions Engineering"
+      ],
+      "tags": [
+        "enterprise",
+        "discovery",
+        "industry",
+        "ontology",
+        "knowledge-graph"
+      ],
+      "bundles": [
+        "enterprise"
+      ],
+      "dependencies": {
+        "capabilities": [
+          {
+            "id": "weave.enterprise.discovery-analysis",
+            "version": ">=1.0.0 <2.0.0",
+            "required": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "node",
+            "version": ">=20.19.0",
+            "required": true
+          }
+        ],
+        "integrations": []
+      },
+      "compatibility": [
+        {
+          "host": "claude-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "codex",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        },
+        {
+          "host": "kimi-code",
+          "status": "Untested",
+          "hostVersions": [],
+          "adapterVersion": null,
+          "evidence": []
+        }
+      ],
+      "license": "MIT"
+    },
+    {
       "id": "weave.integration.connector-design",
       "kind": "skill",
       "name": "connector-design",

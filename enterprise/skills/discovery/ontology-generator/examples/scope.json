@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "weave.ontology/v1",
+  "id": "healthcare",
+  "title": "Healthcare",
+  "version": "1.0.0",
+  "concepts": [
+    {
+      "id": "healthcare-industry",
+      "name": "Healthcare Industry",
+      "type": "Industry",
+      "definition": "Synthetic healthcare industry scope",
+      "attributes": {},
+      "provenance": [
+        {
+          "source": "synthetic-approved-brief",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "clinical-operations",
+      "name": "Clinical Operations",
+      "type": "Domain",
+      "definition": "Care delivery functions",
+      "attributes": {
+        "owner": "Synthetic care team"
+      },
+      "provenance": [
+        {
+          "source": "synthetic-approved-brief",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "patient",
+      "name": "Patient",
+      "type": "Actor",
+      "definition": "Person receiving care",
+      "attributes": {},
+      "provenance": [
+        {
+          "source": "synthetic-approved-brief",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "patient-experience",
+      "name": "Patient Experience Improvement",
+      "type": "Initiative",
+      "definition": "Improve patient experience",
+      "attributes": {},
+      "provenance": [
+        {
+          "source": "ai-assisted-extraction",
+          "status": "proposed"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "patient-experience-parent",
+      "source": "patient-experience",
+      "target": "clinical-operations",
+      "type": "initiativeOf",
+      "cardinality": "many-to-one"
+    },
+    {
+      "id": "patient-clinical-operations",
+      "source": "patient",
+      "target": "clinical-operations",
+      "type": "relatedTo",
+      "cardinality": "many-to-one"
+    }
+  ],
+  "hierarchy": [
+    {
+      "parent": "healthcare-industry",
+      "child": "clinical-operations"
+    }
+  ],
+  "provenance": [
+    {
+      "source": "synthetic-approved-brief",
+      "status": "accepted"
+    }
+  ],
+  "assumptions": [
+    "Patients use digital channels"
+  ],
+  "unknowns": [
+    "Which channels are preferred?"
+  ],
+  "changeLog": []
+}

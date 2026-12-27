@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "weave.skill/v1",
+  "id": "weave.industry.ontology-generator",
+  "kind": "skill",
+  "name": "ontology-generator",
+  "version": "1.0.0",
+  "edition": "ENTERPRISE",
+  "summary": "Generate, review, validate, extend, visualize, and export dynamic industry ontologies",
+  "description": "Use when approved natural-language, document, conversational, or existing-ontology inputs need a reviewed canonical ontology and reusable industry context.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "Use when natural-language scope discovery needs an industry, domain, subdomain, or initiative ontology.",
+      "Use when approved documents need AI-assisted ontology extraction with human review.",
+      "Use when an existing ontology needs import, extension, comparison, validation, or export.",
+      "Use when conversational instructions need explicit, reviewable ontology changes."
+    ],
+    "excludeWhen": [
+      "Sources are not approved for the requested use",
+      "Stable concept and relationship IDs are not unique",
+      "The output directory is nonempty or output containment cannot be enforced",
+      "Required human review of proposed knowledge is unavailable"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "scope",
+      "type": "path",
+      "required": true,
+      "description": "Canonical weave.ontology/v1 JSON scope for deterministic runner execution"
+    },
+    {
+      "name": "natural-language",
+      "type": "string",
+      "required": false,
+      "description": "Approved natural-language objectives, boundaries, terminology, and unresolved questions"
+    },
+    {
+      "name": "approved-document",
+      "type": "path",
+      "required": false,
+      "description": "Approved source document for reviewed AI-assisted extraction into canonical scope JSON"
+    },
+    {
+      "name": "existing-ontology",
+      "type": "object",
+      "required": false,
+      "description": "Existing canonical ontology to import, extend, or compare"
+    },
+    {
+      "name": "conversational",
+      "type": "string",
+      "required": false,
+      "description": "Reviewable instructions to add, modify, classify, merge, separate, or remove ontology content"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "canonical-scope",
+      "type": "object",
+      "description": "Normalized weave.ontology/v1 scope preserving provenance, assumptions, unknowns, and user content"
+    },
+    {
+      "name": "json-ld",
+      "type": "object",
+      "description": "JSON-LD representation of the canonical ontology"
+    },
+    {
+      "name": "turtle",
+      "type": "string",
+      "description": "RDF/OWL Turtle representation"
+    },
+    {
+      "name": "shacl",
+      "type": "string",
+      "description": "SHACL shapes and hierarchy constraints"
+    },
+    {
+      "name": "graphml",
+      "type": "string",
+      "description": "GraphML graph interchange representation"
+    },
+    {
+      "name": "mermaid",
+      "type": "string",
+      "description": "Mermaid documentation graph"
+    },
+    {
+      "name": "discovery-context",
+      "type": "object",
+      "description": "Scoped reusable context with facts, concepts, relationships, provenance, assumptions, and unknowns"
+    },
+    {
+      "name": "markdown-discovery-context",
+      "type": "string",
+      "description": "Markdown discovery brief for human and agent review"
+    },
+    {
+      "name": "interactive-html",
+      "type": "string",
+      "description": "Local dependency-free graph, hierarchy, editor, and scope download"
+    },
+    {
+      "name": "validation-report",
+      "type": "object",
+      "description": "Validation status, actionable errors, generated artifact inventory, and human-review requirement"
+    },
+    {
+      "name": "version-comparison",
+      "type": "object",
+      "description": "Interactive concept, relationship, hierarchy, and parent-impact comparison"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.enterprise.discovery-analysis",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "node",
+        "version": ">=20.19.0",
+        "required": true
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "Agent delegation or native orchestration is unavailable",
+      "action": "Run the guided extraction, review, and validation procedure sequentially in the main session"
+    },
+    {
+      "condition": "A source document format is unsupported",
+      "action": "Stop extraction for that document and request an approved readable text representation or canonical scope JSON"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Declared files inside the approved empty output directory only"
+    ],
+    "externalWrites": "approval-required",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use approved sources, preserve accepted knowledge, assumptions, unknowns, provenance, and user content, keep proposed extraction subject to human review, and remove credentials, session material, and secrets without logging them."
+  },
+  "procedure": {
+    "entrypoint": "SKILL.md",
+    "requiredSections": [
+      "Purpose",
+      "Scope",
+      "Trigger",
+      "Inputs",
+      "Procedure",
+      "Decision logic",
+      "Outputs",
+      "Dependencies",
+      "Error handling",
+      "Safety",
+      "Examples",
+      "Validation"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.mjs",
+    "scripts/lib/model.mjs",
+    "scripts/lib/validation.mjs",
+    "scripts/lib/serialize.mjs",
+    "scripts/lib/context.mjs",
+    "scripts/lib/lifecycle.mjs",
+    "scripts/lib/html.mjs",
+    "scripts/lib/safety.mjs",
+    "scripts/lib/schema.cjs"
+  ],
+  "examples": [
+    "examples/scope.json",
+    "examples/workflow.md"
+  ],
+  "validation": {
+    "criteria": [
+      "All exports derive from the validated canonical scope",
+      "Accepted knowledge, proposals, assumptions, unknowns, provenance, and user content remain distinguishable",
+      "Invalid input produces actionable diagnostics and no valid completion report",
+      "Existing output is preserved and installed execution requires no source checkout or network access"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Domain Solutions Engineering"
+    ],
+    "tags": [
+      "enterprise",
+      "discovery",
+      "industry",
+      "ontology",
+      "knowledge-graph"
+    ],
+    "bundles": [
+      "enterprise"
+    ]
+  }
+}

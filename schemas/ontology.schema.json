@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:weave:schema:ontology:v1",
+  "title": "WEAVE generated ontology",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "version",
+    "concepts",
+    "relationships",
+    "hierarchy",
+    "provenance",
+    "assumptions",
+    "unknowns",
+    "changeLog"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "weave.ontology/v1"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/concept"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "hierarchy": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hierarchyEntry"
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provenance"
+      }
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "assumptions": {
+      "type": "array"
+    },
+    "unknowns": {
+      "type": "array"
+    },
+    "parentOntologies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/parentOntology"
+      }
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/supersession"
+      }
+    },
+    "changeLog": {
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "reviewStatus": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "rejected"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/reviewStatus"
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "definition",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "Industry",
+            "Domain",
+            "Subdomain",
+            "Initiative",
+            "Actor",
+            "Process",
+            "Entity",
+            "Attribute",
+            "Event",
+            "Resource",
+            "Rule",
+            "Constraint",
+            "KPI"
+          ]
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "type": "object"
+        },
+        "knowledgeType": {
+          "enum": [
+            "industry-standard",
+            "organization-specific",
+            "assumption",
+            "unknown"
+          ]
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "target",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "parent",
+            "initiativeOf",
+            "subdomainOf",
+            "relatedTo",
+            "dependsOn",
+            "performs",
+            "owns",
+            "triggers",
+            "measures",
+            "constrains"
+          ]
+        },
+        "cardinality": {
+          "enum": [
+            "one-to-one",
+            "one-to-many",
+            "many-to-one",
+            "many-to-many"
+          ],
+          "default": "many-to-one"
+        }
+      }
+    },
+    "hierarchyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parent",
+        "child"
+      ],
+      "properties": {
+        "parent": {
+          "$ref": "#/$defs/id"
+        },
+        "child": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "parentConcept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "Industry",
+            "Domain",
+            "Subdomain",
+            "Initiative",
+            "Actor",
+            "Process",
+            "Entity",
+            "Attribute",
+            "Event",
+            "Resource",
+            "Rule",
+            "Constraint",
+            "KPI"
+          ]
+        }
+      }
+    },
+    "parentOntology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "concepts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parentConcept"
+          }
+        }
+      }
+    },
+    "supersession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "status"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "$ref": "#/$defs/reviewStatus"
+        }
+      }
+    }
+  }
+}
