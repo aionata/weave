@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "weave.workflow/v1",
+  "id": "weave.quality.automation-test",
+  "kind": "workflow",
+  "name": "automation-test",
+  "version": "1.0.0",
+  "edition": "FORGE",
+  "summary": "Execute a controlled Playwright browser-testing scope with manual authentication, complete evidence, and honest reports",
+  "description": "Use when an approved browser-testing scope needs deterministic suite preparation, optional human authentication, scripted execution, per-case evidence, and explicit failure reporting without production or AI-host certification.",
+  "maturity": "Draft",
+  "maintainers": [
+    "WEAVE Core maintainers"
+  ],
+  "trigger": {
+    "when": [
+      "A browser-testing scope identifies a synthetic or approved application, explicit cases, safe scripted steps, and required assertions"
+    ],
+    "excludeWhen": [
+      "The scope contains credentials, sensitive fill values, unsafe navigation, unapproved project writes, payments, submissions, deletion, purchases, or other external writes"
+    ],
+    "inputs": [
+      {
+        "name": "scope",
+        "type": "path",
+        "required": true,
+        "description": "JSON browser-testing scope with project, base URL, approved no-overwrite output constraints, required screenshot/DOM evidence expectations, described cases, scripted steps, assertions, and optional non-sensitive manual-authentication instructions"
+      },
+      {
+        "name": "output-root",
+        "type": "path",
+        "required": true,
+        "description": "Approved empty directory for generated suites, evidence, and reports"
+      },
+      {
+        "name": "runtime-root",
+        "type": "path",
+        "required": true,
+        "description": "Consumer WEAVE root containing packages/validator and its installed Playwright runtime"
+      },
+      {
+        "name": "project-root",
+        "type": "path",
+        "required": false,
+        "description": "Existing Playwright project to detect only as a reference or the destination for separately token-approved generated suite writes; existing suites are never executed"
+      }
+    ]
+  },
+  "preconditions": [
+    "Node.js and Playwright with @playwright/test are installed in the consumer runtime and no browser download is implicit",
+    "Compatible Chromium or Brave browser binaries are installed and explicitly executable through CHROMIUM_PATH or supported platform detection",
+    "Manual authentication or authorization, when requested, is completed visibly by a human using the exact one-time confirmation token",
+    "The scope uses only a loopback synthetic app and approved non-sensitive data, and the output directory is empty",
+    "Project suite writes require both --project-root and the exact scope-bound one-time approval token from scope-analysis.json"
+  ],
+  "stages": [
+    {
+      "id": "analyse-scope",
+      "type": "capability",
+      "capability": {
+        "id": "weave.quality.qa-plan",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "scope",
+          "source": "scope"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scope-analysis",
+          "source": "scope-analysis.json"
+        }
+      ],
+      "onFailure": "Reject the invalid or unsafe scope before browser launch and do not create a success report"
+    },
+    {
+      "id": "prepare-browser-suite",
+      "type": "capability",
+      "capability": {
+        "id": "weave.quality.qa-plan",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "scope-analysis",
+          "source": "scope-analysis.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "browser-suite",
+          "source": "tests"
+        }
+      ],
+      "onFailure": "Stop without modifying the project or silently converting another test framework"
+    },
+    {
+      "id": "manual-authentication",
+      "type": "approval",
+      "required": true,
+      "inputs": [
+        {
+          "name": "manual-authentication-instructions",
+          "source": "scope.manualAuthentication"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "awaiting-human",
+          "source": "awaiting-human.json"
+        }
+      ],
+      "approvalGate": {
+        "decision": "Confirm only manual authentication or authorization is complete",
+        "evidence": [
+          "awaiting-human.json"
+        ]
+      },
+      "onFailure": "Leave execution unconfirmed on EOF, timeout, rejection, or an incorrect token and remove temporary authentication state"
+    },
+    {
+      "id": "execute-browser-tests",
+      "type": "capability",
+      "capability": {
+        "id": "weave.quality.qa-plan",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "browser-suite",
+          "source": "tests"
+        },
+        {
+          "name": "manual-authentication",
+          "source": "awaiting-human.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "test-report",
+          "source": "test-report.json"
+        }
+      ],
+      "onFailure": "Preserve diagnostics and partial evidence, emit a failed report, and never create a completion marker"
+    },
+    {
+      "id": "record-test-evidence",
+      "type": "capability",
+      "capability": {
+        "id": "weave.quality.qa-plan",
+        "version": ">=1.0.0 <2.0.0"
+      },
+      "required": true,
+      "inputs": [
+        {
+          "name": "test-report",
+          "source": "test-report.json"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "test-report-markdown",
+          "source": "TEST_REPORT.md"
+        },
+        {
+          "name": "validation",
+          "source": "validation.json"
+        }
+      ],
+      "onFailure": "Report missing or mismatched scope evidence as failed and keep approval and production readiness unset"
+    }
+  ],
+  "failureHandling": [
+    {
+      "stage": "analyse-scope",
+      "action": "Reject invalid scopes, credentials, sensitive fills, duplicate cases, unsafe navigation, and missing assertions"
+    },
+    {
+      "stage": "prepare-browser-suite",
+      "action": "Refuse nonempty outputs and unapproved or overwriting project writes"
+    },
+    {
+      "stage": "manual-authentication",
+      "action": "Require visible human completion and exact confirmation without accepting or logging credentials"
+    },
+    {
+      "stage": "execute-browser-tests",
+      "action": "Return nonzero for process, assertion, missing-case, or unscoped-test failures"
+    },
+    {
+      "stage": "record-test-evidence",
+      "action": "Exclude session-state paths and contents and remove temporary storage state and browser profiles in all outcomes"
+    }
+  ],
+  "recovery": {
+    "strategy": "manual-recovery-only",
+    "artifacts": [
+      "scope-analysis.json",
+      "awaiting-human.json"
+    ],
+    "rules": [
+      "The runner refuses existing artifacts in nonempty output directories and does not automatically resume",
+      "Review scope-analysis.json and awaiting-human.json, resolve the failed gate, and restart in a new approved empty output directory",
+      "An awaiting-human artifact without exact confirmation is pending and never implies execution or completion",
+      "Temporary storage state and browser profiles are secrets and must be removed rather than recovered or committed"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "scope-analysis",
+      "type": "object",
+      "description": "scope-analysis.json with the scope hash, suite mode, case and assertion counts, manual actions, and one-time project-write token"
+    },
+    {
+      "name": "test-report",
+      "type": "object",
+      "description": "test-report.json containing the actual Playwright result with session-state fields removed"
+    },
+    {
+      "name": "test-report-markdown",
+      "type": "string",
+      "description": "TEST_REPORT.md with pass/fail status, expected and actual assertions, executed steps, browser errors, and per-case evidence links"
+    },
+    {
+      "name": "validation",
+      "type": "object",
+      "description": "validation.json binding every scoped case and its complete evidence to the scope hash, with pending approval, no production readiness, and Untested host compatibility"
+    }
+  ],
+  "dependencies": {
+    "capabilities": [
+      {
+        "id": "weave.quality.qa-plan",
+        "version": ">=1.0.0 <2.0.0",
+        "required": true
+      }
+    ],
+    "tools": [
+      {
+        "name": "node",
+        "version": ">=20",
+        "required": true,
+        "fallback": "Stop with an actionable runtime error"
+      },
+      {
+        "name": "playwright",
+        "version": "1.66.0",
+        "required": true,
+        "fallback": "Install the locked consumer runtime with npm --prefix packages/validator ci --ignore-scripts"
+      },
+      {
+        "name": "chromium",
+        "version": "*",
+        "required": true,
+        "fallback": "Install a compatible browser binary and set CHROMIUM_PATH; do not download one implicitly"
+      }
+    ],
+    "integrations": []
+  },
+  "hostRequirements": {
+    "skills": "required",
+    "agents": "optional",
+    "hooks": "unsupported",
+    "mcp": "unsupported",
+    "permissions": "optional",
+    "orchestration": "optional",
+    "context": "required"
+  },
+  "fallbacks": [
+    {
+      "condition": "The consumer Playwright runtime or browser binary is unavailable",
+      "action": "Stop before test execution with the missing dependency and remediation"
+    },
+    {
+      "condition": "Manual authentication is declined, incorrect, incomplete, or times out",
+      "action": "Preserve awaiting-human evidence without a completion marker and remove all temporary authentication state"
+    }
+  ],
+  "safety": {
+    "writeScopes": [
+      "Approved empty automation-test output directory only",
+      "Approved project tests/weave-automation directory only after exact scope-bound one-time token approval"
+    ],
+    "externalWrites": "none",
+    "approvalRequired": true,
+    "destructive": false,
+    "dataHandling": "Use only generated loopback-only suites and approved non-sensitive data; never accept credentials, MFA/OTP values, session tokens, or storage-state inputs in scope or manual instructions; enforce shared context-level request and WebSocket routing across generated and manual-authentication contexts, block service workers, reject non-loopback requests and mutating requests outside the scoped origin, and record structured policy failures; remove storage state and browser profiles through idempotent finally and SIGINT/SIGTERM cleanup and recursively exclude their paths and contents from every report."
+  },
+  "definition": {
+    "entrypoint": "WORKFLOW.md",
+    "requiredSections": [
+      "Trigger",
+      "Inputs",
+      "Preconditions",
+      "Ordered stages",
+      "Approval gates",
+      "Failure handling",
+      "Recovery",
+      "Outputs",
+      "Dependencies",
+      "Safety",
+      "Validation"
+    ]
+  },
+  "validation": {
+    "criteria": [
+      "All five required stages complete or preserve an explicit failed or awaiting-human result",
+      "Every scoped case has a description, execution exit status, scope-bound expected and actual assertions, passed steps, a nonempty screenshot, a DOM snapshot, timestamps, duration, browser errors, and structured policy failure details",
+      "Only complete passing execution emits AUTOMATION_TEST_COMPLETE_NOT_PRODUCTION_CERTIFIED and RUN_COMPLETE",
+      "Installed output resolves Playwright only from WEAVE_RUNTIME_ROOT and leaves no storage state or browser profile",
+      "Browser execution does not qualify an AI host and all host compatibility remains Untested"
+    ],
+    "scenarios": [
+      "tests/scenarios.json"
+    ]
+  },
+  "compatibility": [
+    {
+      "host": "claude-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "codex",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    },
+    {
+      "host": "kimi-code",
+      "status": "Untested",
+      "hostVersions": [],
+      "adapterVersion": null,
+      "evidence": []
+    }
+  ],
+  "provenance": {
+    "origin": "WEAVE-original",
+    "sourceIds": [],
+    "sourcePaths": [],
+    "redistribution": "Safe to proceed",
+    "generated": {
+      "generated": false,
+      "generator": null,
+      "sourceOwners": []
+    }
+  },
+  "distribution": {
+    "public": true,
+    "categories": [
+      "Quality Engineering"
+    ],
+    "tags": [
+      "quality",
+      "browser-testing",
+      "playwright",
+      "evidence",
+      "workflow"
+    ],
+    "bundles": [
+      "forge"
+    ]
+  },
+  "references": [],
+  "scripts": [
+    "scripts/run-workflow.mjs",
+    "scripts/lib/browser.mjs",
+    "scripts/lib/evidence.mjs",
+    "scripts/lib/policy.mjs",
+    "scripts/lib/runtime.mjs",
+    "scripts/lib/scope.mjs",
+    "scripts/lib/suite.mjs"
+  ],
+  "examples": [
+    "examples/scope.json",
+    "examples/workflow.md"
+  ]
+}

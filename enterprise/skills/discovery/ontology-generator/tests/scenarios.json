@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "weave.skill.scenarios/v1",
+  "skillId": "weave.industry.ontology-generator",
+  "scenarios": [
+    {
+      "id": "synthetic-healthcare-installed-success",
+      "input": {
+        "scope": "examples/scope.json",
+        "output": "empty-directory"
+      },
+      "expected": {
+        "status": "valid",
+        "concepts": [
+          "healthcare-industry",
+          "clinical-operations",
+          "patient",
+          "patient-experience"
+        ],
+        "relationships": [
+          "patient-experience-parent"
+        ],
+        "sourceCheckoutRequired": false,
+        "networkRequired": false,
+        "humanReview": "required"
+      }
+    },
+    {
+      "id": "duplicate-id-preserves-existing-work",
+      "input": {
+        "scope": "canonical-scope-with-duplicate-concept-id",
+        "output": "existing-valid-output"
+      },
+      "expected": {
+        "status": "invalid",
+        "diagnostic": "duplicate concept id",
+        "completion": false,
+        "existingOutputPreserved": true
+      }
+    },
+    {
+      "id": "unsupported-document-requires-readable-source",
+      "input": {
+        "approved-document": "unsupported-binary-format"
+      },
+      "expected": {
+        "extractionCompleted": false,
+        "contentInvented": false,
+        "action": "Request approved readable text or canonical scope JSON"
+      }
+    }
+  ]
+}

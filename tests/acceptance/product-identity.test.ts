@@ -5,13 +5,14 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { generateAdapter } from "../../adapters/shared/generate.js";
+import { discoverCapabilities } from "../../packages/registry/src/generate.js";
 
 const root = resolve(import.meta.dirname, "../../../../..");
 
 test("canonical capabilities, schemas, packages, and CLI use WEAVE identity", () => {
     const registry = JSON.parse(readFileSync(resolve(root, "registry.json"), "utf8"));
     assert.equal(registry.schemaVersion, "weave.registry/v1");
-    assert.equal(registry.capabilities.length, 73);
+    assert.equal(registry.capabilities.length, discoverCapabilities(root).length);
     for (const capability of registry.capabilities) {
         assert.match(capability.id, /^weave\./);
         const manifest = JSON.parse(readFileSync(resolve(root, capability.path, "capability.json"), "utf8"));

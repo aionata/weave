@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "weave.workflow.scenarios/v1",
+  "workflowId": "weave.quality.automation-test",
+  "scenarios": [
+    {
+      "id": "installed-synthetic-scope",
+      "input": {
+        "scope": "examples/scope.json",
+        "mode": "installed-output",
+        "headless": true
+      },
+      "expected": {
+        "stages": 5,
+        "status": "AUTOMATION_TEST_COMPLETE_NOT_PRODUCTION_CERTIFIED",
+        "approval": "pending",
+        "productionReadiness": false,
+        "outputApproved": true,
+        "outputOverwrite": false,
+        "screenshotRequired": true,
+        "domSnapshotRequired": true,
+        "hostCompatibility": "Untested",
+        "sessionStateRetained": false
+      }
+    },
+    {
+      "id": "failed-browser-assertion",
+      "input": {
+        "scope": "examples/scope.json",
+        "expectedText": "Missing Text",
+        "headless": true
+      },
+      "expected": {
+        "status": "AUTOMATION_TEST_FAILED",
+        "exit": 1,
+        "runComplete": false,
+        "failureReport": true,
+        "sessionStateRetained": false
+      }
+    },
+    {
+      "id": "manual-authentication-awaiting-human",
+      "input": {
+        "scope": "examples/scope.json",
+        "manualAuthentication": {
+          "instructions": "Confirm only synthetic test-account authentication"
+        },
+        "headless": false,
+        "confirmation": "pending"
+      },
+      "expected": {
+        "artifact": "awaiting-human.json",
+        "runComplete": false,
+        "approval": "pending",
+        "sessionStateRetained": false
+      }
+    }
+  ]
+}

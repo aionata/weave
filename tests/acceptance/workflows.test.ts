@@ -8,7 +8,7 @@ const root = resolve(import.meta.dirname, "../../../../..");
 test("workflow recovery metadata matches the implemented manual-only behavior", () => {
     const registry = JSON.parse(readFileSync(resolve(root, "registry.json"), "utf8")) as { capabilities: { kind: string; path: string; id: string }[] };
     const workflows = registry.capabilities.filter(item => item.kind === "workflow");
-    assert.equal(workflows.length, 10);
+    assert.equal(workflows.length, 11);
     for (const workflow of workflows) {
         const manifest = JSON.parse(readFileSync(resolve(root, workflow.path, "capability.json"), "utf8"));
         assert.equal(manifest.recovery.strategy, "manual-recovery-only", workflow.id);
