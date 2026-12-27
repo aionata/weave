@@ -276,7 +276,7 @@ test("independent process operations preserve installation state under the lock"
 });
 
 
-test("macOS aliases cannot acquire two locks for one physical installation", async t => {
+test("macOS aliases cannot acquire two locks for one physical installation", { skip: process.platform !== "darwin" ? "macOS /private aliases are required" : false }, async t => {
     const base = temporary(t);
     const target = join(base, "target");
     const alternate = join("/private", target);
@@ -400,7 +400,7 @@ test("journal-less applying or ambiguous records fail closed", t => {
     }
 });
 
-test("recovery through an alternate macOS alias resolves the same transaction and lock", t => {
+test("recovery through an alternate macOS alias resolves the same transaction and lock", { skip: process.platform !== "darwin" ? "macOS /private aliases are required" : false }, t => {
     const { target, stateHome, original } = interruptedUpdate(t);
     const alternate = join("/private", target);
     const result = run("recover", alternate, stateHome, true);

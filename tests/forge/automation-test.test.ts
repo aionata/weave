@@ -21,6 +21,7 @@ const root = resolve(import.meta.dirname, "../../../../..");
 const capabilityCount = JSON.parse(readFileSync(resolve(root, "registry.json"), "utf8")).capabilities.length;
 const baseUrl = "http://localhost:3000";
 const assertion = () => ({ action: "expectText", selector: "h1", value: "Home" });
+const testChromiumPath = () => process.env.CHROMIUM_PATH ?? resolveChromium().executablePath;
 
 function scopeWith(path: unknown = "/", steps: unknown[] = [assertion()], base: unknown = baseUrl, id: unknown = "home") {
     return {
@@ -851,7 +852,7 @@ try {
             cases: [{ id: "home", description: "Verify the scoped page", path: "/", steps: [{ action: "expectText", selector: "h1", value: expectedText }] }],
         }));
         const childArguments = [harness, "--scope", scopePath, "--out", output, "--runtime-root", root, "--headless"];
-        const environment: NodeJS.ProcessEnv = { ...process.env, CHROMIUM_PATH: process.env.CHROMIUM_PATH ?? "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser", WEAVE_TEST_CONFIRMATION_TOKEN: token };
+        const environment: NodeJS.ProcessEnv = { ...process.env, CHROMIUM_PATH: testChromiumPath(), WEAVE_TEST_CONFIRMATION_TOKEN: token };
         if ("expectedToken" in options) {
             if (options.expectedToken === undefined) delete environment.WEAVE_TEST_CONFIRMATION_TOKEN;
             else environment.WEAVE_TEST_CONFIRMATION_TOKEN = options.expectedToken;
@@ -911,7 +912,7 @@ try {
         assert.equal("token" in awaiting, false);
     });
 
-    await t.test("runs Brave through Playwright after exact confirmation and removes state", async () => {
+    await t.test("runs Chromium through Playwright after exact confirmation and removes state", async () => {
         const correct = await attempt("correct-token", "Synthetic Home", token);
         assert.equal(correct.status, 0, correct.stderr);
         assert.equal(correct.stdout.includes(token), true);
@@ -975,7 +976,7 @@ test("rejects a nonempty output before resolving or launching a browser", t => {
     assert.equal(existsSync(join(output, "validation.json")), false);
 });
 
-test("production CLI writes complete and failed Brave reports without partial success or session residue", { timeout: 120000 }, async t => {
+test("production CLI writes complete and failed Chromium reports without partial success or session residue", { timeout: 120000 }, async t => {
     const work = temporaryDirectory(t, "weave-workflow-reports-");
     const server = createServer((_request, response) => {
         response.writeHead(200, { "content-type": "text/html" });
@@ -1003,7 +1004,7 @@ test("production CLI writes complete and failed Brave reports without partial su
         if (secondCase) cases.push({ id: "second", description: "Verify the second case", path: "/", steps: [{ action: "expectVisible", selector: "h1" }] });
         writeFileSync(scopePath, JSON.stringify({ schemaVersion: "weave.automation-test.scope/v1", project: "synthetic", baseUrl: syntheticBaseUrl, output: { approved: true, overwrite: false }, evidence: { screenshot: true, domSnapshot: true }, cases }));
         const child = spawn(process.execPath, [cli, "--scope", scopePath, "--out", output, "--runtime-root", root, "--headless"], {
-            env: { ...process.env, CHROMIUM_PATH: "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" },
+            env: { ...process.env, CHROMIUM_PATH: testChromiumPath() },
             stdio: ["pipe", "pipe", "pipe"],
         });
         let stdout = "";
@@ -1402,7 +1403,7 @@ module.exports.chromium = { launchPersistentContext: async () => ({
     });
     const scopePath = writeScopeFile(work, "scope", scope);
     const child = spawn(process.execPath, [productionCli, "--scope", scopePath, "--out", output, "--runtime-root", runtimeRoot, "--project-root", project, "--approve-project-write", analysis.projectWriteToken], {
-        env: { ...process.env, WEAVE_AUTOMATION_APPROVAL_ROOT: approvalRoot, WEAVE_TEST_CONTEXT_CLOSED: contextClosedMarker, CHROMIUM_PATH: process.env.CHROMIUM_PATH ?? "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" },
+        env: { ...process.env, WEAVE_AUTOMATION_APPROVAL_ROOT: approvalRoot, WEAVE_TEST_CONTEXT_CLOSED: contextClosedMarker, CHROMIUM_PATH: testChromiumPath() },
         stdio: ["pipe", "pipe", "pipe"],
     });
     t.after(() => { if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL"); });
@@ -1429,7 +1430,7 @@ setTimeout(() => process.stdout.write(JSON.stringify({ suites: [], errors: [] })
         const scopePath = writeScopeFile(work, "scope", scopeWith());
         const output = join(work, "output");
         const child = spawn(process.execPath, [productionCli, "--scope", scopePath, "--out", output, "--runtime-root", runtimeRoot, "--headless"], {
-            env: { ...process.env, WEAVE_TEST_CHILD_PID: childPidPath, CHROMIUM_PATH: process.env.CHROMIUM_PATH ?? "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" },
+            env: { ...process.env, WEAVE_TEST_CHILD_PID: childPidPath, CHROMIUM_PATH: testChromiumPath() },
             stdio: ["pipe", "pipe", "pipe"],
         });
         let stderr = "";
@@ -1471,7 +1472,7 @@ test("converts Playwright spawn, empty stdout, and malformed JSON into sanitized
             const scopePath = writeScopeFile(work, name, scopeWith());
             const result = spawnSync(process.execPath, [productionCli, "--scope", scopePath, "--out", output, "--runtime-root", runtimeRoot, "--headless"], {
                 encoding: "utf8",
-                env: { ...process.env, CHROMIUM_PATH: "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" },
+                env: { ...process.env, CHROMIUM_PATH: testChromiumPath() },
             });
             assert.equal(result.status, 1, result.stderr);
             const validation = JSON.parse(readFileSync(join(output, "validation.json"), "utf8"));
@@ -1577,7 +1578,7 @@ async function spawnWorkflow(scopePath: string, output: string, extraArguments: 
     const child = spawn(process.execPath, [productionCli, "--scope", scopePath, "--out", output, "--runtime-root", root, "--headless", ...extraArguments], {
         env: {
             ...process.env,
-            CHROMIUM_PATH: "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+            CHROMIUM_PATH: testChromiumPath(),
             ...(approvalStore ? { WEAVE_AUTOMATION_APPROVAL_ROOT: approvalStore } : {}),
         },
         stdio: ["pipe", "pipe", "pipe"],
@@ -1742,7 +1743,7 @@ node weave/workflows/automation-test/scripts/run-workflow.mjs \\
     assert.deepEqual(validateCapabilities({ root, capabilityPaths: ["core/skills/quality/qa-plan", "forge/workflows/automation-test"] }), []);
 });
 
-test("installed automation-test output runs from an extracted candidate with enforced source-read denial", { timeout: 240000 }, async t => {
+test("installed automation-test output runs from an extracted candidate with enforced source-read denial", { skip: process.platform !== "darwin" ? "macOS sandbox-exec is required" : false, timeout: 240000 }, async t => {
     const work = temporaryDirectory(t, "weave-automation-installed-");
     const candidate = join(work, "candidate.zip");
     const packaged = spawnSync("python3", [join(root, "scripts/release/package-candidate.py"), "--root", root, "--out", candidate], {
@@ -1825,7 +1826,7 @@ test("installed automation-test output runs from an extracted candidate with enf
         env: {
             ...process.env,
             WEAVE_RUNTIME_ROOT: consumer,
-            CHROMIUM_PATH: process.env.CHROMIUM_PATH ?? "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+            CHROMIUM_PATH: testChromiumPath(),
         },
         stdio: ["pipe", "pipe", "pipe"],
     });

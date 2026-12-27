@@ -48,7 +48,7 @@ test("all Git workflow scenarios have concrete inputs and expected results", () 
 test("merge-base diff excludes unrelated upstream changes", t => {
     const repository = mkdtempSync(join(tmpdir(), "weave-merge-base-"));
     t.after(() => rmSync(repository, { recursive: true, force: true }));
-    git(repository, ["init"]);
+    git(repository, ["init", "--initial-branch=main"]);
     git(repository, ["config", "user.email", "weave@example.test"]);
     git(repository, ["config", "user.name", "WEAVE Test"]);
     writeFileSync(join(repository, "base.txt"), "base\n");
@@ -71,7 +71,7 @@ test("merge-base diff excludes unrelated upstream changes", t => {
 test("commit signoff is present in the actual commit message", t => {
     const repository = mkdtempSync(join(tmpdir(), "weave-signoff-"));
     t.after(() => rmSync(repository, { recursive: true, force: true }));
-    git(repository, ["init"]);
+    git(repository, ["init", "--initial-branch=main"]);
     git(repository, ["config", "user.email", "weave@example.test"]);
     git(repository, ["config", "user.name", "WEAVE Test"]);
     writeFileSync(join(repository, "change.txt"), "change\n");

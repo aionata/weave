@@ -26,6 +26,9 @@ test("CI and release workflows execute structural, script, adapter, secret, and 
     const ci = read(".github/workflows/validate.yml");
     for (const expected of ["npm --prefix packages/validator ci", "npm --prefix packages/validator test", "packages/registry/src/cli.js", "validate-generated.py", "validate-packs.py", "scan-secrets.py", "check-licenses.py"]) assert.ok(ci.includes(expected), expected);
     const release = read(".github/workflows/release.yml");
+    for (const workflow of [ci, release]) {
+        for (const expected of ["ripgrep", "playwright install --with-deps chromium", "CHROMIUM_PATH"]) assert.ok(workflow.includes(expected), expected);
+    }
     assert.ok(release.includes("workflow_dispatch"));
     assert.ok(release.includes("check-release.py"));
     assert.ok(release.includes("--release"));
