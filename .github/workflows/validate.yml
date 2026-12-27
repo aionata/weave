@@ -16,6 +16,13 @@ jobs:
           cache: npm
           cache-dependency-path: packages/validator/package-lock.json
       - run: npm --prefix packages/validator ci
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ripgrep
+          npm --prefix packages/validator exec -- playwright install --with-deps chromium
+      - name: Configure Chromium
+        run: node -e 'console.log(`CHROMIUM_PATH=${require("./packages/validator/node_modules/@playwright/test").chromium.executablePath()}`)' >> "$GITHUB_ENV"
       - run: npm --prefix packages/validator test
       - run: npm --prefix packages/validator run build
       - run: node packages/validator/dist/packages/registry/src/cli.js

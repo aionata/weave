@@ -796,7 +796,7 @@ test("renders the complete local editor without external resources or inline han
     );
 });
 
-test("edits and downloads a validated scope in real Brave without external requests", { timeout: 60000 }, async () => {
+test("edits and downloads a validated scope in a real Chromium browser without external requests", { timeout: 60000 }, async () => {
     const model = normalizeScope({
         ...scope(),
         concepts: [
@@ -832,7 +832,7 @@ test("edits and downloads a validated scope in real Brave without external reque
     writeFileSync(htmlPath, renderOntologyHtml(model));
     const runtime = resolveRuntime(root);
     const chromium = resolveChromium();
-    assert.match(chromium.version, /Brave/);
+    assert.match(chromium.version, /Chromium|Chrome|Brave/);
     const browser = await runtime.require("@playwright/test").chromium.launch({
         executablePath: chromium.executablePath,
         headless: true,
@@ -1026,14 +1026,14 @@ test("edits and downloads a validated scope in real Brave without external reque
 });
 
 
-test("keeps download blocked after removing the final concept in real Brave", { timeout: 60000 }, async () => {
+test("keeps download blocked after removing the final concept in a real Chromium browser", { timeout: 60000 }, async () => {
     const model = normalizeScope(ontology([concept("only-actor", "Actor")]));
     const work = mkdtempSync(join(tmpdir(), "weave-ontology-empty-"));
     const htmlPath = join(work, "ontology.html");
     writeFileSync(htmlPath, renderOntologyHtml(model));
     const runtime = resolveRuntime(root);
     const chromium = resolveChromium();
-    assert.match(chromium.version, /Brave/);
+    assert.match(chromium.version, /Chromium|Chrome|Brave/);
     const browser = await runtime.require("@playwright/test").chromium.launch({ executablePath: chromium.executablePath, headless: true });
     const externalRequests: string[] = [];
     const pageErrors: string[] = [];
