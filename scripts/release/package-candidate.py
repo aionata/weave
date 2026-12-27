@@ -15,11 +15,11 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def source_files(root):
+def source_files(root, version):
     selected = [
         "adapters", "core", "forge", "enterprise", "industry-packs", "examples", "schemas", "docs",
         "packages/cli", "packages/registry/src", "packages/validator/src", "packages/validator/dist/packages",
-        "packages/validator/dist/adapters", "packages/validator/package.json", "packages/validator/package-lock.json", "scripts/evidence", "releases/v0.1.0/manifest.json",
+        "packages/validator/dist/adapters", "packages/validator/package.json", "packages/validator/package-lock.json", "scripts/evidence", f"releases/v{version}/manifest.json",
         "README.md", "SECURITY.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "registry.json", "catalogs",
     ]
     files = []
@@ -49,6 +49,8 @@ def main():
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     root = Path(args.root).resolve()
+    version = json.loads((root / "packages/validator/package.json").read_text())["version"]
+    release_path = root / f"releases/v{version}/manifest.json"
     output = Path(args.out)
     checksum = Path(str(output) + ".sha256")
     if output.exists() or checksum.exists():
@@ -63,10 +65,10 @@ def main():
     if build.returncode != 0:
         detail = build.stderr.strip() or build.stdout.strip()
         raise ValueError(f"Strict TypeScript build failed; candidate was not created:\n{detail}")
-    files = source_files(root)
+    files = source_files(root, version)
     registry = json.loads((root / "registry.json").read_text())
-    release = json.loads((root / "releases/v0.1.0/manifest.json").read_text())
-    if registry["schemaVersion"] != "weave.registry/v1" or release["version"] != "0.1.0":
+    release = json.loads(release_path.read_text())
+    if registry["schemaVersion"] != "weave.registry/v1" or release["version"] != version:
         raise ValueError("Registry or release version metadata is inconsistent")
     metadata = {
         "schemaVersion": "weave.internal-candidate/v1",
@@ -75,7 +77,7 @@ def main():
         "capabilities": len(registry["capabilities"]),
         "industryPacks": len(list((root / "industry-packs").glob("*/pack.json"))),
         "toolchain": {"node": ">=20.19.0", "python": "3 required for workflow runners"},
-        "releaseManifestSha256": digest(root / "releases/v0.1.0/manifest.json"),
+        "releaseManifestSha256": digest(release_path),
         "files": [{"path": path.relative_to(root).as_posix(), "sha256": digest(path)} for path in files],
     }
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -66,7 +66,7 @@ def validate_metadata(metadata):
 
 
 def validate_release(archive, metadata):
-    release_bytes = archive.read("releases/v0.1.0/manifest.json")
+    release_bytes = archive.read(f"releases/v{metadata['version']}/manifest.json")
     release = json.loads(release_bytes)
     if release.get("schemaVersion") != "weave.release/v1" or release.get("version") != metadata["version"]:
         raise ValueError("Candidate version does not match the packaged release manifest")
