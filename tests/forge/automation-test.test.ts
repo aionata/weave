@@ -994,7 +994,7 @@ test("production CLI writes complete and failed Chromium reports without partial
     const syntheticBaseUrl = `http://127.0.0.1:${address.port}`;
     const cli = join(root, "forge/workflows/automation-test/scripts/run-workflow.mjs");
 
-    async function run(name: string, expectedText: string, secondCase = false) {
+    async function run(name: string, expectedText: string, secondCase = false, automaticBrowser = false) {
         const output = join(work, name);
         const scopePath = join(work, `${name}-scope.json`);
         const cases = [{ id: "home", description: "Verify the home case", path: "/", steps: [
@@ -1003,8 +1003,10 @@ test("production CLI writes complete and failed Chromium reports without partial
         ] }];
         if (secondCase) cases.push({ id: "second", description: "Verify the second case", path: "/", steps: [{ action: "expectVisible", selector: "h1" }] });
         writeFileSync(scopePath, JSON.stringify({ schemaVersion: "weave.automation-test.scope/v1", project: "synthetic", baseUrl: syntheticBaseUrl, output: { approved: true, overwrite: false }, evidence: { screenshot: true, domSnapshot: true }, cases }));
+        const environment = { ...process.env, CHROMIUM_PATH: testChromiumPath() };
+        if (automaticBrowser) delete environment.CHROMIUM_PATH;
         const child = spawn(process.execPath, [cli, "--scope", scopePath, "--out", output, "--runtime-root", root, "--headless"], {
-            env: { ...process.env, CHROMIUM_PATH: testChromiumPath() },
+            env: environment,
             stdio: ["pipe", "pipe", "pipe"],
         });
         let stdout = "";
@@ -1059,6 +1061,14 @@ test("production CLI writes complete and failed Chromium reports without partial
     assert.ok(existsSync(join(complete.output, "test-report.json")));
     assert.match(readFileSync(join(complete.output, "TEST_REPORT.md"), "utf8"), /evidence\/home\/screenshot\.png/);
     assertBrowserCleanup(complete.output);
+
+    if (process.platform === "darwin") {
+        const detected = await run("auto-detected", "Synthetic Home", false, true);
+        assert.equal(detected.result.status, 0, detected.result.stderr);
+        const detectedValidation = JSON.parse(readFileSync(join(detected.output, "validation.json"), "utf8"));
+        assert.equal(detectedValidation.status, "AUTOMATION_TEST_COMPLETE_NOT_PRODUCTION_CERTIFIED");
+        assertBrowserCleanup(detected.output);
+    }
 
     const failed = await run("failed", "Missing Text");
     assert.notEqual(failed.result.status, 0);
