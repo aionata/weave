@@ -85,6 +85,7 @@ async function main() {
         validateOutput(output);
         const runtime = resolveRuntime(resolve(options.runtimeRoot));
         const browser = { ...resolveChromium(process.env.CHROMIUM_PATH), headless: options.headless };
+        process.env.CHROMIUM_PATH = browser.executablePath;
         const projectRoot = options.projectRoot ? resolve(options.projectRoot) : null;
         const detected = projectRoot ? detectSuite(projectRoot) : { mode: "generated", configPath: null };
         mkdirSync(output, { recursive: true });
