@@ -25,7 +25,7 @@ Build prerequisites are Node.js 20.19.0 or newer, npm, Python 3, and the declare
 ```sh
 npm --prefix packages/validator ci --ignore-scripts
 npm --prefix packages/validator test
-python3 scripts/release/package-candidate.py --root /path/to/weave --out /tmp/weave-0.1.0.zip
+python3 scripts/release/package-candidate.py --root /path/to/weave --out /tmp/weave-0.1.1.zip
 ```
 
 The packager first confirms that the requested package and checksum do not exist, then removes the packaged `dist/packages` and `dist/adapters` runtime trees and runs `npm --prefix packages/validator run build` using the installed lockfile dependencies. Cleaning those generated trees before compilation prevents deleted or renamed TypeScript sources from leaving orphaned JavaScript in the candidate. A failed strict build stops packaging before archive creation. Runtime files are read only after that build, preventing edited TypeScript from being packaged with stale compiled JavaScript; timestamps are not used as a freshness proxy.
@@ -35,7 +35,7 @@ The package contains canonical capabilities, integration implementations, requir
 Verify the package and optionally extract it into an empty consumer directory:
 
 ```sh
-python3 scripts/release/verify-candidate.py /tmp/weave-0.1.0.zip --extract /tmp/weave-consumer
+python3 scripts/release/verify-candidate.py /tmp/weave-0.1.1.zip --extract /tmp/weave-consumer
 npm --prefix /tmp/weave-consumer/packages/validator ci --ignore-scripts
 node /tmp/weave-consumer/packages/validator/dist/packages/cli/src/cli.js validate
 ```
@@ -48,9 +48,9 @@ The SHA-256 sidecar detects content changes; it is not a signature, proof of ori
 
 ## Gate A preparation
 
-Use the [source-freeze and evidence-binding procedure](../releases/v0.1.0/gate-a/source-freeze.md) before controlled internal distribution. The repository currently has no HEAD or configured remote, so immutable source identity remains a human-authorized prerequisite.
+Use the [source-freeze and evidence-binding procedure](../releases/v0.1.0/gate-a/source-freeze.md) as the historical baseline and follow the current [public operations procedure](release/public-operations.md) for v0.1.1. The public repository has a reviewed HEAD and configured remote, but an immutable release identity still requires an explicitly reviewed clean commit, source snapshot, two clean builds, and external evidence binding. Current HEAD alone is not release approval.
 
-The packaged release manifest is static and points to `releases/v0.1.0/evidence/gate-a-current.json`. Actual execution runs, exact Node.js/npm/Python/TypeScript versions, source identity, and candidate SHA-256 are recorded there after execution. Keeping the candidate hash outside the archive avoids self-reference. The release notes consume that record; no test total is inferred when it is absent. Historical evidence remains separate.
+The packaged release manifest is static and points to `releases/v<version>/evidence/gate-a-current.json` for its declared version. Actual execution runs, exact Node.js/npm/Python/TypeScript versions, source identity, and candidate SHA-256 are recorded in the external qualification record after execution. Keeping the candidate hash outside the archive avoids self-reference. The release notes consume the current record when available; no test total is inferred when it is absent. Historical evidence remains separate.
 
 These steps create an internally reviewable candidate only. They do not authorize public release, external contributors, publisher accounts, or a marketplace. WEAVE remains centrally governed by Aionata Labs. Linux and Windows remain unqualified, and Claude Code, Codex, and Kimi Code compatibility remains limited to actual recorded evidence rather than packaging output.
 

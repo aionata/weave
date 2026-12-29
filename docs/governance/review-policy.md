@@ -6,7 +6,7 @@ WEAVE review protects correctness, reusable design, user safety, confidentiality
 
 A contribution cannot become an official registry entry or Verified capability without the evidence and approvals required by this policy.
 
-No `CODEOWNERS` file currently exists. Internal Gate A role assignments are recorded as pending in [the governance model](../../releases/v0.1.0/gate-a/governance.md); ownership must not be inferred from repository access or session authorship. Community submissions and external contributions remain closed.
+No `CODEOWNERS` file currently exists. Public security and support coordination is assigned to the WEAVE maintainer (`NasigariJitesh`) in the v0.1.1 public operations procedure; this assignment does not grant release approval by itself. Historical internal Gate A roles remain in [the governance model](../../releases/v0.1.0/gate-a/governance.md). External contributions remain closed unless separately authorized.
 
 ## Required contribution evidence
 

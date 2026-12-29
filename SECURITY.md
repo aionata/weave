@@ -21,13 +21,13 @@ Vulnerabilities in coding hosts, MCP servers, external services, or third-party 
 
 Do not open a public issue, merge request, discussion, or catalog entry for a suspected vulnerability.
 
-No verified private vulnerability-reporting destination is currently available. WEAVE does not yet have a public repository with private security advisories enabled.
+GitHub private vulnerability reporting is enabled for `aionata/weave`. Submit confidential reports through [Report a vulnerability](https://github.com/aionata/weave/security/advisories/new). This route keeps the report private while maintainers triage it; do not use public issues for sensitive details.
 
-For the approved limited synthetic pilot, security reports use private security-labelled issues in `aionata/weave`; synthetic issue #2 verified delivery and was closed. The WEAVE maintainer is the assigned security lead. This restricted internal issue route is not GitHub private vulnerability reporting and is unavailable to external reporters. See the [Gate A security and support procedure](releases/v0.1.0/gate-a/security-and-support.md). Additional recipients and any broader rollout require separate access and suitability decisions.
+The **WEAVE maintainer** (`NasigariJitesh`) is the project-owner-assigned public security and support coordinator. Ordinary defects and non-sensitive support requests use [GitHub Issues](https://github.com/aionata/weave/issues).
 
-Do not report suspected vulnerabilities through public issues, merge requests, discussions, catalog entries, or unverified contact channels. Sensitive details should remain private until maintainers establish an authorized destination.
+The reporting facility was enabled and a synthetic maintainer-created advisory was created and closed without real vulnerability content. Independent external reporter submission has not been exercised. If the private form is unavailable, report only the availability problem through the ordinary channel without sensitive details; do not disclose the vulnerability publicly.
 
-Public release is blocked until maintainers create and verify the destination, confirm maintainer access with a harmless delivery test, and publish the exact reporting URL and instructions here and in the repository README.
+Public release remains subject to the scoped approval and distribution gates. The exact reporting URL and instructions must remain available here and in the repository README for every published candidate.
 
 Include, where possible:
 

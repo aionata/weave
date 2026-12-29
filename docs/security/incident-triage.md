@@ -3,7 +3,7 @@
 **Reporting destination:** BLOCKED / UNVERIFIED  
 **Maintainer access test:** NOT EXECUTED
 
-For the planned internal rollout, use the [Gate A security and support procedure](../../releases/v0.1.0/gate-a/security-and-support.md). Its private route, role assignments, and access test remain pending and are not established by this link.
+For public incidents, use the root `SECURITY.md` and [public operations procedure](../release/public-operations.md). GitHub private vulnerability reporting and the WEAVE maintainer coordination role are established; no real public incident has been exercised. The [historical internal Gate A procedure](../../releases/v0.1.0/gate-a/security-and-support.md) remains limited to its recorded internal scope.
 
 ## Intake record
 

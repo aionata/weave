@@ -48,4 +48,4 @@ The visual direction is dark-first navy/charcoal with electric cyan, muted viole
 
 ## Repository operations
 
-The canonical private repository is `aionata/weave`. Repository visibility, security channels, publisher permissions, and distribution settings require explicit organizational authorization. No public repository or marketplace is implied.
+The canonical source repository is the public `aionata/weave` GitHub repository. Public visibility does not grant registry, tagging, release, marketplace, or distribution authority; those controls remain centralized and require explicit organizational approval. Security channels and publisher permissions must match the approved public operations procedure. No public marketplace is implied.

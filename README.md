@@ -15,7 +15,7 @@ WEAVE is an open engineering ecosystem and Engineering Capability Platform for c
 - **WEAVE Enterprise:** enterprise discovery, governance, industry packs, evaluation, integrations, and production-transition planning.
 - **Industry packs:** domain context and synthetic evaluation data, not duplicated implementation skills or compliance certifications.
 
-The generated registry contains 73 canonical capabilities and six industry packs. All are Draft. Canonical compatibility remains Untested overall. Current host evidence is limited to `weave.design.find-usage` 1.0.0 on Kimi Code 2.10.0 and macOS 26.5.2 arm64 in the synthetic billing pilot; all broader host scopes remain unverified.
+The generated registry contains 75 canonical capabilities and six industry packs. All are Draft. Canonical compatibility remains Untested overall. The v0.1.1 qualification scope is limited to `weave.industry.ontology-generator`, `weave.quality.automation-test`, and `weave.design.find-usage` on Kimi Code/macOS using synthetic scenarios; exact candidate evidence and all broader host scopes remain separate.
 
 Initial host targets are Claude Code, Codex, and Kimi Code. Targeting or generating a host package does not imply compatibility or support beyond recorded execution evidence.
 
@@ -27,7 +27,7 @@ Initial host targets are Claude Code, Codex, and Kimi Code. Targeting or generat
 - Python 3 for workflow runners.
 - Individual capabilities may declare additional host, CLI, or integration requirements.
 
-Use an authorized source checkout. The current qualification evidence is limited to the synthetic Kimi Code/macOS pilot; do not infer support for other hosts or operating systems.
+Use the public source checkout or a separately authorized candidate. The v0.1.1 support target is limited to the three declared capabilities on Kimi Code/macOS; do not infer support for other capabilities, hosts, or operating systems.
 
 ### 2. Install dependencies and validate source
 
@@ -44,8 +44,8 @@ The strict build writes generated files under `packages/validator/dist/`. Instal
 ### 3. Build and verify a local candidate
 
 ```sh
-python3 scripts/release/package-candidate.py --root "$PWD" --out /tmp/weave-0.1.0.zip
-python3 scripts/release/verify-candidate.py /tmp/weave-0.1.0.zip --extract /tmp/weave-consumer
+python3 scripts/release/package-candidate.py --root "$PWD" --out /tmp/weave-0.1.1.zip
+python3 scripts/release/verify-candidate.py /tmp/weave-0.1.1.zip --extract /tmp/weave-consumer
 npm --prefix /tmp/weave-consumer/packages/validator ci --ignore-scripts
 node /tmp/weave-consumer/packages/validator/dist/packages/cli/src/cli.js validate
 ```
@@ -96,6 +96,6 @@ The [Gate A preparation package](releases/v0.1.0/gate-a/README.md) contains cros
 
 ## Contribute and release
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), the [contribution review checklist](docs/governance/review-checklist.md), and the [release process](docs/release-process.md). Ownership and MIT licensing are approved. Independent reviews, complete support-scope decisions, a private security-reporting destination, and a frozen commit remain public-release gates. The [v0.1 readiness assessment](releases/v0.1.0/readiness.md) currently recommends **NO-GO for public release**, while allowing maintainer-controlled local evaluation.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), the [contribution review checklist](docs/governance/review-checklist.md), and the [release process](docs/release-process.md). Ownership and MIT licensing are approved. [GitHub private vulnerability reporting](https://github.com/aionata/weave/security/advisories/new) is configured for confidential reports. Independent release review, final source/candidate binding, operational signoff, explicit human release approval, and separate distribution authorization remain public-release gates. The [v0.1.1 readiness assessment](releases/v0.1.1/readiness.md) remains **NO-GO**, and the [public operations procedure](docs/release/public-operations.md) does not authorize publication or distribution.
 
 See [product identity](docs/architecture/product-identity.md) for the WEAVE first-version naming convention, ownership boundaries, compatibility policy, and visual direction.
