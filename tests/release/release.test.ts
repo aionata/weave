@@ -10,7 +10,7 @@ const root = resolve(import.meta.dirname, "../../../../..");
 const read = (path: string): string => readFileSync(resolve(root, path), "utf8");
 
 test("onboarding documentation is complete and local Markdown links resolve", () => {
-    const documents = ["README.md", "docs/getting-started/quickstart.md", "docs/concepts/capabilities.md", "docs/concepts/plugins.md", "docs/concepts/workflows.md", "docs/concepts/industry-packs.md", "docs/plugin-development/README.md", "docs/skill-development/README.md", "docs/workflow-development/README.md", "docs/compatibility/matrix.md", "docs/release-process.md", "docs/governance/maintainer-guide.md", "docs/governance/review-checklist.md", "releases/v0.1.0/gate-a/README.md", "releases/v0.1.0/gate-a/governance.md", "releases/v0.1.0/gate-a/source-freeze.md", "releases/v0.1.0/gate-a/onboarding.md", "releases/v0.1.0/gate-a/security-and-support.md", "releases/v0.1.0/gate-a/distribution.md", "releases/v0.1.0/gate-a/support-scope.md", "releases/v0.1.0/gate-a/approval-record.md"];
+    const documents = ["README.md", "docs/getting-started/quickstart.md", "docs/concepts/capabilities.md", "docs/concepts/plugins.md", "docs/concepts/workflows.md", "docs/concepts/industry-packs.md", "docs/plugin-development/README.md", "docs/skill-development/README.md", "docs/workflow-development/README.md", "docs/compatibility/matrix.md", "docs/release-process.md", "docs/release/public-operations.md", "docs/governance/maintainer-guide.md", "docs/governance/review-checklist.md", "releases/v0.1.0/gate-a/README.md", "releases/v0.1.0/gate-a/governance.md", "releases/v0.1.0/gate-a/source-freeze.md", "releases/v0.1.0/gate-a/onboarding.md", "releases/v0.1.0/gate-a/security-and-support.md", "releases/v0.1.0/gate-a/distribution.md", "releases/v0.1.0/gate-a/support-scope.md", "releases/v0.1.0/gate-a/approval-record.md"];
     for (const path of documents) assert.ok(read(path).length > 200, path);
     for (const path of documents) {
         for (const match of read(path).matchAll(/\[[^]]+\]\(([^)]+)\)/g)) {
@@ -97,7 +97,10 @@ test("v0.1 candidate is reproducible, visibly untested, and no-go for public rel
     assert.equal(phase8.tasks.find((item: { id: string }) => item.id === "8.1.3").status, "COMPLETED_MIT_AND_NOTICES");
     assert.equal(phase8.tasks.find((item: { id: string }) => item.id === "8.1.4").status, "COMPLETED_APPROVED_PUBLIC_ASSET_SET");
     const publicAssets = JSON.parse(read("docs/release/ownership/public-asset-set.json"));
-    assert.equal(publicAssets.includedAssets.length, 673);
+    assert.equal(publicAssets.releaseVersion, "0.1.1");
+    assert.equal(publicAssets.includedAssets.length, 699);
+    assert.ok(publicAssets.includedAssets.includes("enterprise/skills/discovery/ontology-generator/scripts/run-workflow.mjs"));
+    assert.ok(publicAssets.includedAssets.includes("forge/workflows/automation-test/scripts/run-workflow.mjs"));
     assert.ok(read("releases/v0.1.0/go-no-go-assessment.md").includes("673 approved first-party files"));
     const closure = JSON.parse(read("releases/v0.1.0/track-a-closure-checklist.json"));
     assert.equal(closure.checklist.find((item: { id: string }) => item.id === "security-reporting").status, "BLOCKED_NO_REPORTING_REPOSITORY");
