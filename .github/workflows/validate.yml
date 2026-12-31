@@ -28,6 +28,5 @@ jobs:
       - run: node packages/validator/dist/packages/registry/src/cli.js
       - run: git diff --exit-code -- registry.json catalogs
       - run: python3 scripts/release/validate-generated.py
-      - run: python3 industry-packs/scripts/validate-packs.py
       - run: python3 scripts/security/scan-secrets.py
       - run: python3 scripts/release/check-licenses.py

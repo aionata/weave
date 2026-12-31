@@ -13,7 +13,7 @@ Core owns shared engineering capabilities. Forge and Enterprise consume these ca
 
 ## Current first-party scope
 
-The initial 24 Core skills and three integrations are WEAVE-original with owner-cleared provenance. All are Draft and Untested. No host compatibility is claimed.
+The initial 24 Core skills and three integrations are WEAVE-original with owner-cleared provenance. All are Verified on Claude Code and Kimi Code on macOS only; see the [compatibility matrix](../docs/compatibility/matrix.md).
 
 ## Validate and regenerate
 

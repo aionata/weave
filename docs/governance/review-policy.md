@@ -6,7 +6,7 @@ WEAVE review protects correctness, reusable design, user safety, confidentiality
 
 A contribution cannot become an official registry entry or Verified capability without the evidence and approvals required by this policy.
 
-No `CODEOWNERS` file currently exists. Public security and support coordination is assigned to the WEAVE maintainer (`NasigariJitesh`) in the v0.1.1 public operations procedure; this assignment does not grant release approval by itself. Historical internal Gate A roles remain in [the governance model](../../releases/v0.1.0/gate-a/governance.md). External contributions remain closed unless separately authorized.
+No `CODEOWNERS` file currently exists. Public security and support coordination is assigned to the WEAVE maintainer (`NasigariJitesh`) in the v1.0.0 public operations procedure; this assignment does not grant release approval by itself. External contributions remain closed unless separately authorized.
 
 ## Required contribution evidence
 
@@ -79,14 +79,6 @@ Reviewers confirm:
 - Native locking, installation, interactive host behavior, and upgrades have platform evidence.
 - Generated outputs are never edited directly.
 - State migration and recovery are tested independently of structural generation.
-
-### Industry packs
-
-- Content is domain knowledge, synthetic scenarios, and evaluation data only.
-- No implementation skill is duplicated.
-- Regulatory content identifies jurisdiction and human-review requirements.
-- Synthetic data and simulated outcomes are labelled.
-- No certification, legal advice, customer claim, or performance claim is invented.
 
 ### Host adapters
 

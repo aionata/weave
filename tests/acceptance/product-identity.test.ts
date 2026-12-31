@@ -19,8 +19,6 @@ test("canonical capabilities, schemas, packages, and CLI use WEAVE identity", ()
         assert.match(manifest.schemaVersion, /^weave\./);
         assert.match(manifest.id, /^weave\./);
     }
-    const packs = JSON.parse(readFileSync(resolve(root, "catalogs/industry-packs.json"), "utf8"));
-    assert.ok(packs.packs.every((pack: { id: string }) => pack.id.startsWith("weave.industry.")));
     assert.equal(JSON.parse(readFileSync(resolve(root, "packages/validator/package.json"), "utf8")).name, "weave-validator");
     const cli = JSON.parse(readFileSync(resolve(root, "packages/cli/package.json"), "utf8"));
     assert.equal(cli.name, "weave-cli");

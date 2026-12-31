@@ -8,7 +8,7 @@ import { validateCapabilities } from "../../packages/validator/src/validate.js";
 
 const root = resolve(import.meta.dirname, "../../../../..");
 const runner = resolve(root, "forge/workflows/product-idea-to-mvp/scripts/run-workflow.py");
-const idea = resolve(root, "examples/forge/product-idea-to-mvp/idea.md");
+const idea = resolve(root, "tests/fixtures/workflow-inputs/product-idea.md");
 const expectedFiles = ["01-problem-validation.md", "02-user-research.md", "03-prd.md", "04-mvp-scope.md", "05-architecture.md", "06-delivery-plan.md", "07-release-plan.md", "08-analytics-plan.md", "09-approval.md", "validation.json"];
 
 function run(args: string[]): SpawnSyncReturns<string> {

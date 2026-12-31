@@ -4,7 +4,7 @@
 
 - Purpose, intended user, non-goals, and changed files are clear.
 - One canonical implementation has a stable ID and appropriate edition.
-- Core is reused by ID/version; industry packs contain no implementation copies.
+- Core is reused by ID/version; shared implementation copies are not introduced.
 - Host-specific behavior is confined to adapters and sequential fallbacks exist.
 
 ## Dependencies and evidence

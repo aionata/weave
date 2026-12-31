@@ -418,7 +418,7 @@
   "flagshipWorkflows": [
     {
       "id": "client-brief-to-production-delivery",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "brief analysis",
         "clarification",
@@ -431,13 +431,11 @@
         "review and QA",
         "deployment planning",
         "documentation and client handover"
-      ],
-      "sampleProject": "examples/forge/client-brief-to-production-delivery",
-      "validation": "examples/forge/client-brief-to-production-delivery/validation.json"
+      ]
     },
     {
       "id": "product-idea-to-mvp",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "idea and problem validation",
         "user research",
@@ -448,13 +446,11 @@
         "testing",
         "release",
         "analytics"
-      ],
-      "sampleProject": "examples/forge/product-idea-to-mvp",
-      "validation": "examples/forge/product-idea-to-mvp/validation.json"
+      ]
     },
     {
       "id": "ai-feature-development",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "feasibility and pattern selection",
         "solution architecture",
@@ -462,70 +458,68 @@
         "evaluation",
         "cost and latency review",
         "release"
-      ],
-      "sampleProject": "examples/forge/ai-feature-development",
-      "validation": "examples/forge/ai-feature-development/validation.json"
+      ]
     }
   ],
   "implementedCapabilities": [
     {
       "id": "weave.discovery.client-brief-analysis",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/consulting/client-brief-analysis"
     },
     {
       "id": "weave.discovery.scope-estimation",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/consulting/scope-estimation"
     },
     {
       "id": "weave.delivery.delivery-planning",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/consulting/delivery-planning"
     },
     {
       "id": "weave.delivery.client-handover",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/consulting/client-handover"
     },
     {
       "id": "weave.discovery.problem-validation",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/product/problem-validation"
     },
     {
       "id": "weave.requirements.product-requirements",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/product/product-requirements"
     },
     {
       "id": "weave.product.mvp-architecture",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/product/mvp-architecture"
     },
     {
       "id": "weave.product.release-analytics",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/product/release-analytics"
     },
     {
       "id": "weave.fullstack.application-architecture",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/fullstack/application-architecture"
     },
     {
       "id": "weave.fullstack.backend-reliability",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/fullstack/backend-reliability"
     },
     {
       "id": "weave.ai.llm-integration",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/ai-application-engineering/llm-integration"
     },
     {
       "id": "weave.ai.rag-evaluation",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "forge/skills/ai-application-engineering/rag-evaluation"
     }
   ],
@@ -533,13 +527,5 @@
     "testsPassed": 52,
     "productionDelivered": false,
     "deploymentExecuted": false
-  },
-  "flagshipDemo": {
-    "id": "queueless",
-    "status": "EXECUTED_DEMO_NOT_PRODUCTION_DELIVERED",
-    "path": "examples/forge/queueless",
-    "execution": "examples/forge/queueless/execution.json",
-    "checksPassed": 10,
-    "capabilitiesInvoked": 13
   }
 }

@@ -6,7 +6,7 @@
 
 ## Baseline
 
-Core contains **24 migrated and refined skills plus three integrations**. All capabilities are `MIGRATED_REFINED_DRAFT` and all host compatibility states are `Untested`.
+Core contains **24 migrated and refined skills plus three integrations**. All capabilities are `Verified` on Claude Code and Kimi Code on macOS only; Codex remains `Untested` (see the [compatibility matrix](../compatibility/matrix.md)).
 
 The registry is generated from canonical manifests by `core/scripts/build-registry.mjs` and preserves dependency versions, requirements, operations, credential names, and fallbacks.
 

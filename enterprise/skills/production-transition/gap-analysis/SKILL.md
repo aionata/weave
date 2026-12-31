@@ -54,4 +54,4 @@ Use synthetic or approved data. Never invent certifications, capabilities, refer
 
 ## Validation
 
-Use `tests/scenarios.json` and workflow tests. Compatibility remains Untested until host execution is recorded.
+Use `tests/scenarios.json` and workflow tests. Record host execution before changing any compatibility claim.

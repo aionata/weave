@@ -2,7 +2,7 @@
 
 WEAVE is a curated Aionata Labs engineering toolkit intended for approved internal reuse of original and authorized assets. External contributions and community submissions are currently closed. Internal capability proposals must satisfy the project's correctness, security, confidentiality, ownership, and compatibility requirements and do not receive automatic registry or publishing rights.
 
-Use the [Gate A internal participation and proposal procedure](releases/v0.1.0/gate-a/onboarding.md). The [decision-rights model](releases/v0.1.0/gate-a/governance.md) keeps product governance, capability authorship, and publication separate.
+Use the [contribution review policy](docs/governance/review-policy.md) and [maintainer guide](docs/governance/maintainer-guide.md). Product governance, capability authorship, and publication remain separate decisions.
 
 Read these policies before contributing:
 
@@ -35,7 +35,6 @@ WEAVE does not ship the source repository's legacy standalone installers, instru
 
 - One capability has one authoritative source and stable ID.
 - Core owns shared implementations; Forge and Enterprise do not duplicate Core or depend on each other.
-- Industry packs contain knowledge and evaluation assets, not copied implementation skills.
 - Do not edit generated outputs directly. Change the declared source or generator and regenerate.
 - Do not create independent per-host copies of canonical skills.
 - Declare required and optional dependencies, credentials, runtime tools, host features, and fallbacks.
@@ -58,12 +57,11 @@ Additionally:
 - **Workflows:** ordered stages, gates, outputs, failure handling, and deterministic recovery.
 - **Integrations:** operations, authentication, permissions, data sensitivity, and external-write approval.
 - **Runtimes:** upstream/source owners, generated outputs, state format, replay/generation, native-platform evidence, and recovery tests.
-- **Industry packs:** domain sources, synthetic-data labels, evaluation assets, and jurisdiction-specific review gates.
 - **Adapters:** recorded host version, feature detection, generation tests, install/update/remove behavior, and compatibility evidence.
 
 ## Contributor ownership and redistribution declaration
 
-Every skill, plugin, agent, workflow, industry pack, integration, adapter, documentation, test, or generated-source contribution must include this declaration in its review evidence:
+Every skill, plugin, agent, workflow, integration, adapter, documentation, test, or generated-source contribution must include this declaration in its review evidence:
 
 > I confirm that I have the right to submit this material and authorize its redistribution under WEAVE's approved project terms. I have disclosed copied or adapted sources, substantial AI-assisted derivation, employer/customer or work-for-hire implications, third-party licenses and notices, and any confidentiality constraints. I understand that commit signoff does not cure missing ownership or redistribution permission.
 

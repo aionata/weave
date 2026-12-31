@@ -5,7 +5,7 @@
 
 ## Capability definition
 
-A capability is a versioned, independently identifiable unit that provides an engineering behavior, composition, integration, runtime, or knowledge pack. Every capability has one authoritative manifest and one owning edition.
+A capability is a versioned, independently identifiable unit that provides an engineering behavior, composition, integration, or runtime. Every capability has one authoritative manifest and one owning edition.
 
 The canonical model covers these kinds:
 
@@ -16,7 +16,6 @@ The canonical model covers these kinds:
 | `workflow` | Ordered composition of capabilities with gates, failure handling, recovery, and outputs |
 | `integration` | External provider capability, operations, authentication, permissions, and failure modes |
 | `runtime` | Stateful engine or generator with durable state, native dependencies, and lifecycle behavior |
-| `industry-pack` | Domain knowledge, synthetic scenarios, and evaluation assets without implementation duplication |
 | `bundle` | Installable collection of capabilities for an edition, plugin, or curated profile |
 
 A bundle composes capabilities; it does not create another copy of them.
@@ -69,7 +68,7 @@ A capability that cannot declare its required behavior remains `Draft` or `Untes
 - **Integrations:** external operations and permissions needed by a capability.
 - **Runtime prerequisites:** Node, Python, Git, CLIs, browsers, native modules, or target-project tools.
 - **Host features:** skills, agents, hooks, MCP, permissions, workflow orchestration, and context mechanisms.
-- **Knowledge dependencies:** industry-pack or reference inputs that do not execute implementation logic.
+- **Knowledge dependencies:** reference inputs that do not execute implementation logic.
 
 ### Resolution
 
@@ -90,7 +89,6 @@ An optional integration is not silently treated as successful. A scan, test, API
 - Core may depend only on Core-owned capabilities and declared external prerequisites.
 - Forge and Enterprise may depend on Core.
 - Forge and Enterprise may not depend on each other's implementations.
-- Industry packs contain knowledge references and evaluation links, not implementation copies.
 - Runtime packages declare their composed Core capabilities and remain optional.
 - Cycles across any capability kinds are invalid; shared lower-level ownership must be introduced instead.
 

@@ -125,6 +125,6 @@ WEAVE is self-contained and does not distribute or depend on an external organiz
 
 ## Extension model
 
-New hosts implement the adapter contract without changing canonical skills. New capabilities and industry packs enter through curated contribution review with ownership, dependencies, examples, tests, and compatibility evidence.
+New hosts implement the adapter contract without changing canonical skills. New capabilities enter through curated contribution review with ownership, dependencies, examples, tests, and compatibility evidence.
 
 Third-party/community packages use publisher namespaces and independent versions. Maintainers can promote a package only after its provenance, quality, safety, and compatibility requirements are met. Registry inclusion never automatically upgrades a contribution to Verified.

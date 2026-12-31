@@ -7,7 +7,7 @@
   "edition": "CORE",
   "summary": "Your objective is to enforce strict code quality standards on **all new or modified code** within the current branch compared to the base branch (typically `main` or `master`). You must ensure that changes are clean, idiomatic, and covered ",
   "description": "Enforce strict code quality standards on all new or modified code within the current branch compared to the base branch",
-  "maturity": "Draft",
+  "maturity": "Verified",
   "maintainers": [
     "WEAVE Core maintainers"
   ],
@@ -115,10 +115,43 @@
   "compatibility": [
     {
       "host": "claude-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.1.308"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:30:45.407Z",
+          "scenarios": [
+            "changed-region-quality-pass"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:26:48.461Z",
+          "scenarios": [
+            "quality-failure-visible"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     },
     {
       "host": "codex",
@@ -129,10 +162,45 @@
     },
     {
       "host": "kimi-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.10.0"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:22:39.536Z",
+          "scenarios": [
+            "changed-region-quality-pass"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: quality-failure-visible. Marked Verified under a maintainer waiver."
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:23:00.594Z",
+          "scenarios": [
+            "changed-region-quality-pass"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: quality-failure-visible. Marked Verified under a maintainer waiver."
+          ]
+        }
+      ]
     }
   ],
   "provenance": {

@@ -1,3 +1,3 @@
 # Synthetic rfp-to-technical-proposal
 
-See `examples/enterprise/rfp-to-technical-proposal/`. This is not customer or production evidence.
+Input: `tests/fixtures/workflow-inputs/rfp.json`. This is not customer or production evidence.

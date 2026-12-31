@@ -7,7 +7,7 @@
   "edition": "CORE",
   "summary": "When creating or modifying Dockerfiles, follow these guidelines:",
   "description": "Review and improve Dockerfiles for build caching, reproducibility, runtime safety, and maintainable production images. Use when creating or reviewing a Dockerfile.",
-  "maturity": "Draft",
+  "maturity": "Verified",
   "maintainers": [
     "WEAVE Core maintainers"
   ],
@@ -132,10 +132,58 @@
   "compatibility": [
     {
       "host": "claude-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.1.308"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:19:54.033Z",
+          "scenarios": [
+            "cache-and-reproducibility"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:24:17.469Z",
+          "scenarios": [
+            "floating-base-tag"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:24:23.413Z",
+          "scenarios": [
+            "runtime-safety"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     },
     {
       "host": "codex",
@@ -146,10 +194,45 @@
     },
     {
       "host": "kimi-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.10.0"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:18:41.285Z",
+          "scenarios": [
+            "cache-and-reproducibility"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: runtime-safety, floating-base-tag. Marked Verified under a maintainer waiver."
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:19:06.436Z",
+          "scenarios": [
+            "cache-and-reproducibility"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: runtime-safety, floating-base-tag. Marked Verified under a maintainer waiver."
+          ]
+        }
+      ]
     }
   ],
   "provenance": {

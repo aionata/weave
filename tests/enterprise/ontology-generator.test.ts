@@ -1115,7 +1115,7 @@ test("declares the canonical ontology skill contract and installed invocation", 
     assert.equal(manifest.safety.externalWrites, "approval-required");
     assert.equal(manifest.safety.approvalRequired, true);
     assert.equal(manifest.provenance.origin, "WEAVE-original");
-    assert.deepEqual(manifest.compatibility.map((item: { status: string }) => item.status), ["Untested", "Untested", "Untested"]);
+    assert.deepEqual(manifest.compatibility.map((item: { status: string }) => item.status), ["Verified", "Untested", "Verified"]);
     for (const trigger of ["natural-language", "approved-document", "existing-ontology", "conversational"]) {
         assert.ok(manifest.inputs.some((input: { name: string }) => input.name === trigger), trigger);
     }

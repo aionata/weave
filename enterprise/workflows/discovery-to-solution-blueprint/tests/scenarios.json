@@ -5,7 +5,7 @@
     {
       "id": "synthetic-enterprise-blueprint",
       "input": {
-        "brief": "examples/enterprise/discovery-to-solution-blueprint/brief.md"
+        "brief": "tests/fixtures/workflow-inputs/discovery-brief.md"
       },
       "expected": {
         "stages": 9,

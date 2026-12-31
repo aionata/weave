@@ -19,7 +19,6 @@ WEAVE is the first product version and has no predecessor, legacy namespace, or 
 | CLI package | `weave-cli`, private |
 | CLI executable | `weave` |
 | Capability IDs | `weave.<area>.<name>` |
-| Industry pack IDs | `weave.industry.<pack>` |
 | Schema versions | `weave.<kind>/v1` |
 | Schema URIs | `urn:weave:schema:<kind>:v1` |
 | Provenance origin | `WEAVE-original` |
@@ -34,7 +33,7 @@ WEAVE is the first product version and has no predecessor, legacy namespace, or 
 
 - **WEAVE Core:** reusable skills, standards, integration contracts, and shared implementation capabilities.
 - **WEAVE Forge:** product, consulting, authoring, validation, packaging, and delivery workflows.
-- **WEAVE Enterprise:** discovery, governance, industry packs, evaluation, integrations, and production-transition capabilities. No deployment support is inferred.
+- **WEAVE Enterprise:** discovery, governance, evaluation, integrations, and production-transition capabilities. No deployment support is inferred.
 
 ## Ownership and compatibility
 

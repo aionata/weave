@@ -2,9 +2,9 @@
 
 ## Verification and maturity
 
-- Retained Core capabilities are Draft, not Verified.
-- Claude Code, Codex, and Kimi Code compatibility remains Untested.
-- The suite validates manifests, dependencies, registry generation, installation safety, and representative local behavior. It does not prove installed-host discovery or execution.
+- Core capabilities are Verified only on Claude Code 2.1.308 and Kimi Code 2.10.0 on macOS arm64 with synthetic scenarios.
+- Codex compatibility remains Untested.
+- The suite validates manifests, dependencies, registry generation, installation safety, and representative local behavior. It does not by itself prove installed-host discovery or execution.
 - Not every declarative scenario has a dedicated executable runner.
 - No live MCP, GitHub, GitLab, Snyk, browser, deployment, or external-provider result is claimed.
 
@@ -29,4 +29,4 @@
 - Compatibility evidence must be recorded per capability, adapter, host, and host version.
 - Ownership and MIT licensing are approved through the recorded maintainer declaration; independent legal review is not claimed.
 - WEAVE is self-contained and has no external source-repository dependency.
-- Public release remains subject to the current Track A checklist, frozen commit, evidence review, and maintainer approval.
+- Public release remains subject to a frozen commit, evidence review, and maintainer approval.

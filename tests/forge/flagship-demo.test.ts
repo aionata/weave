@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 
 const root = resolve(import.meta.dirname, "../../../../..");
-const demo = resolve(root, "examples/forge/queueless");
+const demo = resolve(root, "tests/fixtures/queueless");
 const runner = resolve(demo, "scripts/run-demo.py");
 
 test("executes the QueueLess demo with implementation, security, deployment, and handover evidence", (t: TestContext) => {

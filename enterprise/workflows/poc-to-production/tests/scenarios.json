@@ -5,7 +5,7 @@
     {
       "id": "synthetic",
       "input": {
-        "poc": "examples/enterprise/poc-to-production/poc.json"
+        "poc": "tests/fixtures/workflow-inputs/poc.json"
       },
       "expected": {
         "status": "TRANSITION_PLAN_COMPLETE_AWAITING_APPROVAL",

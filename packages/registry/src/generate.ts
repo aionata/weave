@@ -62,7 +62,7 @@ function entry(capability: Manifest): Record<string, unknown> {
     };
 }
 
-export function generateCatalogues(root: string, output: string, input?: string): { capabilities: number; packs: number; duplicateIds: number } {
+export function generateCatalogues(root: string, output: string, input?: string): { capabilities: number; duplicateIds: number } {
     let capabilities: Manifest[];
     if (input) {
         capabilities = JSON.parse(readFileSync(input, "utf8")).capabilities;
@@ -85,12 +85,5 @@ export function generateCatalogues(root: string, output: string, input?: string)
     };
     writeCatalog("all", entries);
     for (const edition of ["core", "forge", "enterprise"]) writeCatalog(edition, entries.filter(item => item.edition === edition.toUpperCase()));
-    const packsRoot = resolve(root, "industry-packs");
-    const packs = existsSync(packsRoot) ? readdirSync(packsRoot, { withFileTypes: true }).filter(item => item.isDirectory() && item.name !== "scripts").map(item => {
-        const path = join(packsRoot, item.name, "pack.json");
-        const manifest = JSON.parse(readFileSync(path, "utf8"));
-        return { id: manifest.id, name: manifest.name, version: manifest.version, summary: manifest.summary, path: `industry-packs/${item.name}`, dependencies: manifest.dependencies, compatibility: manifest.compatibility, license: manifest.license, categories: ["Industry pack"], tags: [item.name], maturity: manifest.status };
-    }).sort((left, right) => left.id.localeCompare(right.id)) : [];
-    writeFileSync(join(output, "catalogs", "industry-packs.json"), JSON.stringify({ schemaVersion: "weave.catalog/v1", packs }, null, 2) + "\n");
-    return { capabilities: entries.length, packs: packs.length, duplicateIds: 0 };
+    return { capabilities: entries.length, duplicateIds: 0 };
 }

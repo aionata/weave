@@ -5,7 +5,7 @@
     {
       "id": "hypothetical-startup",
       "input": {
-        "idea": "examples/forge/product-idea-to-mvp/idea.md"
+        "idea": "tests/fixtures/workflow-inputs/product-idea.md"
       },
       "expected": {
         "stages": 10,

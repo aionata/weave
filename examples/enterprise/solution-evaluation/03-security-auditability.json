@@ -1,8 +1,0 @@
-{
-  "authenticationRequired": true,
-  "piiRedacted": true,
-  "auditEvents": true,
-  "humanEscalation": true,
-  "overallStatus": "passed",
-  "productionSecurityCertified": false
-}

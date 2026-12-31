@@ -2,7 +2,7 @@
 
 **Task:** WEAVE Task 5.1 — Enterprise capability catalogue
 **Date:** 2026-12-12
-**Status:** All seven Enterprise workflows implemented as Draft; industry packs are next
+**Status:** All seven Enterprise workflows implemented and Verified (Claude Code and Kimi Code on macOS only)
 
 ## Purpose
 
@@ -10,7 +10,7 @@ WEAVE Enterprise supports Domain Solutions Engineers, Sales Engineers, Solutions
 
 It connects enterprise discovery, solution design, hands-on engineering, evaluation, and production transition while reusing WEAVE Core rather than duplicating implementation skills.
 
-`enterprise/catalog.json` contains 10 capability categories, 49 proposed generic new-build capabilities, and seven flagship workflows. Twenty-four capabilities and seven workflows are implemented as Draft, with 110 passing tests.
+`enterprise/catalog.json` contains 10 capability categories, 49 proposed generic new-build capabilities, and seven flagship workflows. Twenty-four capabilities and seven workflows are implemented and Verified (Claude Code and Kimi Code on macOS only), with 110 passing tests.
 
 ## Edition boundary
 
@@ -26,7 +26,6 @@ Enterprise does not own:
 
 - General Git, TDD, review, or software-design implementations.
 - Forge client/consulting delivery or startup MVP workflows.
-- Industry-pack domain content inside implementation skills.
 - Unverified customer infrastructure, certifications, metrics, or production claims.
 
 ## Solution lifecycle
@@ -86,4 +85,4 @@ New-build capabilities come from Task 1.3 gaps: discovery, architecture, POC eng
 
 ## Current implementation status
 
-All seven Enterprise workflows and 24 implemented skills/integrations are present as Draft capabilities. Six industry packs are also implemented. Current work is release closure only: independent evidence review, explicit host/platform scope, security-reporting setup, frozen-commit regeneration, and final maintainer approval. Generic proposals remain unimplemented and organization-specific operational content stays excluded.
+All seven Enterprise workflows and 24 implemented skills/integrations are present and Verified (Claude Code and Kimi Code on macOS only). Current work is release closure only: independent evidence review, explicit host/platform scope, frozen-commit regeneration, and final maintainer approval. Generic proposals remain unimplemented and organization-specific operational content stays excluded.

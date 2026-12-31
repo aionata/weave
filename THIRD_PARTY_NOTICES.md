@@ -1,6 +1,6 @@
 # Third-party notices
 
-WEAVE v0.1.0 does not bundle `node_modules` or other third-party package source in its canonical release asset set. No bundled third-party source requiring a separate attribution notice was identified in the ownership inventory.
+WEAVE v1.0.0 does not bundle `node_modules` or other third-party package source in its canonical release asset set. No bundled third-party source requiring a separate attribution notice was identified in the ownership inventory.
 
 The development toolchain references the following packages through `packages/validator/package-lock.json`; they remain under their own licenses:
 

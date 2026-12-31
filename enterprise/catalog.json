@@ -378,7 +378,7 @@
   "flagshipWorkflows": [
     {
       "id": "discovery-to-solution-blueprint",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "problem framing",
         "stakeholders",
@@ -388,13 +388,11 @@
         "solution architecture",
         "security and integration",
         "ADR and approval"
-      ],
-      "sampleProject": "examples/enterprise/discovery-to-solution-blueprint",
-      "validation": "examples/enterprise/discovery-to-solution-blueprint/validation.json"
+      ]
     },
     {
       "id": "problem-to-poc",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "scope",
         "success criteria",
@@ -406,13 +404,11 @@
         "testing",
         "evaluation",
         "demo and handover"
-      ],
-      "sampleProject": "examples/enterprise/problem-to-poc",
-      "validation": "examples/enterprise/problem-to-poc/validation.json"
+      ]
     },
     {
       "id": "ai-solution-design-and-evaluation",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "automation pattern selection",
         "agent/tool design",
@@ -421,13 +417,11 @@
         "evaluation",
         "cost and observability",
         "approval"
-      ],
-      "sampleProject": "examples/enterprise/ai-solution-design-and-evaluation",
-      "validation": "examples/enterprise/ai-solution-design-and-evaluation/validation.json"
+      ]
     },
     {
       "id": "api-to-reusable-connector",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "API discovery",
         "contract and auth",
@@ -436,13 +430,11 @@
         "retries and rate limits",
         "contract tests",
         "handover"
-      ],
-      "sampleProject": "examples/enterprise/api-to-reusable-connector",
-      "validation": "examples/enterprise/api-to-reusable-connector/validation.json"
+      ]
     },
     {
       "id": "solution-evaluation",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "dataset",
         "thresholds",
@@ -450,13 +442,11 @@
         "security and auditability",
         "cost and outcomes",
         "evidence report"
-      ],
-      "sampleProject": "examples/enterprise/solution-evaluation",
-      "validation": "examples/enterprise/solution-evaluation/validation.json"
+      ]
     },
     {
       "id": "rfp-to-technical-proposal",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "RFP extraction",
         "requirement mapping",
@@ -465,13 +455,11 @@
         "estimation",
         "vendor comparison",
         "proposal"
-      ],
-      "sampleProject": "examples/enterprise/rfp-to-technical-proposal",
-      "validation": "examples/enterprise/rfp-to-technical-proposal/validation.json"
+      ]
     },
     {
       "id": "poc-to-production",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "stages": [
         "gap analysis",
         "security",
@@ -481,130 +469,128 @@
         "observability",
         "rollback",
         "runbooks and handover"
-      ],
-      "sampleProject": "examples/enterprise/poc-to-production",
-      "validation": "examples/enterprise/poc-to-production/validation.json"
+      ]
     }
   ],
   "implementedCapabilities": [
     {
       "id": "weave.enterprise.discovery-analysis",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/discovery/discovery-analysis"
     },
     {
       "id": "weave.enterprise.requirements-feasibility",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/discovery/requirements-feasibility"
     },
     {
       "id": "weave.architecture.solution-blueprint",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/solution-architecture/solution-blueprint"
     },
     {
       "id": "weave.architecture.architecture-decisions",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/solution-architecture/architecture-decisions"
     },
     {
       "id": "weave.ai.automation-pattern-selection",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/agentic-solutions/automation-pattern-selection"
     },
     {
       "id": "weave.ai.agent-solution-design",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/agentic-solutions/agent-solution-design"
     },
     {
       "id": "weave.ai.agent-evaluation",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/agentic-solutions/agent-evaluation"
     },
     {
       "id": "weave.poc.poc-scope",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/poc-engineering/poc-scope"
     },
     {
       "id": "weave.poc.poc-implementation",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/poc-engineering/poc-implementation"
     },
     {
       "id": "weave.poc.poc-evaluation-handover",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/poc-engineering/poc-evaluation-handover"
     },
     {
       "id": "weave.integration.connector-design",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/integrations/connector-design"
     },
     {
       "id": "weave.integration.connector-reliability",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/integrations/connector-reliability"
     },
     {
       "id": "weave.integration.rest-connector",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/integrations/rest-connector"
     },
     {
       "id": "weave.integration.graphql-connector",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/integrations/graphql-connector"
     },
     {
       "id": "weave.evaluation.evaluation-datasets",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/solution-evaluation/evaluation-datasets"
     },
     {
       "id": "weave.evaluation.solution-scorecard",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/solution-evaluation/solution-scorecard"
     },
     {
       "id": "weave.evaluation.business-value-analysis",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/business-value/business-value-analysis"
     },
     {
       "id": "weave.presales.rfp-compliance",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/presales/rfp-compliance"
     },
     {
       "id": "weave.presales.proposal-estimation",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/presales/proposal-estimation"
     },
     {
       "id": "weave.presales.demo-objections",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/presales/demo-objections"
     },
     {
       "id": "weave.transition.gap-analysis",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/production-transition/gap-analysis"
     },
     {
       "id": "weave.transition.operational-readiness",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/production-transition/operational-readiness"
     },
     {
       "id": "weave.transition.handover",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/skills/production-transition/handover"
     },
     {
       "id": "weave.integration.microsoft-graph-connector",
-      "status": "IMPLEMENTED_DRAFT",
+      "status": "IMPLEMENTED",
       "path": "enterprise/integrations/microsoft-graph-connector"
     }
   ],

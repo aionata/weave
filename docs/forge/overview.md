@@ -2,7 +2,7 @@
 
 **Task:** WEAVE Task 4.1 — Forge capability catalogue
 **Date:** 2026-12-12
-**Status:** Consulting, product MVP, and AI feature workflows implemented as Draft; remaining categories are catalogue only
+**Status:** Consulting, product MVP, and AI feature workflows implemented and Verified (Claude Code and Kimi Code on macOS only); remaining categories are catalogue only
 
 ## Purpose
 
@@ -88,4 +88,4 @@ Examples include specification review, diagramming, full-stack delivery, AI appl
 
 ## Current implementation status
 
-All three Forge workflows and 12 Forge skills are implemented as Draft capabilities. The QueueLess demonstration and local workflow evidence are complete. Current work is release closure only: independent evidence review, explicit host/platform scope, security-reporting setup, frozen-commit regeneration, and final maintainer approval. Generic proposals remain unimplemented and organization-specific operational content stays excluded.
+All three Forge workflows and 12 Forge skills are implemented and Verified (Claude Code and Kimi Code on macOS only) capabilities. Canonical examples and retained behavioral fixtures provide local workflow evidence. Current work is release closure only: independent evidence review, explicit host/platform scope, frozen-commit regeneration, and final maintainer approval. Generic proposals remain unimplemented and organization-specific operational content stays excluded.

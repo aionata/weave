@@ -76,4 +76,4 @@ No external writes, certification, deployment, or production approval occur in t
 
 ## Validation
 
-Run workflow acceptance tests for evidence, open gates, overwrite protection, and pending approval. Host compatibility remains Untested.
+Run workflow acceptance tests for evidence, open gates, overwrite protection, and pending approval.
