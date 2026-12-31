@@ -5,7 +5,7 @@
     {
       "id": "customer-sync-connector",
       "input": {
-        "spec": "examples/enterprise/api-to-reusable-connector/api.json"
+        "spec": "tests/fixtures/workflow-inputs/api.json"
       },
       "expected": {
         "stages": 8,

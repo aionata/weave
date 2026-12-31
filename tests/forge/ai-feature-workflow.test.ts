@@ -8,7 +8,7 @@ import { validateCapabilities } from "../../packages/validator/src/validate.js";
 
 const root = resolve(import.meta.dirname, "../../../../..");
 const runner = resolve(root, "forge/workflows/ai-feature-development/scripts/run-workflow.py");
-const idea = resolve(root, "examples/forge/ai-feature-development/idea.md");
+const idea = resolve(root, "tests/fixtures/workflow-inputs/ai-feature-idea.md");
 
 function run(args: string[]): SpawnSyncReturns<string> {
     return spawnSync("python3", [runner, ...args], { encoding: "utf8" });

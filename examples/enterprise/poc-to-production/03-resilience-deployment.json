@@ -1,6 +1,0 @@
-{
-  "deploymentStrategy": "rolling",
-  "deploymentExecuted": false,
-  "resilienceEvidence": "Planning only; production failure injection remains required",
-  "externalWrites": false
-}

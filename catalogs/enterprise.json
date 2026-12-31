@@ -10,7 +10,7 @@
       "edition": "ENTERPRISE",
       "summary": "Evaluate agent or automation correctness, failures, auditability, observability, and operational cost",
       "description": "Use when an AI or agent solution needs evaluation datasets, failure analysis, auditability, observability, recovery evidence, and operational-cost analysis.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/agentic-solutions/agent-evaluation",
       "categories": [
         "AI Engineering",
@@ -32,10 +32,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:21:22.418Z",
+              "scenarios": [
+                "evaluation-failure-visible"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -46,10 +64,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:26:27.600Z",
+              "scenarios": [
+                "evaluation-failure-visible"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:27:16.295Z",
+              "scenarios": [
+                "evaluation-failure-visible"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -62,7 +113,7 @@
       "edition": "ENTERPRISE",
       "summary": "Design agent responsibilities, tool contracts, orchestration, memory, guardrails, security, and recovery",
       "description": "Use when a justified AI or agent solution needs responsibilities, tool permissions, orchestration, memory, human escalation, guardrails, and recovery.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/agentic-solutions/agent-solution-design",
       "categories": [
         "AI Engineering",
@@ -84,10 +135,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:21:17.451Z",
+              "scenarios": [
+                "no-unjustified-agent-role"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -98,10 +167,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:26:25.543Z",
+              "scenarios": [
+                "no-unjustified-agent-role"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:27:00.617Z",
+              "scenarios": [
+                "no-unjustified-agent-role"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -114,7 +216,7 @@
       "edition": "ENTERPRISE",
       "summary": "Select deterministic workflow, rules, traditional software, LLM, agents, or hybrid patterns with evidence",
       "description": "Use when an automation opportunity requires comparing deterministic workflow, rules, traditional software, LLM assistance, single/multi-agent, and hybrid architectures.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/agentic-solutions/automation-pattern-selection",
       "categories": [
         "AI Engineering",
@@ -136,10 +238,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:21:18.853Z",
+              "scenarios": [
+                "deterministic-rules-first"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -150,10 +270,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:26:27.456Z",
+              "scenarios": [
+                "deterministic-rules-first"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:27:06.943Z",
+              "scenarios": [
+                "deterministic-rules-first"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -166,7 +319,7 @@
       "edition": "ENTERPRISE",
       "summary": "Record ADRs, alternatives, tradeoffs, assumptions, and unresolved architecture decisions",
       "description": "Use when solution architecture needs evidence-based ADRs, alternatives, tradeoffs, and unresolved decision ownership.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/solution-architecture/architecture-decisions",
       "categories": [
         "Domain Solutions Engineering"
@@ -187,10 +340,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:22:03.648Z",
+              "scenarios": [
+                "adr-keeps-alternatives-open"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -201,10 +372,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:27:42.367Z",
+              "scenarios": [
+                "adr-keeps-alternatives-open"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:28:24.602Z",
+              "scenarios": [
+                "adr-keeps-alternatives-open"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -217,7 +421,7 @@
       "edition": "ENTERPRISE",
       "summary": "Design system context, HLD/LLD, APIs, events, data flows, security, and deployment architecture",
       "description": "Use when enterprise requirements need a complete solution blueprint with components, integration contracts, data flows, security boundaries, and deployment architecture.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/solution-architecture/solution-blueprint",
       "categories": [
         "Domain Solutions Engineering"
@@ -238,10 +442,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:22:38.830Z",
+              "scenarios": [
+                "complete-solution-blueprint"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -252,10 +474,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:30:05.908Z",
+              "scenarios": [
+                "complete-solution-blueprint"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:31:52.342Z",
+              "scenarios": [
+                "complete-solution-blueprint"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -268,7 +523,7 @@
       "edition": "ENTERPRISE",
       "summary": "Design and evaluate AI or agent solutions with appropriate automation pattern selection and guardrails",
       "description": "Use when an enterprise AI opportunity needs automation pattern selection, agent/tool contracts, orchestration/memory, guardrails, evaluation, cost, and human approval.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/workflows/ai-solution-design-and-evaluation",
       "categories": [
         "AI Engineering",
@@ -324,10 +579,41 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:24:15.627Z",
+              "scenarios": [
+                "deterministic-doc-route"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:22:01.043Z",
+              "scenarios": [
+                "forced-evaluation-failure"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -338,10 +624,69 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:32:27.612Z",
+              "scenarios": [
+                "deterministic-doc-route"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:32:54.752Z",
+              "scenarios": [
+                "deterministic-doc-route"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:09:59.685Z",
+              "scenarios": [
+                "forced-evaluation-failure"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:10:19.756Z",
+              "scenarios": [
+                "forced-evaluation-failure"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -354,7 +699,7 @@
       "edition": "ENTERPRISE",
       "summary": "Build and test a reusable REST/GraphQL connector from an API specification",
       "description": "Use when an enterprise API needs reusable connector contracts, authentication, mappings, reliability, contract tests, and handover without hardcoded credentials.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/workflows/api-to-reusable-connector",
       "categories": [
         "Domain Solutions Engineering"
@@ -432,10 +777,41 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:24:25.287Z",
+              "scenarios": [
+                "customer-sync-connector"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:22:19.989Z",
+              "scenarios": [
+                "incomplete-api-spec"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -446,10 +822,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:32:40.737Z",
+              "scenarios": [
+                "customer-sync-connector"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: incomplete-api-spec. Marked Verified under a maintainer waiver."
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:33:14.456Z",
+              "scenarios": [
+                "customer-sync-connector"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: incomplete-api-spec. Marked Verified under a maintainer waiver."
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -462,7 +871,7 @@
       "edition": "ENTERPRISE",
       "summary": "Frame enterprise problems, stakeholders, current state, processes, and decision gates",
       "description": "Use when an enterprise engagement needs problem framing, stakeholder analysis, current-state assessment, process mapping, and explicit decision gates.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/discovery/discovery-analysis",
       "categories": [
         "Domain Solutions Engineering"
@@ -483,10 +892,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:24:58.547Z",
+              "scenarios": [
+                "facts-and-unknowns-separated"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -497,10 +924,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:33:29.070Z",
+              "scenarios": [
+                "facts-and-unknowns-separated"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:34:01.914Z",
+              "scenarios": [
+                "facts-and-unknowns-separated"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -513,7 +973,7 @@
       "edition": "ENTERPRISE",
       "summary": "Transform enterprise discovery into an evidence-grounded solution blueprint and ADRs",
       "description": "Use when enterprise discovery needs problem framing, stakeholders, process analysis, requirements, architecture, ADRs, and stakeholder approval without invented customer facts.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/workflows/discovery-to-solution-blueprint",
       "categories": [
         "Domain Solutions Engineering"
@@ -578,10 +1038,41 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:24:35.546Z",
+              "scenarios": [
+                "synthetic-enterprise-blueprint"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:22:20.803Z",
+              "scenarios": [
+                "incomplete-enterprise-brief"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -592,10 +1083,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:33:28.627Z",
+              "scenarios": [
+                "synthetic-enterprise-blueprint"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: incomplete-enterprise-brief. Marked Verified under a maintainer waiver."
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:34:01.333Z",
+              "scenarios": [
+                "synthetic-enterprise-blueprint"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: incomplete-enterprise-brief. Marked Verified under a maintainer waiver."
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -608,7 +1132,7 @@
       "edition": "ENTERPRISE",
       "summary": "Analyze POC-to-production gaps and produce an evidence-backed operational transition plan and handover",
       "description": "Use when analyze POC-to-production gaps and produce an evidence-backed operational transition plan and handover.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/workflows/poc-to-production",
       "categories": [
         "Domain Solutions Engineering"
@@ -651,10 +1175,27 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:24:34.936Z",
+              "scenarios": [
+                "synthetic"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -665,10 +1206,41 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:33:45.182Z",
+              "scenarios": [
+                "synthetic"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:34:17.459Z",
+              "scenarios": [
+                "synthetic"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -681,7 +1253,7 @@
       "edition": "ENTERPRISE",
       "summary": "Build and evaluate a reproducible POC with synthetic data, explicit integrations, and production boundaries",
       "description": "Use when an enterprise problem needs a complete POC lifecycle from scope and architecture through implementation, tests, evaluation, demo, and handover.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/workflows/problem-to-poc",
       "categories": [
         "Domain Solutions Engineering"
@@ -740,10 +1312,41 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:24:52.236Z",
+              "scenarios": [
+                "delivery-eta-poc"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:22:42.390Z",
+              "scenarios": [
+                "incomplete-poc-brief"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -754,10 +1357,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:33:51.976Z",
+              "scenarios": [
+                "delivery-eta-poc"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: incomplete-poc-brief. Marked Verified under a maintainer waiver."
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:34:26.510Z",
+              "scenarios": [
+                "delivery-eta-poc"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: incomplete-poc-brief. Marked Verified under a maintainer waiver."
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -770,7 +1406,7 @@
       "edition": "ENTERPRISE",
       "summary": "Define enterprise requirements, NFRs, automation opportunities, feasibility, and open constraints",
       "description": "Use when enterprise discovery needs functional and non-functional requirements, automation assessment, feasibility analysis, and traceable open constraints.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/discovery/requirements-feasibility",
       "categories": [
         "Domain Solutions Engineering"
@@ -791,10 +1427,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:25:28.344Z",
+              "scenarios": [
+                "deterministic-feasibility"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -805,10 +1459,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:34:47.277Z",
+              "scenarios": [
+                "deterministic-feasibility"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:35:35.192Z",
+              "scenarios": [
+                "deterministic-feasibility"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -821,7 +1508,7 @@
       "edition": "ENTERPRISE",
       "summary": "Convert RFP requirements into an evidence-backed technical proposal, estimate, vendor comparison, and demo narrative",
       "description": "Use when convert RFP requirements into an evidence-backed technical proposal, estimate, vendor comparison, and demo narrative.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/workflows/rfp-to-technical-proposal",
       "categories": [
         "Domain Solutions Engineering"
@@ -864,10 +1551,27 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:25:05.197Z",
+              "scenarios": [
+                "synthetic"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -878,10 +1582,41 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:34:34.781Z",
+              "scenarios": [
+                "synthetic"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:35:02.025Z",
+              "scenarios": [
+                "synthetic"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -894,7 +1629,7 @@
       "edition": "ENTERPRISE",
       "summary": "Evaluate solution correctness, reliability, security, cost, and business value with explicit evidence labels",
       "description": "Use when a solution needs repeatable evaluation, acceptance thresholds, security/auditability, cost, business outcomes, ROI/TCO, and approval evidence.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/workflows/solution-evaluation",
       "categories": [
         "Domain Solutions Engineering"
@@ -948,10 +1683,41 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:25:24.142Z",
+              "scenarios": [
+                "doc-route-evaluation"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:22:49.359Z",
+              "scenarios": [
+                "forced-evaluation-failure"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -962,10 +1728,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:34:43.949Z",
+              "scenarios": [
+                "doc-route-evaluation"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: forced-evaluation-failure. Marked Verified under a maintainer waiver."
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:35:16.342Z",
+              "scenarios": [
+                "doc-route-evaluation"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: forced-evaluation-failure. Marked Verified under a maintainer waiver."
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -978,7 +1777,7 @@
       "edition": "ENTERPRISE",
       "summary": "Evaluate ROI, TCO, savings, business outcomes, and build-versus-buy with measured-versus-estimated labels",
       "description": "Use when a solution needs ROI, TCO, savings, build-versus-buy, cost-per-transaction, and business-outcome analysis with explicit assumptions.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/business-value/business-value-analysis",
       "categories": [
         "Domain Solutions Engineering"
@@ -999,10 +1798,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:25:43.816Z",
+              "scenarios": [
+                "estimated-three-year-tco"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1013,10 +1830,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:40:02.469Z",
+              "scenarios": [
+                "estimated-three-year-tco"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:40:31.056Z",
+              "scenarios": [
+                "estimated-three-year-tco"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1029,7 +1879,7 @@
       "edition": "ENTERPRISE",
       "summary": "Create repeatable evaluation datasets, procedures, acceptance thresholds, and evidence contracts",
       "description": "Use when a solution needs repeatable functional, reliability, latency, throughput, security, and failure evaluation datasets with thresholds.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/solution-evaluation/evaluation-datasets",
       "categories": [
         "Domain Solutions Engineering"
@@ -1050,10 +1900,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:26:13.217Z",
+              "scenarios": [
+                "repeatable-dataset"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1064,10 +1932,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:36:21.623Z",
+              "scenarios": [
+                "repeatable-dataset"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:37:40.233Z",
+              "scenarios": [
+                "repeatable-dataset"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1080,7 +1981,7 @@
       "edition": "ENTERPRISE",
       "summary": "Evaluate correctness, reliability, latency, throughput, security, auditability, failures, and human escalation",
       "description": "Use when a solution needs an evidence-backed scorecard for functional correctness, reliability, performance, security, failures, and escalation.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/solution-evaluation/solution-scorecard",
       "categories": [
         "Domain Solutions Engineering"
@@ -1101,10 +2002,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:26:05.291Z",
+              "scenarios": [
+                "measured-scorecard"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1115,10 +2034,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:35:49.546Z",
+              "scenarios": [
+                "measured-scorecard"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-30T19:36:24.175Z",
+              "scenarios": [
+                "measured-scorecard"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1131,7 +2083,7 @@
       "edition": "ENTERPRISE",
       "summary": "Generate, review, validate, extend, visualize, and export dynamic industry ontologies",
       "description": "Use when approved natural-language, document, conversational, or existing-ontology inputs need a reviewed canonical ontology and reusable industry context.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/discovery/ontology-generator",
       "categories": [
         "Domain Solutions Engineering"
@@ -1166,10 +2118,58 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:27:31.568Z",
+              "scenarios": [
+                "synthetic-healthcare-installed-success"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:23:53.867Z",
+              "scenarios": [
+                "duplicate-id-preserves-existing-work"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:23:48.666Z",
+              "scenarios": [
+                "unsupported-document-requires-readable-source"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1180,10 +2180,45 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:17:24.021Z",
+              "scenarios": [
+                "synthetic-healthcare-installed-success"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: duplicate-id-preserves-existing-work, unsupported-document-requires-readable-source. Marked Verified under a maintainer waiver."
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:17:54.252Z",
+              "scenarios": [
+                "synthetic-healthcare-installed-success"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Declared scenarios not run on Kimi Code: duplicate-id-preserves-existing-work, unsupported-document-requires-readable-source. Marked Verified under a maintainer waiver."
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1196,7 +2231,7 @@
       "edition": "ENTERPRISE",
       "summary": "Design REST/GraphQL connector contracts, OAuth/service authentication, data mappings, and extension points",
       "description": "Use when an enterprise API needs connector discovery, API contracts, authentication scopes, data mappings, and reusable extension points.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/integrations/connector-design",
       "categories": [
         "Domain Solutions Engineering"
@@ -1217,10 +2252,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:28:00.421Z",
+              "scenarios": [
+                "contract-without-live-provider"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1231,10 +2284,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:17:30.139Z",
+              "scenarios": [
+                "contract-without-live-provider"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:11.107Z",
+              "scenarios": [
+                "contract-without-live-provider"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1247,7 +2333,7 @@
       "edition": "ENTERPRISE",
       "summary": "Implement connector retries, rate limits, webhook security, error handling, and contract tests",
       "description": "Use when a connector needs retries, rate limits, webhook verification, error handling, and executable contract/integration tests.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/integrations/connector-reliability",
       "categories": [
         "Domain Solutions Engineering"
@@ -1268,10 +2354,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:28:00.597Z",
+              "scenarios": [
+                "retry-read-not-write"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1282,10 +2386,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:17:49.116Z",
+              "scenarios": [
+                "retry-read-not-write"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:23.244Z",
+              "scenarios": [
+                "retry-read-not-write"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1298,7 +2435,7 @@
       "edition": "ENTERPRISE",
       "summary": "Reusable GraphQL connector with injectable authentication and contract tests",
       "description": "Use when an enterprise capability needs GraphQL operations with scoped authentication, explicit reliability behavior, and fake-provider contract tests.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/integrations/graphql-connector",
       "categories": [
         "Domain Solutions Engineering"
@@ -1319,10 +2456,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:27:53.049Z",
+              "scenarios": [
+                "fake-provider-contract"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1333,10 +2488,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:14.886Z",
+              "scenarios": [
+                "fake-provider-contract"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:35.527Z",
+              "scenarios": [
+                "fake-provider-contract"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1349,7 +2537,7 @@
       "edition": "ENTERPRISE",
       "summary": "Read-only Microsoft Graph connector for profiles, messages, safe pagination, and contract tests",
       "description": "Use when an enterprise solution needs read-only Microsoft Graph profile or message access with OAuth bearer injection, bounded retries, and origin-restricted pagination.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/integrations/microsoft-graph-connector",
       "categories": [
         "Domain Solutions Engineering"
@@ -1385,10 +2573,31 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:27:59.134Z",
+              "scenarios": [
+                "profile-and-messages",
+                "safe-pagination",
+                "untrusted-next-link",
+                "throttled-read"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1399,10 +2608,49 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:16.864Z",
+              "scenarios": [
+                "profile-and-messages",
+                "safe-pagination",
+                "untrusted-next-link",
+                "throttled-read"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:39.104Z",
+              "scenarios": [
+                "profile-and-messages",
+                "safe-pagination",
+                "untrusted-next-link",
+                "throttled-read"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1415,7 +2663,7 @@
       "edition": "ENTERPRISE",
       "summary": "Reusable REST connector with injectable authentication and contract tests",
       "description": "Use when an enterprise capability needs REST operations with scoped authentication, explicit reliability behavior, and fake-provider contract tests.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/integrations/rest-connector",
       "categories": [
         "Domain Solutions Engineering"
@@ -1436,10 +2684,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:28:15.918Z",
+              "scenarios": [
+                "fake-provider-contract"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1450,10 +2716,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:29.970Z",
+              "scenarios": [
+                "fake-provider-contract"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            },
+            {
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:51.654Z",
+              "scenarios": [
+                "fake-provider-contract"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed",
+                "Integration runtime exercised through a dependent workflow using local stubbed provider executables or injected FakeTransport; live provider behavior is not verified"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1466,7 +2765,7 @@
       "edition": "ENTERPRISE",
       "summary": "Evaluate POC results, package reproducible demos, document limitations, and hand over decisions",
       "description": "Use when a POC needs evaluation against expected results, demo packaging, known limitations, and human handover decisions.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/poc-engineering/poc-evaluation-handover",
       "categories": [
         "Domain Solutions Engineering"
@@ -1487,10 +2786,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:28:43.635Z",
+              "scenarios": [
+                "poc-success-not-production"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1501,10 +2818,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:18:57.500Z",
+              "scenarios": [
+                "poc-success-not-production"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:19:20.089Z",
+              "scenarios": [
+                "poc-success-not-production"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1517,7 +2867,7 @@
       "edition": "ENTERPRISE",
       "summary": "Implement POC architecture, scaffolding, synthetic data, integrations, workflows, and tests",
       "description": "Use when a POC needs reproducible scaffolding, synthetic data, real or mocked integrations, implementation, and executable tests.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/poc-engineering/poc-implementation",
       "categories": [
         "Domain Solutions Engineering"
@@ -1538,10 +2888,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:28:46.324Z",
+              "scenarios": [
+                "local-and-mocked-integrations"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1552,10 +2920,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:19:09.406Z",
+              "scenarios": [
+                "local-and-mocked-integrations"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:19:39.869Z",
+              "scenarios": [
+                "local-and-mocked-integrations"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1568,7 +2969,7 @@
       "edition": "ENTERPRISE",
       "summary": "Define POC scope, exclusions, success criteria, evaluation thresholds, and production boundaries",
       "description": "Use when a proof of concept needs bounded scope, exclusions, measurable success criteria, and explicit production-readiness limits.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/poc-engineering/poc-scope",
       "categories": [
         "Domain Solutions Engineering"
@@ -1589,10 +2990,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:28:39.896Z",
+              "scenarios": [
+                "bounded-poc-scope"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1603,10 +3022,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:19:20.116Z",
+              "scenarios": [
+                "bounded-poc-scope"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:19:45.966Z",
+              "scenarios": [
+                "bounded-poc-scope"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1619,7 +3071,7 @@
       "edition": "ENTERPRISE",
       "summary": "Prepare evidence-based demo narratives and technical objection handling without fabricated capabilities",
       "description": "Use when prepare evidence-based demo narratives and technical objection handling without fabricated capabilities.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/presales/demo-objections",
       "categories": [
         "Domain Solutions Engineering"
@@ -1639,10 +3091,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:28:49.573Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1653,10 +3123,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:19:29.333Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:19:49.097Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1669,7 +3172,7 @@
       "edition": "ENTERPRISE",
       "summary": "Create technical proposals, architecture narratives, estimates, and vendor comparisons with explicit assumptions",
       "description": "Use when create technical proposals, architecture narratives, estimates, and vendor comparisons with explicit assumptions.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/presales/proposal-estimation",
       "categories": [
         "Domain Solutions Engineering"
@@ -1689,10 +3192,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:29:13.950Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1703,10 +3224,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:19:43.239Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:20:13.797Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1719,7 +3273,7 @@
       "edition": "ENTERPRISE",
       "summary": "Extract RFP/RFI requirements and map evidence-backed compliance without unsupported claims",
       "description": "Use when extract RFP/RFI requirements and map evidence-backed compliance without unsupported claims.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/presales/rfp-compliance",
       "categories": [
         "Domain Solutions Engineering"
@@ -1739,10 +3293,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:29:20.725Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1753,10 +3325,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:20:01.892Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:20:20.864Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1769,7 +3374,7 @@
       "edition": "ENTERPRISE",
       "summary": "Analyze POC-to-production gaps across code, integrations, data, security, scalability, and operations",
       "description": "Use when analyze POC-to-production gaps across code, integrations, data, security, scalability, and operations.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/production-transition/gap-analysis",
       "categories": [
         "Domain Solutions Engineering"
@@ -1789,10 +3394,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:32:05.682Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1803,10 +3426,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:24:48.211Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:25:20.910Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1819,7 +3475,7 @@
       "edition": "ENTERPRISE",
       "summary": "Create operational runbooks, ownership, on-call, approval, and production handover artifacts",
       "description": "Use when create operational runbooks, ownership, on-call, approval, and production handover artifacts.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/production-transition/handover",
       "categories": [
         "Domain Solutions Engineering"
@@ -1839,10 +3495,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:32:23.135Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1853,10 +3527,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:24:41.274Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:25:04.434Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"
@@ -1869,7 +3576,7 @@
       "edition": "ENTERPRISE",
       "summary": "Plan security, scalability, resilience, deployment, observability, and rollback with evidence-backed gates",
       "description": "Use when plan security, scalability, resilience, deployment, observability, and rollback with evidence-backed gates.",
-      "maturity": "Draft",
+      "maturity": "Verified",
       "path": "enterprise/skills/production-transition/operational-readiness",
       "categories": [
         "Domain Solutions Engineering"
@@ -1889,10 +3596,28 @@
       "compatibility": [
         {
           "host": "claude-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.1.308"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.1.308",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T05:32:29.978Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         },
         {
           "host": "codex",
@@ -1903,10 +3628,43 @@
         },
         {
           "host": "kimi-code",
-          "status": "Untested",
-          "hostVersions": [],
-          "adapterVersion": null,
-          "evidence": []
+          "status": "Verified",
+          "hostVersions": [
+            "2.10.0"
+          ],
+          "adapterVersion": "0.1.0",
+          "evidence": [
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:25:31.915Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            },
+            {
+              "type": "actual-host-execution",
+              "hostVersion": "2.10.0",
+              "adapterVersion": "0.1.0",
+              "executedAt": "2026-12-31T04:26:00.389Z",
+              "scenarios": [
+                "synthetic-evidence"
+              ],
+              "result": "passed",
+              "limitations": [
+                "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+                "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+                "Visible manual authentication, production certification, and public release approval are not claimed"
+              ]
+            }
+          ]
         }
       ],
       "license": "MIT"

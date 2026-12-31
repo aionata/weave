@@ -1,7 +1,0 @@
-{
-  "command": "python3 /Users/jiteshnasigari/Drive/personal/repos/toolkit/WEAVE/examples/enterprise/poc-template/test_poc.py",
-  "status": 0,
-  "executed": true,
-  "stdout": "",
-  "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
-}

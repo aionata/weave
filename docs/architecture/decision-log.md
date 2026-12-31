@@ -24,7 +24,7 @@
 
 ## WEAVE-001 — Layered canonical monorepo
 
-**Decision:** Use `core/`, `forge/`, `enterprise/`, `industry-packs/`, `adapters/`, `packages/`, and isolated `runtimes/` with one registry and shared schemas.
+**Decision:** Use `core/`, `forge/`, `enterprise/`, `adapters/`, `packages/`, and isolated `runtimes/` with one registry and shared schemas.
 
 **Alternatives:**
 
@@ -61,7 +61,7 @@
 
 ## WEAVE-005 — Core owns shared implementations
 
-**Decision:** Core is the single source for shared capabilities. Forge and Enterprise depend on Core but not on each other. Industry packs contain knowledge only.
+**Decision:** Core is the single source for shared capabilities. Forge and Enterprise depend on Core but not on each other.
 
 **Alternatives:** Duplicate shared skills per edition or add a fourth physical Shared tree.
 
@@ -71,7 +71,7 @@
 
 ## WEAVE-006 — Declarative capability manifests and stable IDs
 
-**Decision:** Every skill, agent, workflow, integration, runtime, industry pack, and bundle has validated machine-readable metadata and a stable ID.
+**Decision:** Every skill, agent, workflow, integration, runtime, and bundle has validated machine-readable metadata and a stable ID.
 
 **Rationale:** Prose-only dependencies cannot support reliable resolution, compatibility reporting, or registry generation.
 

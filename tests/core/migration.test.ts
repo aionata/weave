@@ -31,8 +31,8 @@ test("retains neutral owner-cleared provenance and host-neutral canonical instru
         assert.equal(manifest.provenance.origin, "WEAVE-original");
         assert.deepEqual(manifest.provenance.sourceIds, []);
         assert.deepEqual(manifest.provenance.sourcePaths, []);
-        assert.equal(manifest.maturity, "Draft");
-        assert.ok(manifest.compatibility.every((item: { status: string }) => item.status === "Untested"));
+        assert.equal(manifest.maturity, "Verified");
+        assert.deepEqual(manifest.compatibility.map((item: { status: string }) => item.status), ["Verified", "Untested", "Verified"]);
         const body = readFileSync(join(directory, "SKILL.md"), "utf8");
         for (const pattern of ["${CLAUDE_PLUGIN_ROOT}", "${CLAUDE_SKILL_DIR}", "!`", "allowed-tools:", "AskUserQuestion", "ToolSearch", "mcp__", "~/.claude"]) {
             assert.equal(body.includes(pattern), false, `${name} retains ${pattern}`);

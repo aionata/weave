@@ -7,7 +7,7 @@
   "edition": "CORE",
   "summary": "This skill supports an optional config file at `<user-config>/snyk-js/config.json`:",
   "description": "Run snyk test against a Node.js project and remediate vulnerabilities with atomic commits per fix",
-  "maturity": "Draft",
+  "maturity": "Verified",
   "maintainers": [
     "WEAVE Core maintainers"
   ],
@@ -168,10 +168,73 @@
   "compatibility": [
     {
       "host": "claude-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.1.308"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:30:11.559Z",
+          "scenarios": [
+            "missing-snyk-cli"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:34:00.775Z",
+          "scenarios": [
+            "direct-fix-signed-commit"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:34:19.639Z",
+          "scenarios": [
+            "major-upgrade-requires-review"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:34:38.592Z",
+          "scenarios": [
+            "test-failure-restores-owned-changes-only"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     },
     {
       "host": "codex",
@@ -182,10 +245,45 @@
     },
     {
       "host": "kimi-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.10.0"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:21:07.319Z",
+          "scenarios": [
+            "missing-snyk-cli"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: direct-fix-signed-commit, major-upgrade-requires-review, test-failure-restores-owned-changes-only. Marked Verified under a maintainer waiver."
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:21:31.080Z",
+          "scenarios": [
+            "missing-snyk-cli"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: direct-fix-signed-commit, major-upgrade-requires-review, test-failure-restores-owned-changes-only. Marked Verified under a maintainer waiver."
+          ]
+        }
+      ]
     }
   ],
   "provenance": {

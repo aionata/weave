@@ -37,7 +37,7 @@ Review the planned files. Repeat with `--yes` to install, then inspect `.kimi-co
 
 ```sh
 python3 enterprise/workflows/solution-evaluation/scripts/run-workflow.py \
-  --candidate examples/enterprise/solution-evaluation/candidate.json \
+  --candidate tests/fixtures/workflow-inputs/candidate.json \
   --out /tmp/weave-evaluation-demo
 ```
 

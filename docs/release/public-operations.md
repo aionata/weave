@@ -1,6 +1,6 @@
 # WEAVE public release operations
 
-**Target:** v0.1.1
+**Target:** v1.0.0
 **Status:** PROCEDURES PREPARED; RELEASE AND DISTRIBUTION NOT APPROVED
 
 ## Ownership and channels
@@ -14,7 +14,7 @@ Do not put sensitive vulnerability details in public issues, pull requests, disc
 
 ## Support boundary
 
-The v0.1.1 qualification scope is `weave.industry.ontology-generator`, `weave.quality.automation-test`, and `weave.design.find-usage` on Kimi Code/macOS using synthetic scenarios. The complete registry may be packaged, but other capabilities, Claude Code, Codex, Linux, Windows, live providers, production readiness, and broad compatibility are not supported by this evidence. Exact supported versions and the final candidate hash must be bound in the external qualification and release decision records.
+All 75 canonical capabilities are Verified on Claude Code 2.1.308 and Kimi Code 2.10.0 (adapter 0.1.0) on macOS arm64, against synthetic scenarios and fake providers on the initial v1.0.0 internal candidate. Claude Code: all 120 declared scenarios passed, one session each (three after a rerun that followed two test-check fixes and one clarified field). Kimi Code: two sessions per capability. Records are held in the external qualification package, not in this repository. Codex, Linux, Windows, live providers, and production use remain Untested. The complete registry may be packaged, but no support or production-readiness claim extends beyond that evidence. Exact supported versions and the final candidate hash must be bound in the external qualification and release decision records.
 
 Ontology output requires human review and is not domain, legal, regulatory, clinical, financial, production, or compliance certification. Browser automation evidence is not production certification. Previously downloaded or installed copies cannot be remotely recalled.
 
@@ -23,8 +23,8 @@ Ontology output requires human review and is not domain, legal, regulatory, clin
 1. Confirm the final reviewed source commit, clean tree, green CI, two identical clean builds, candidate verification, security results, consumer results, and scoped actual-host evidence.
 2. Complete independent release review and explicit human public-release approval.
 3. Obtain separate authorization for tagging, upload, publication, and distribution.
-4. Create the reviewed `v0.1.1` tag at the frozen commit.
-5. Publish the candidate as `weave-0.1.1.zip` with `weave-0.1.1.zip.sha256` through GitHub Releases.
+4. Create the reviewed `v1.0.0` tag at the frozen commit.
+5. Publish the candidate as `weave-1.0.0.zip` with `weave-1.0.0.zip.sha256` through GitHub Releases.
 6. Verify the published bytes and sidecar against the approved local candidate before announcing availability.
 7. Record the release URL, source commit, candidate hash, support scope, approver, timestamp, and known limitations.
 
@@ -60,4 +60,4 @@ Downloaded or installed copies remain under user control and require explicit re
 
 ## Exercise status
 
-A synthetic non-production withdrawal/replacement exercise uses synthetic identifiers and example.test recipients in the external qualification package. Announcement preparation, synthetic access disablement, recipient identification, notification preparation, replacement checksum verification, and safe replacement instructions passed. No actual candidate was withdrawn, no real recipient was notified, and no public incident or independent external reporter submission was exercised.
+A synthetic non-production withdrawal/replacement exercise must be run with synthetic identifiers and example.test recipients, and recorded in the external qualification package, before v1.0.0 publication. Announcement preparation, synthetic access disablement, recipient identification, notification preparation, replacement checksum verification, and safe replacement instructions must all pass. No v1.0.0 exercise has been recorded yet; no actual candidate has been withdrawn, no real recipient has been notified, and no public incident or independent external reporter submission has been exercised.

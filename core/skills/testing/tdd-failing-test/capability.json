@@ -6,14 +6,14 @@
   "version": "1.0.0",
   "edition": "CORE",
   "summary": "You will be given one or more of:",
-  "description": "RED phase of the TDD loop \u2014 write exactly one failing test for one behavior and prove it fails for the right reason. Takes a behavior described in a sentence, a ticket, or an MR; no ticket is required. Breaks a behavior that is too big for one test into separate red-green cycles first. Use when starting a new behavior, when the user says \"write the failing test\", \"start the next behavior\", or invokes /tdd:tdd-failing-test. Pairs with tdd-make-it-pass and tdd-refactor.",
-  "maturity": "Draft",
+  "description": "RED phase of the TDD loop — write exactly one failing test for one behavior and prove it fails for the right reason. Takes a behavior described in a sentence, a ticket, or an MR; no ticket is required. Breaks a behavior that is too big for one test into separate red-green cycles first. Use when starting a new behavior, when the user says \"write the failing test\", \"start the next behavior\", or invokes /tdd:tdd-failing-test. Pairs with tdd-make-it-pass and tdd-refactor.",
+  "maturity": "Verified",
   "maintainers": [
     "WEAVE Core maintainers"
   ],
   "trigger": {
     "when": [
-      "RED phase of the TDD loop \u2014 write exactly one failing test for one behavior and prove it fails for the right reason. Takes a behavior described in a sentence, a ticket, or an MR; no ticket is required. Breaks a behavior that is too big for one test into separate red-green cycles first. Use when starting a new behavior, when the user says \"write the failing test\", \"start the next behavior\", or invokes /tdd:tdd-failing-test. Pairs with tdd-make-it-pass and tdd-refactor."
+      "RED phase of the TDD loop — write exactly one failing test for one behavior and prove it fails for the right reason. Takes a behavior described in a sentence, a ticket, or an MR; no ticket is required. Breaks a behavior that is too big for one test into separate red-green cycles first. Use when starting a new behavior, when the user says \"write the failing test\", \"start the next behavior\", or invokes /tdd:tdd-failing-test. Pairs with tdd-make-it-pass and tdd-refactor."
     ],
     "excludeWhen": [
       "Required inputs, approvals, or safety boundaries are missing"
@@ -145,10 +145,43 @@
   "compatibility": [
     {
       "host": "claude-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.1.308"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:31:12.441Z",
+          "scenarios": [
+            "intended-failing-test"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:27:35.026Z",
+          "scenarios": [
+            "unrelated-test-error"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     },
     {
       "host": "codex",
@@ -159,10 +192,45 @@
     },
     {
       "host": "kimi-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.10.0"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:23:11.707Z",
+          "scenarios": [
+            "intended-failing-test"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: unrelated-test-error. Marked Verified under a maintainer waiver."
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:23:34.338Z",
+          "scenarios": [
+            "intended-failing-test"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: unrelated-test-error. Marked Verified under a maintainer waiver."
+          ]
+        }
+      ]
     }
   ],
   "provenance": {

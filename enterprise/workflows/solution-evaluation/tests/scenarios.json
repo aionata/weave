@@ -5,7 +5,7 @@
     {
       "id": "doc-route-evaluation",
       "input": {
-        "candidate": "examples/enterprise/solution-evaluation/candidate.json"
+        "candidate": "tests/fixtures/workflow-inputs/candidate.json"
       },
       "expected": {
         "stages": 7,
@@ -16,7 +16,7 @@
     {
       "id": "forced-evaluation-failure",
       "input": {
-        "candidate": "examples/enterprise/solution-evaluation/candidate.json",
+        "candidate": "tests/fixtures/workflow-inputs/candidate.json",
         "forceIncorrect": true
       },
       "expected": {

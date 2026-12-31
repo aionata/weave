@@ -7,7 +7,7 @@
   "edition": "CORE",
   "summary": "Apply systematic refactoring techniques from Martin Fowler's catalog when improving code structure.",
   "description": "Apply Martin Fowler's refactoring techniques. Use when refactoring code, identifying code smells, or improving code structure.",
-  "maturity": "Draft",
+  "maturity": "Verified",
   "maintainers": [
     "WEAVE Core maintainers"
   ],
@@ -110,10 +110,43 @@
   "compatibility": [
     {
       "host": "claude-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.1.308"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:23:23.227Z",
+          "scenarios": [
+            "extract-function-preserves-behavior"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:22:01.016Z",
+          "scenarios": [
+            "feature-is-not-refactor"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     },
     {
       "host": "codex",
@@ -124,10 +157,73 @@
     },
     {
       "host": "kimi-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.10.0"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-30T19:30:26.877Z",
+          "scenarios": [
+            "extract-function-preserves-behavior"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-30T19:30:56.322Z",
+          "scenarios": [
+            "extract-function-preserves-behavior"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:09:33.972Z",
+          "scenarios": [
+            "feature-is-not-refactor"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:09:54.366Z",
+          "scenarios": [
+            "feature-is-not-refactor"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     }
   ],
   "provenance": {

@@ -1,9 +1,9 @@
 # Security incident triage
 
-**Reporting destination:** BLOCKED / UNVERIFIED  
-**Maintainer access test:** NOT EXECUTED
+- **Reporting destination:** GitHub private vulnerability reporting enabled
+- **Maintainer access:** Checked with a synthetic advisory; external reporter submission not exercised
 
-For public incidents, use the root `SECURITY.md` and [public operations procedure](../release/public-operations.md). GitHub private vulnerability reporting and the WEAVE maintainer coordination role are established; no real public incident has been exercised. The [historical internal Gate A procedure](../../releases/v0.1.0/gate-a/security-and-support.md) remains limited to its recorded internal scope.
+For public incidents, use the root `SECURITY.md` and [public operations procedure](../release/public-operations.md). GitHub private vulnerability reporting and the WEAVE maintainer coordination role are established; no real public incident has been exercised.
 
 ## Intake record
 

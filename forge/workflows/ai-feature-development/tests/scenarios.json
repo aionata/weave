@@ -5,7 +5,7 @@
     {
       "id": "grounded-rag-evaluation",
       "input": {
-        "idea": "examples/forge/ai-feature-development/idea.md"
+        "idea": "tests/fixtures/workflow-inputs/ai-feature-idea.md"
       },
       "expected": {
         "stages": 8,
@@ -16,7 +16,7 @@
     {
       "id": "forced-evaluation-failure",
       "input": {
-        "idea": "examples/forge/ai-feature-development/idea.md",
+        "idea": "tests/fixtures/workflow-inputs/ai-feature-idea.md",
         "forceIncorrect": true
       },
       "expected": {

@@ -6,7 +6,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 type Server = { child: ChildProcess; base: string };
 
 const root = resolve(import.meta.dirname, "../../../../..");
-const app = resolve(root, "examples/forge/fullstack/booking-api/app.py");
+const app = resolve(root, "tests/fixtures/booking-api/app.py");
 
 function startServer(): Promise<Server> {
     const child = spawn("python3", [app], { stdio: ["ignore", "pipe", "pipe"] });

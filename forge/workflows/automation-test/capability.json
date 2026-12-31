@@ -7,7 +7,7 @@
   "edition": "FORGE",
   "summary": "Execute a controlled Playwright browser-testing scope with manual authentication, complete evidence, and honest reports",
   "description": "Use when an approved browser-testing scope needs deterministic suite preparation, optional human authentication, scripted execution, per-case evidence, and explicit failure reporting without production or AI-host certification.",
-  "maturity": "Draft",
+  "maturity": "Verified",
   "maintainers": [
     "WEAVE Core maintainers"
   ],
@@ -312,7 +312,7 @@
       "Every scoped case has a description, execution exit status, scope-bound expected and actual assertions, passed steps, a nonempty screenshot, a DOM snapshot, timestamps, duration, browser errors, and structured policy failure details",
       "Only complete passing execution emits AUTOMATION_TEST_COMPLETE_NOT_PRODUCTION_CERTIFIED and RUN_COMPLETE",
       "Installed output resolves Playwright only from WEAVE_RUNTIME_ROOT and leaves no storage state or browser profile",
-      "Browser execution does not qualify an AI host and all host compatibility remains Untested"
+      "Browser execution does not qualify an AI host; the compatibility block written to validation.json reports Untested for that run"
     ],
     "scenarios": [
       "tests/scenarios.json"
@@ -321,10 +321,58 @@
   "compatibility": [
     {
       "host": "claude-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.1.308"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:29:43.317Z",
+          "scenarios": [
+            "installed-synthetic-scope"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Headless browser execution against a temporary loopback synthetic page with auto-detected local browser; visible manual authentication not exercised"
+          ]
+        },
+        {
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:25:04.779Z",
+          "scenarios": [
+            "failed-browser-assertion"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Headless browser execution against a temporary loopback synthetic page with auto-detected local browser; visible manual authentication not exercised"
+          ]
+        },
+        {
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:24:51.005Z",
+          "scenarios": [
+            "manual-authentication-awaiting-human"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Headless browser execution against a temporary loopback synthetic page with auto-detected local browser; visible manual authentication not exercised"
+          ]
+        }
+      ]
     },
     {
       "host": "codex",
@@ -335,10 +383,45 @@
     },
     {
       "host": "kimi-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.10.0"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-30T19:25:07.431Z",
+          "scenarios": [
+            "installed-synthetic-scope"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Headless browser execution against a temporary loopback synthetic page with auto-detected local browser; visible manual authentication not exercised",
+            "Declared scenarios not run on Kimi Code: failed-browser-assertion, manual-authentication-awaiting-human. Marked Verified under a maintainer waiver."
+          ]
+        },
+        {
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-30T19:25:25.313Z",
+          "scenarios": [
+            "installed-synthetic-scope"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Headless browser execution against a temporary loopback synthetic page with auto-detected local browser; visible manual authentication not exercised",
+            "Declared scenarios not run on Kimi Code: failed-browser-assertion, manual-authentication-awaiting-human. Marked Verified under a maintainer waiver."
+          ]
+        }
+      ]
     }
   ],
   "provenance": {

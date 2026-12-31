@@ -2,7 +2,7 @@
 
 Maintainers curate capabilities and evidence; community submission never automatically changes maturity or compatibility.
 
-For public release operations, use [the public operations procedure](../release/public-operations.md). The project owner assigned public security and support coordination to the WEAVE maintainer (`NasigariJitesh`); final release approval and distribution remain separate decisions. The [historical Gate A governance model](../../releases/v0.1.0/gate-a/governance.md) applies only to its recorded internal scope. No `CODEOWNERS` file exists, and one must not be populated with inferred owners.
+For public release operations, use [the public operations procedure](../release/public-operations.md). The project owner assigned public security and support coordination to the WEAVE maintainer (`NasigariJitesh`); final release approval and distribution remain separate decisions. No `CODEOWNERS` file exists, and one must not be populated with inferred owners.
 
 ## Triage
 

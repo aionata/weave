@@ -2,15 +2,15 @@
 
 ## Policy objective
 
-WEAVE distributes its approved first-party asset set under the MIT License. Ownership is supported by the explicit maintainer declaration in `docs/release/ownership/ownership-declaration.md`; this is direct owner authorization, not independent legal verification.
+WEAVE distributes its approved first-party asset set under the MIT License. Ownership is supported by maintainer-reviewed provenance and redistribution records; this is direct owner authorization, not independent legal verification.
 
 No capability, example, reference, script, logo, dataset, or generated artifact enters the public WEAVE registry until its provenance, confidentiality, and redistribution status have been reviewed. This document is an engineering governance policy, not a legal opinion. Material uncertainty requires human ownership or legal review.
 
 ## Current licensing status
 
-The root `LICENSE` contains the MIT License with the maintainer-approved notice `Copyright (c) 2026 WEAVE maintainer`. The approved public set contains 673 first-party files, and `THIRD_PARTY_NOTICES.md` records non-bundled development dependency obligations. Registry entries expose MIT and generated host packages copy both notices.
+The root `LICENSE` contains the MIT License with the maintainer-approved notice `Copyright (c) 2026 WEAVE maintainer`, and `THIRD_PARTY_NOTICES.md` records non-bundled development dependency obligations. Registry entries expose MIT and generated host packages copy both notices.
 
-Ownership, public asset-set approval, root licensing and attribution are closed. Remaining release blockers are private security reporting, independent technical review, explicit host/platform scope, final frozen-commit scans, and final maintainer approval. Organization-specific implementations and source-repository links are excluded.
+Ownership, root licensing and attribution are closed. Remaining release blockers include independent technical review, explicit host/platform scope, final frozen-commit scans, and final maintainer approval. Organization-specific implementations and source-repository links are excluded.
 
 Applying MIT to WEAVE does not remove third-party license obligations or grant rights to employer, customer, host-vendor, brand, or upstream assets.
 
@@ -90,7 +90,7 @@ Synthetic replacements must be clearly labelled and must not reproduce confident
 
 ## Organization-specific material
 
-Organization-specific implementations, identifiers, private packages, endpoints, operational processes, and brand assets are excluded from canonical WEAVE capabilities and generated distributions. Historical organization-bound audit records are not part of WEAVE. Retained generic capabilities use neutral maintainer-owned provenance and the explicit owner declaration in `docs/release/ownership/`.
+Organization-specific implementations, identifiers, private packages, endpoints, operational processes, and brand assets are excluded from canonical WEAVE capabilities and generated distributions. Historical organization-bound audit records are not part of WEAVE. Retained generic capabilities use neutral maintainer-owned provenance and recorded redistribution approval.
 
 External behavior must use configurable MCP/plugin contracts with a no-provider fallback. No organization-specific dependency may be introduced as a default installation step.
 

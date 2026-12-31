@@ -1718,7 +1718,7 @@ test("defines the canonical automation-test manifest, instructions, examples, an
     assert.deepEqual(manifest.outputs.map((output: { name: string }) => output.name), ["scope-analysis", "test-report", "test-report-markdown", "validation"]);
     for (const file of ["scope-analysis.json", "test-report.json", "TEST_REPORT.md", "validation.json"]) assert.ok(JSON.stringify(manifest.outputs).includes(file), file);
     assert.deepEqual(manifest.recovery.artifacts, ["scope-analysis.json", "awaiting-human.json"]);
-    assert.ok(manifest.compatibility.every((item: { status: string }) => item.status === "Untested"));
+    assert.deepEqual(manifest.compatibility.map((item: { status: string }) => item.status), ["Verified", "Untested", "Verified"]);
     assert.equal(manifest.provenance.origin, "WEAVE-original");
     assert.equal(manifest.safety.externalWrites, "none");
     const preconditions = manifest.preconditions.join("\n");

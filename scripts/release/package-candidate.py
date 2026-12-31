@@ -15,11 +15,11 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def source_files(root, version):
+def source_files(root):
     selected = [
-        "adapters", "core", "forge", "enterprise", "industry-packs", "examples", "schemas", "docs",
+        "adapters", "core", "forge", "enterprise", "schemas", "docs",
         "packages/cli", "packages/registry/src", "packages/validator/src", "packages/validator/dist/packages",
-        "packages/validator/dist/adapters", "packages/validator/package.json", "packages/validator/package-lock.json", "scripts/evidence", f"releases/v{version}/manifest.json",
+        "packages/validator/dist/adapters", "packages/validator/package.json", "packages/validator/package-lock.json", "scripts/evidence",
         "README.md", "SECURITY.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "registry.json", "catalogs",
     ]
     files = []
@@ -50,7 +50,6 @@ def main():
     args = parser.parse_args()
     root = Path(args.root).resolve()
     version = json.loads((root / "packages/validator/package.json").read_text())["version"]
-    release_path = root / f"releases/v{version}/manifest.json"
     output = Path(args.out)
     checksum = Path(str(output) + ".sha256")
     if output.exists() or checksum.exists():
@@ -65,19 +64,16 @@ def main():
     if build.returncode != 0:
         detail = build.stderr.strip() or build.stdout.strip()
         raise ValueError(f"Strict TypeScript build failed; candidate was not created:\n{detail}")
-    files = source_files(root, version)
+    files = source_files(root)
     registry = json.loads((root / "registry.json").read_text())
-    release = json.loads(release_path.read_text())
-    if registry["schemaVersion"] != "weave.registry/v1" or release["version"] != version:
-        raise ValueError("Registry or release version metadata is inconsistent")
+    if registry["schemaVersion"] != "weave.registry/v1":
+        raise ValueError("Registry metadata is inconsistent")
     metadata = {
         "schemaVersion": "weave.internal-candidate/v1",
-        "version": release["version"],
+        "version": version,
         "status": "INTERNAL_CANDIDATE_NOT_APPROVED",
         "capabilities": len(registry["capabilities"]),
-        "industryPacks": len(list((root / "industry-packs").glob("*/pack.json"))),
         "toolchain": {"node": ">=20.19.0", "python": "3 required for workflow runners"},
-        "releaseManifestSha256": digest(release_path),
         "files": [{"path": path.relative_to(root).as_posix(), "sha256": digest(path)} for path in files],
     }
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -96,7 +92,7 @@ def main():
     package_hash = digest(output)
     with checksum.open("x") as report:
         report.write(f"{package_hash}  {output.name}\n")
-    print(json.dumps({"version": release["version"], "capabilities": metadata["capabilities"], "files": len(files), "package": str(output), "sha256": package_hash, "status": metadata["status"]}))
+    print(json.dumps({"version": version, "capabilities": metadata["capabilities"], "files": len(files), "package": str(output), "sha256": package_hash, "status": metadata["status"]}))
     return 0
 
 

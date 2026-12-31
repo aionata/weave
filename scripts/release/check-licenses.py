@@ -29,10 +29,6 @@ def main():
             manifest = json.loads(path.read_text())
             if manifest.get("distribution", {}).get("public") and manifest.get("provenance", {}).get("redistribution") != "Safe to proceed":
                 blockers.append(f"Public capability lacks redistribution approval: {path.relative_to(ROOT)}")
-    for path in (ROOT / "industry-packs").glob("*/pack.json"):
-        manifest = json.loads(path.read_text())
-        if "ownership review required" in manifest.get("license", "").lower():
-            blockers.append(f"Industry pack ownership review pending: {path.relative_to(ROOT)}")
     result = {"publicReleaseApproved": not blockers, "blockers": sorted(set(blockers)), "licenseScanType": "manifest-and-root-license-check", "legalReviewCompleted": False}
     print(json.dumps(result, indent=2))
     return 1 if args.release and blockers else 0

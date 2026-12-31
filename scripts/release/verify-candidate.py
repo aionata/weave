@@ -46,9 +46,7 @@ def validate_metadata(metadata):
         "version": str,
         "status": str,
         "capabilities": int,
-        "industryPacks": int,
         "toolchain": dict,
-        "releaseManifestSha256": str,
         "files": list,
     }
     for name, kind in fields.items():
@@ -56,7 +54,7 @@ def validate_metadata(metadata):
             raise ValueError(f"Candidate metadata has a missing or invalid field: {name}")
     if metadata["schemaVersion"] != "weave.internal-candidate/v1" or metadata["status"] != "INTERNAL_CANDIDATE_NOT_APPROVED":
         raise ValueError("Candidate identity or approval metadata is invalid")
-    if metadata["capabilities"] < 0 or metadata["industryPacks"] < 0:
+    if metadata["capabilities"] < 0:
         raise ValueError("Candidate metadata inventory counts cannot be negative")
     for item in metadata["files"]:
         if not isinstance(item, dict) or not isinstance(item.get("path"), str) or not isinstance(item.get("sha256"), str):
@@ -65,13 +63,7 @@ def validate_metadata(metadata):
             raise ValueError(f"Candidate metadata contains an invalid file hash: {item['path']}")
 
 
-def validate_release(archive, metadata):
-    release_bytes = archive.read(f"releases/v{metadata['version']}/manifest.json")
-    release = json.loads(release_bytes)
-    if release.get("schemaVersion") != "weave.release/v1" or release.get("version") != metadata["version"]:
-        raise ValueError("Candidate version does not match the packaged release manifest")
-    if hashlib.sha256(release_bytes).hexdigest() != metadata["releaseManifestSha256"]:
-        raise ValueError("Candidate release-manifest hash is inconsistent")
+def validate_inventory(archive, metadata):
     for name, label in [("packages/cli/package.json", "CLI"), ("packages/validator/package.json", "Validator")]:
         package = json.loads(archive.read(name))
         if package.get("version") != metadata["version"]:
@@ -79,15 +71,9 @@ def validate_release(archive, metadata):
     registry = json.loads(archive.read("registry.json"))
     if registry.get("schemaVersion") != "weave.registry/v1" or not isinstance(registry.get("capabilities"), list):
         raise ValueError("Packaged canonical registry is malformed")
-    catalog = json.loads(archive.read("catalogs/industry-packs.json"))
-    if catalog.get("schemaVersion") != "weave.catalog/v1" or not isinstance(catalog.get("packs"), list):
-        raise ValueError("Packaged industry-pack catalog is malformed")
     capabilities = len(registry["capabilities"])
-    packs = len(catalog["packs"])
-    if metadata["capabilities"] != capabilities or release.get("capabilities") != capabilities:
+    if metadata["capabilities"] != capabilities:
         raise ValueError(f"Candidate capability count does not match the canonical registry: {capabilities}")
-    if metadata["industryPacks"] != packs or release.get("industryPacks") != packs:
-        raise ValueError(f"Candidate industry-pack count does not match the canonical catalog: {packs}")
 
 
 def main():
@@ -131,7 +117,7 @@ def main():
         for item in listed:
             if hashlib.sha256(archive.read(item["path"])).hexdigest() != item["sha256"]:
                 raise ValueError(f"Candidate file integrity check failed: {item['path']}")
-        validate_release(archive, metadata)
+        validate_inventory(archive, metadata)
         extracted = None
         if args.extract:
             destination = Path(args.extract)

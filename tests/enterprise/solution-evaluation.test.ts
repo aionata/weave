@@ -8,7 +8,7 @@ import { validateCapabilities } from "../../packages/validator/src/validate.js";
 
 const root = resolve(import.meta.dirname, "../../../../..");
 const runner = resolve(root, "enterprise/workflows/solution-evaluation/scripts/run-workflow.py");
-const candidate = resolve(root, "examples/enterprise/solution-evaluation/candidate.json");
+const candidate = resolve(root, "tests/fixtures/workflow-inputs/candidate.json");
 
 function run(args: string[]): SpawnSyncReturns<string> {
     return spawnSync("python3", [runner, ...args], { encoding: "utf8" });

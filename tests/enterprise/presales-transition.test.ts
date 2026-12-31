@@ -9,8 +9,8 @@ import { validateCapabilities } from "../../packages/validator/src/validate.js";
 const root = resolve(import.meta.dirname, "../../../../..");
 const proposalRunner = resolve(root, "enterprise/workflows/rfp-to-technical-proposal/scripts/run-workflow.py");
 const transitionRunner = resolve(root, "enterprise/workflows/poc-to-production/scripts/run-workflow.py");
-const rfp = resolve(root, "examples/enterprise/rfp-to-technical-proposal/rfp.json");
-const poc = resolve(root, "examples/enterprise/poc-to-production/poc.json");
+const rfp = resolve(root, "tests/fixtures/workflow-inputs/rfp.json");
+const poc = resolve(root, "tests/fixtures/workflow-inputs/poc.json");
 
 function outputRoot(t: TestContext): string {
     const directory = mkdtempSync(join(tmpdir(), "weave-transition-"));

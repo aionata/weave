@@ -145,7 +145,8 @@ test("internal candidate packages are deterministic, inspectable, and reject tam
         assert.equal(report.version, candidateVersion);
         assert.equal(report.capabilities, capabilityCount);
         assert.equal(report.integrityVerified, true);
-        assert.ok(report.files > 500);
+        assert.ok(report.files > 400);
+        assert.equal(report.files, archiveNames(packagePath).length - 1);
     }
     const files = archiveNames(one);
     assert.ok(files.includes("weave-candidate.json"));
@@ -184,11 +185,6 @@ test("candidate packaging follows the declared package version", t => {
         if (value.packages?.[""]) value.packages[""].version = "0.1.1";
         writeFileSync(packagePath, JSON.stringify(value, null, 2) + "\n");
     }
-    const releaseDirectory = join(sourceCopy, "releases/v0.1.1");
-    mkdirSync(releaseDirectory, { recursive: true });
-    const release = JSON.parse(readFileSync(join(sourceCopy, "releases/v0.1.0/manifest.json"), "utf8"));
-    release.version = "0.1.1";
-    writeFileSync(join(releaseDirectory, "manifest.json"), JSON.stringify(release, null, 2) + "\n");
     npm(sourceCopy);
     const packagePath = join(directory, "scoped.zip");
     build(sourceCopy, packagePath);
@@ -196,8 +192,7 @@ test("candidate packaging follows the declared package version", t => {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(JSON.parse(result.stdout).version, "0.1.1");
     const names = archiveNames(packagePath);
-    assert.ok(names.includes("releases/v0.1.1/manifest.json"));
-    assert.equal(names.includes("releases/v0.1.0/manifest.json"), false);
+    assert.equal(names.some(name => name.startsWith("releases/") || name.startsWith("examples/")), false);
 });
 
 test("packaging rebuilds modified TypeScript and stops on build failure without overwriting artifacts", t => {
@@ -364,13 +359,14 @@ test("candidate metadata is checked against packaged runtime and canonical inven
     const directory = fixture(t);
     const valid = join(directory, "valid.zip");
     build(root, valid);
+    assert.equal("industryPacks" in JSON.parse(archiveText(valid, "weave-candidate.json")), false);
+    assert.equal(archiveNames(valid).some(name => name.startsWith("industry-packs/") || name === "catalogs/industry-packs.json" || name === "schemas/industry-pack.schema.json"), false);
     const cases: { name: string; mutation: PackageMutation; diagnostic: RegExp }[] = [
         { name: "candidate version mismatch", mutation: { metadata: { version: "9.9.9" } }, diagnostic: /version|release/i },
         { name: "CLI version mismatch", mutation: { fileVersions: { "packages/cli/package.json": "9.9.9" } }, diagnostic: /CLI|version/i },
         { name: "validator version mismatch", mutation: { fileVersions: { "packages/validator/package.json": "9.9.9" } }, diagnostic: /validator|version/i },
         { name: "incorrect capability count", mutation: { metadata: { capabilities: 999 } }, diagnostic: /capabilit/i },
-        { name: "incorrect industry-pack count", mutation: { metadata: { industryPacks: 999 } }, diagnostic: /industry|pack/i },
-        { name: "negative counts", mutation: { metadata: { capabilities: -1, industryPacks: -1 } }, diagnostic: /metadata|count|negative/i },
+        { name: "negative counts", mutation: { metadata: { capabilities: -1 } }, diagnostic: /metadata|count|negative/i },
         { name: "malformed metadata", mutation: { rawMetadata: "{" }, diagnostic: /JSON|metadata|Expecting/i },
         { name: "missing required metadata", mutation: { removeMetadata: ["version"] }, diagnostic: /metadata|version/i },
     ];
@@ -420,7 +416,7 @@ test("clean consumers validate identical packages and execute installed workflow
         const connectorTarget = join(directory, "connector-installed");
         install(consumer, connectorTarget, "weave.enterprise.api-to-reusable-connector");
         const connectorOutput = join(directory, "connector-output");
-        const connector = run("python3", [join(connectorTarget, "weave/workflows/api-to-reusable-connector/scripts/run-workflow.py"), "--spec", join(consumer, "examples/enterprise/api-to-reusable-connector/api.json"), "--out", connectorOutput], consumer);
+        const connector = run("python3", [join(connectorTarget, "weave/workflows/api-to-reusable-connector/scripts/run-workflow.py"), "--spec", resolve(root, "tests/fixtures/workflow-inputs/api.json"), "--out", connectorOutput], consumer);
         assert.equal(connector.status, 0, connector.stderr);
         assert.equal(JSON.parse(readFileSync(join(connectorOutput, "validation.json"), "utf8")).status, "CONNECTOR_COMPLETE_NOT_PRODUCTION_VERIFIED");
         assert.ok(JSON.parse(readFileSync(join(connectorOutput, "06-contract-tests.json"), "utf8")).reports.every((item: { status: number }) => item.status === 0));

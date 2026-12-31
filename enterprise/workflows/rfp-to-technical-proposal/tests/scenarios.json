@@ -5,7 +5,7 @@
     {
       "id": "synthetic",
       "input": {
-        "rfp": "examples/enterprise/rfp-to-technical-proposal/rfp.json"
+        "rfp": "tests/fixtures/workflow-inputs/rfp.json"
       },
       "expected": {
         "status": "PROPOSAL_DRAFT_AWAITING_APPROVAL",

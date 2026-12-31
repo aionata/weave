@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Semantic version to validate, for example 0.1.0
+        description: Semantic version to validate, for example 1.0.0
         required: true
 permissions:
   contents: read
@@ -32,9 +32,10 @@ jobs:
       - run: node packages/validator/dist/packages/registry/src/cli.js
       - run: git diff --exit-code -- registry.json catalogs
       - run: python3 scripts/release/validate-generated.py
-      - run: python3 industry-packs/scripts/validate-packs.py
       - run: python3 scripts/security/scan-secrets.py
       - run: python3 scripts/release/check-licenses.py --release
+      - run: python3 scripts/release/build-release.py --version "${{ inputs.version }}"
+      - run: git diff --exit-code -- releases
       - run: python3 scripts/release/check-release.py --version "${{ inputs.version }}"
       - name: Confirm reviewed tag
         run: git tag --points-at HEAD | grep -Fx "v${{ inputs.version }}"

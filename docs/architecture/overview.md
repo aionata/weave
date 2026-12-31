@@ -20,7 +20,7 @@ WEAVE uses a **layered canonical monorepo**. One validated registry describes ca
 2. Shared implementations belong to Core, regardless of how many editions consume them.
 3. Forge and Enterprise own specialized capabilities, not copies of Core.
 4. Workflows compose capability references; they do not embed duplicate skill procedures.
-5. Industry packs provide domain knowledge and evaluation assets, not implementation skills.
+5. Canonical examples and tests stay within their owning capability; shared behavioral fixtures live under `tests/fixtures/`.
 6. Canonical content is host-neutral wherever the capability permits.
 7. Host-specific syntax, lifecycle behavior, and packaging belong to adapters or isolated runtimes.
 8. Dependencies, credentials, fallbacks, maturity, provenance, and compatibility are explicit.
@@ -37,7 +37,6 @@ flowchart LR
         Core["WEAVE Core"]
         Forge["WEAVE Forge"]
         Enterprise["WEAVE Enterprise"]
-        Packs["Industry packs"]
         Runtimes["Isolated optional runtimes"]
     end
 
@@ -64,7 +63,6 @@ WEAVE has no runtime, build, or installation dependency on an external source re
 | Core | General reusable engineering capabilities and shared standards | Product-specific or customer-specific specializations |
 | Forge | Product and software-delivery capabilities | Copies of shared Core procedures |
 | Enterprise | Enterprise solution-engineering capabilities | Forge/Core duplicates or assumed customer facts |
-| Industry packs | Glossaries, processes, reference architectures, synthetic scenarios, evaluation data | Implementation skills or compliance claims |
 | Capability registry | Validated identities, metadata, versions, dependencies, maturity, provenance, compatibility | Hand-maintained copies of manifest data |
 | Workflow definitions | Ordered composition, gates, failure handling, recovery, outputs | Hidden implementations of referenced skills |
 | Host adapters | Native generation, capability detection, fallbacks, compatibility reporting | Canonical engineering knowledge |
@@ -101,7 +99,6 @@ enterprise/
 ├── integrations/
 └── catalog.json                  # generated
 
-industry-packs/<pack>/
 runtimes/<runtime>/               # optional isolated, provider-neutral engines if admitted
 adapters/<host>/
 packages/
@@ -127,13 +124,10 @@ Allowed implementation dependencies flow toward shared ownership:
 flowchart BT
     Forge --> Core
     Enterprise --> Core
-    Packs -. knowledge and evaluation references .-> Core
-    ForgePacks["Forge workflows"] -. may use .-> Packs
-    Enterprise -. may use .-> Packs
     Runtimes -. declared composition .-> Core
 ```
 
-Core must not depend on Forge or Enterprise. Forge and Enterprise must not depend on each other's implementations; a genuinely shared capability is promoted to Core. Industry packs may declare compatible workflows and evaluation targets but must not contain copies of their procedures.
+Core must not depend on Forge or Enterprise. Forge and Enterprise must not depend on each other's implementations; a genuinely shared capability is promoted to Core.
 
 Dependencies are resolved by stable capability ID and semantic-version constraint. Required dependencies stop installation when unresolved. Optional dependencies require a documented fallback or an explicitly unavailable result. Cycles are validation errors.
 
@@ -174,7 +168,7 @@ WEAVE is curated. A contribution must include:
 - Host support claims and actual evidence, or `Untested` status.
 - Maintainer review before registry inclusion.
 
-Community capabilities use publisher namespaces and cannot automatically become official or Verified. Industry packs follow the same review model and must label synthetic content and jurisdiction-specific review needs.
+Community capabilities use publisher namespaces and cannot automatically become official or Verified. Synthetic content and jurisdiction-specific review needs must be labelled where applicable.
 
 ## Alternatives considered
 

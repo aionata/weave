@@ -44,7 +44,7 @@ test("list, search, info, and compatibility use registry metadata and filters", 
     const info = run(["info", "weave.design.find-usage", "--json"]);
     assert.equal(JSON.parse(info.stdout).version, "1.0.0");
     const compatibility = run(["compatibility", "--host", "kimi-code", "--json"]);
-    assert.ok(JSON.parse(compatibility.stdout).every((item: { status: string }) => item.status === "Untested"));
+    assert.ok(JSON.parse(compatibility.stdout).every((item: { status: string }) => item.status === "Verified"));
 });
 
 test("install defaults to a dry run and shows owned file changes without writing", t => {

@@ -16,7 +16,7 @@ Runners must validate all input before writing, refuse destructive overwrites, p
 
 ```sh
 python3 enterprise/workflows/poc-to-production/scripts/run-workflow.py \
-  --poc examples/enterprise/poc-to-production/poc.json \
+  --poc tests/fixtures/workflow-inputs/poc.json \
   --out /tmp/weave-transition-demo
 ```
 

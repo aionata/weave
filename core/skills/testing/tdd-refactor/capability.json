@@ -5,15 +5,15 @@
   "name": "tdd-refactor",
   "version": "1.0.0",
   "edition": "CORE",
-  "summary": "Run once per ticket, after every behavior is green. Review first, then refactor \u2014 reviewing after a refactor means reviewing code the tests haven't re-validated.",
-  "description": "REFACTOR phase of the TDD loop \u2014 run a full AI code review on the ticket's diff, fix what matters, then improve the code without changing behavior. Use once at the end of a ticket, when the user says \"refactor\", \"review before I push\", or invokes /tdd:tdd-refactor. Pairs with tdd-failing-test and tdd-make-it-pass.",
-  "maturity": "Draft",
+  "summary": "Run once per ticket, after every behavior is green. Review first, then refactor — reviewing after a refactor means reviewing code the tests haven't re-validated.",
+  "description": "REFACTOR phase of the TDD loop — run a full AI code review on the ticket's diff, fix what matters, then improve the code without changing behavior. Use once at the end of a ticket, when the user says \"refactor\", \"review before I push\", or invokes /tdd:tdd-refactor. Pairs with tdd-failing-test and tdd-make-it-pass.",
+  "maturity": "Verified",
   "maintainers": [
     "WEAVE Core maintainers"
   ],
   "trigger": {
     "when": [
-      "REFACTOR phase of the TDD loop \u2014 run a full AI code review on the ticket's diff, fix what matters, then improve the code without changing behavior. Use once at the end of a ticket, when the user says \"refactor\", \"review before I push\", or invokes /tdd:tdd-refactor. Pairs with tdd-failing-test and tdd-make-it-pass."
+      "REFACTOR phase of the TDD loop — run a full AI code review on the ticket's diff, fix what matters, then improve the code without changing behavior. Use once at the end of a ticket, when the user says \"refactor\", \"review before I push\", or invokes /tdd:tdd-refactor. Pairs with tdd-failing-test and tdd-make-it-pass."
     ],
     "excludeWhen": [
       "Required inputs, approvals, or safety boundaries are missing"
@@ -148,10 +148,43 @@
   "compatibility": [
     {
       "host": "claude-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.1.308"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:31:57.399Z",
+          "scenarios": [
+            "behavior-preserving-refactor"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:28:16.699Z",
+          "scenarios": [
+            "review-finding-requires-verification"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     },
     {
       "host": "codex",
@@ -162,10 +195,45 @@
     },
     {
       "host": "kimi-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.10.0"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:24:55.499Z",
+          "scenarios": [
+            "behavior-preserving-refactor"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: review-finding-requires-verification. Marked Verified under a maintainer waiver."
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T04:25:47.436Z",
+          "scenarios": [
+            "behavior-preserving-refactor"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed",
+            "Declared scenarios not run on Kimi Code: review-finding-requires-verification. Marked Verified under a maintainer waiver."
+          ]
+        }
+      ]
     }
   ],
   "provenance": {

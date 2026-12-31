@@ -5,15 +5,15 @@
   "name": "context-audit",
   "version": "1.0.0",
   "edition": "CORE",
-  "summary": "Audit a repository's whole context surface against context-engineering theory, then report findings and draft proposed edits for the user to approve. Use four independent reviewers\u2014one per principle dimension\u2014and merge their findings into a",
-  "description": "Audit a repository's entire context surface \u2014 root and nested CLAUDE.md, AGENTS.md/GEMINI.md, skills, and memory \u2014 against context-engineering theory (the six context types and the static-vs-dynamic tradeoff). Use whenever the user wants to evaluate, review, lint, clean up, or shrink a CLAUDE.md or any agent instruction file; asks whether their context is bloated, stale, contradictory, or well-structured; wants to know what belongs in static context vs. a skill/reference/memory; or mentions \"context engineering\", \"context audit\", \"is my CLAUDE.md any good\", \"trim my instructions\", or \"what should I extract from CLAUDE.md\". Reports findings and drafts proposed edits for approval \u2014 it never rewrites files on its own.",
-  "maturity": "Draft",
+  "summary": "Audit a repository's whole context surface against context-engineering theory, then report findings and draft proposed edits for the user to approve. Use four independent reviewers—one per principle dimension—and merge their findings into a",
+  "description": "Audit a repository's entire context surface — root and nested CLAUDE.md, AGENTS.md/GEMINI.md, skills, and memory — against context-engineering theory (the six context types and the static-vs-dynamic tradeoff). Use whenever the user wants to evaluate, review, lint, clean up, or shrink a CLAUDE.md or any agent instruction file; asks whether their context is bloated, stale, contradictory, or well-structured; wants to know what belongs in static context vs. a skill/reference/memory; or mentions \"context engineering\", \"context audit\", \"is my CLAUDE.md any good\", \"trim my instructions\", or \"what should I extract from CLAUDE.md\". Reports findings and drafts proposed edits for approval — it never rewrites files on its own.",
+  "maturity": "Verified",
   "maintainers": [
     "WEAVE Core maintainers"
   ],
   "trigger": {
     "when": [
-      "Audit a repository's entire context surface \u2014 root and nested CLAUDE.md, AGENTS.md/GEMINI.md, skills, and memory \u2014 against context-engineering theory (the six context types and the static-vs-dynamic tradeoff). Use whenever the user wants to evaluate, review, lint, clean up, or shrink a CLAUDE.md or any agent instruction file; asks whether their context is bloated, stale, contradictory, or well-structured; wants to know what belongs in static context vs. a skill/reference/memory; or mentions \"context engineering\", \"context audit\", \"is my CLAUDE.md any good\", \"trim my instructions\", or \"what should I extract from CLAUDE.md\". Reports findings and drafts proposed edits for approval \u2014 it never rewrites files on its own."
+      "Audit a repository's entire context surface — root and nested CLAUDE.md, AGENTS.md/GEMINI.md, skills, and memory — against context-engineering theory (the six context types and the static-vs-dynamic tradeoff). Use whenever the user wants to evaluate, review, lint, clean up, or shrink a CLAUDE.md or any agent instruction file; asks whether their context is bloated, stale, contradictory, or well-structured; wants to know what belongs in static context vs. a skill/reference/memory; or mentions \"context engineering\", \"context audit\", \"is my CLAUDE.md any good\", \"trim my instructions\", or \"what should I extract from CLAUDE.md\". Reports findings and drafts proposed edits for approval — it never rewrites files on its own."
     ],
     "excludeWhen": [
       "Required inputs, approvals, or safety boundaries are missing"
@@ -137,10 +137,43 @@
   "compatibility": [
     {
       "host": "claude-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.1.308"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:34:05.650Z",
+          "scenarios": [
+            "six-context-types"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.1.308",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:21:22.609Z",
+          "scenarios": [
+            "proposed-edit-requires-approval"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Claude Code 2.1.308 on macOS (arm64) with synthetic scenarios only, one session per scenario; Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     },
     {
       "host": "codex",
@@ -151,10 +184,73 @@
     },
     {
       "host": "kimi-code",
-      "status": "Untested",
-      "hostVersions": [],
-      "adapterVersion": null,
-      "evidence": []
+      "status": "Verified",
+      "hostVersions": [
+        "2.10.0"
+      ],
+      "adapterVersion": "0.1.0",
+      "evidence": [
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-30T19:28:25.520Z",
+          "scenarios": [
+            "six-context-types"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-30T19:29:38.744Z",
+          "scenarios": [
+            "six-context-types"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:09:21.549Z",
+          "scenarios": [
+            "proposed-edit-requires-approval"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        },
+        {
+          "type": "actual-host-execution",
+          "hostVersion": "2.10.0",
+          "adapterVersion": "0.1.0",
+          "executedAt": "2026-12-31T05:10:04.378Z",
+          "scenarios": [
+            "proposed-edit-requires-approval"
+          ],
+          "result": "passed",
+          "limitations": [
+            "Qualified on Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios only; Claude Code, Codex, Linux, and Windows remain Untested",
+            "No live external providers, production credentials, external deployments, notifications, or production writes were used",
+            "Visible manual authentication, production certification, and public release approval are not claimed"
+          ]
+        }
+      ]
     }
   ],
   "provenance": {

@@ -16,7 +16,6 @@ There is one physical implementation of every capability. “Shared” describes
 | **Core** | All engineering users | Git/review/testing workflows, software design, repository understanding, reusable quality practices, shared agents/integrations, common standards | Product discovery deliverables, consulting handover, presales, customer-specific solution patterns |
 | **Forge** | Product engineers, full-stack developers, founders, consultants | Product discovery, requirements, MVP delivery, full-stack/AI application engineering, client delivery, deployment preparation | Generic Git/TDD/review implementations, enterprise presales and production-transition frameworks |
 | **Enterprise** | Solutions engineers/architects, AI automation architects, enterprise consultants | Enterprise discovery, solution architecture, agentic-solution evaluation, POC engineering, enterprise connectors, business value, presales, production transition | Generic implementation skills, startup/client workflows, unsupported customer claims |
-| **Industry packs** | Domain solution teams | Terminology, process knowledge, typical systems, integration patterns, reference architectures, KPIs, discovery questions, synthetic scenarios, evaluation datasets | Executable implementations, certifications, jurisdiction-neutral legal/compliance claims |
 | **Optional runtimes** | Users of a specific execution platform | Engines, durable state, locking, lifecycle orchestration, generators, runtime-specific skills | Arbitrary duplication of Core skills or direct edits to generated output |
 
 ## Reuse patterns
@@ -65,24 +64,9 @@ These examples illustrate boundaries, not Task 1.2 classifications:
 | Optional stateful runtimes | Isolated provider-neutral packages, not ordinary Core skills | Ownership, generation, state and native-host behavior |
 | Production readiness | Visibly partial specialized package if admitted | Eight missing checks remain explicit; no full-readiness claim |
 
-## Industry-pack contract
-
-Industry packs provide context to discovery, architecture, evaluation, and demonstration workflows. A pack may contain:
-
-- Glossary and common business processes.
-- Typical systems and integration patterns.
-- Reference architectures and relevant KPIs.
-- Discovery questions and synthetic demo scenarios.
-- Evaluation datasets and expected analysis dimensions.
-- Regulatory considerations and mandatory human-review points.
-
-A pack must not contain a copied implementation skill. Instead, it declares compatible capability IDs and supplies domain inputs to them.
-
-Telecom and Enterprise IT are the initial packs. Financial Services and Healthcare require jurisdiction-specific review labels and human decision gates. No pack is a certification or legal-advice product.
-
 ## Workflow ownership
 
-A workflow belongs to the edition that owns its primary user outcome. Its stages may reference capabilities from Core and approved packs but may not reach into the other edition's implementation tree.
+A workflow belongs to the edition that owns its primary user outcome. Its stages may reference capabilities from Core but may not reach into the other edition's implementation tree.
 
 Every workflow declares:
 
@@ -102,7 +86,6 @@ Validation must reject:
 - Duplicate stable IDs or duplicate authoritative implementations.
 - Core dependencies on Forge or Enterprise.
 - Forge/Enterprise implementation dependencies on each other.
-- Industry-pack implementation skills.
 - Host-specific paths in a capability classified as host-neutral.
 - Undeclared required integrations, scripts, credentials, or runtime tools.
 - Compatibility claims unsupported by recorded evidence.

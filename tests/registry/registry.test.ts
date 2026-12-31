@@ -20,19 +20,13 @@ test("discovers canonical manifests once with stable IDs and dependency metadata
     assert.deepEqual(capabilities.map(item => item.id), [...capabilities.map(item => item.id)].sort());
 });
 
-test("generates searchable edition catalogues and industry-pack catalogue from manifests", t => {
+test("generates searchable edition catalogues without industry packs", t => {
     const directory = output(t);
     const report = generateCatalogues(root, directory);
     const all = JSON.parse(readFileSync(join(directory, "catalogs/all.json"), "utf8"));
-    const core = JSON.parse(readFileSync(join(directory, "catalogs/core.json"), "utf8"));
-    const enterprise = JSON.parse(readFileSync(join(directory, "catalogs/enterprise.json"), "utf8"));
-    const packs = JSON.parse(readFileSync(join(directory, "catalogs/industry-packs.json"), "utf8"));
-    assert.ok(all.capabilities.length > 50);
-    assert.ok(core.capabilities.every((item: { edition: string }) => item.edition === "CORE"));
-    assert.ok(enterprise.capabilities.every((item: { edition: string }) => item.edition === "ENTERPRISE"));
-    assert.equal(packs.packs.length, 6);
-    assert.ok(all.capabilities.every((item: { license: string; compatibility: unknown[] }) => item.license === "MIT" && item.compatibility));
-    assert.equal(report.duplicateIds, 0);
+    assert.equal(all.capabilities.length, 75);
+    assert.equal(existsSync(join(directory, "catalogs/industry-packs.json")), false);
+    assert.deepEqual(report, { capabilities: 75, duplicateIds: 0 });
 });
 
 test("registry generation is deterministic and refuses duplicate IDs", t => {

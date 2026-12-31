@@ -8,7 +8,7 @@ import { validateCapabilities } from "../../packages/validator/src/validate.js";
 
 const root = resolve(import.meta.dirname, "../../../../..");
 const cli = resolve(root, "packages/validator/dist/packages/cli/src/cli.js");
-const spec = resolve(root, "examples/enterprise/api-to-reusable-connector/api.json");
+const spec = resolve(root, "tests/fixtures/workflow-inputs/api.json");
 const expectedArtifacts = ["01-discovery.md", "02-contract-auth.md", "03-data-mapping.json", "04-implementation.json", "05-reliability.json", "06-contract-tests.json", "07-handover.md", "08-approval.md", "validation.json"];
 
 function snapshot(directory: string): Record<string, string> {
