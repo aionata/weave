@@ -20,4 +20,4 @@ The runner starts the API on an ephemeral port, performs real HTTP calls, checks
 
 ## Limits
 
-No production deployment, external notification, live vulnerability scan, customer outcome, or host compatibility claim is made. Human approval remains pending.
+No production deployment, external notification, live vulnerability scan, customer outcome, or host compatibility claim is made. Human sign-off is not recorded.

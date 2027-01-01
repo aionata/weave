@@ -1035,7 +1035,7 @@ test("production CLI writes complete and failed Chromium reports without partial
     assert.equal(completeValidation.status, "AUTOMATION_TEST_COMPLETE_NOT_PRODUCTION_CERTIFIED");
     assert.equal(completeValidation.productionReadiness, false);
     assert.equal(completeValidation.manualAuthenticationConfirmed, false);
-    assert.deepEqual(completeValidation.approval, { status: "pending", inferred: false });
+    assert.deepEqual(completeValidation.approval, { status: "not-recorded", inferred: false });
     assert.deepEqual(completeValidation.compatibility, [
         { host: "claude-code", status: "Untested" },
         { host: "codex", status: "Untested" },
@@ -1074,7 +1074,7 @@ test("production CLI writes complete and failed Chromium reports without partial
     assert.notEqual(failed.result.status, 0);
     const failedValidation = JSON.parse(readFileSync(join(failed.output, "validation.json"), "utf8"));
     assert.equal(failedValidation.status, "AUTOMATION_TEST_FAILED");
-    assert.equal(failedValidation.approval.status, "pending");
+    assert.equal(failedValidation.approval.status, "not-recorded");
     assert.equal(failedValidation.cases.length, 1);
     assert.equal(failedValidation.cases[0].passed, false);
     assert.equal(failedValidation.cases[0].expected[0].value, "Missing Text");
@@ -1873,7 +1873,7 @@ test("installed automation-test output runs from an extracted candidate with enf
     assert.equal(validation.scopeHash, analysis.scopeHash);
     assert.equal(validation.status, "AUTOMATION_TEST_COMPLETE_NOT_PRODUCTION_CERTIFIED");
     assert.equal(validation.productionReadiness, false);
-    assert.deepEqual(validation.approval, { status: "pending", inferred: false });
+    assert.deepEqual(validation.approval, { status: "not-recorded", inferred: false });
     assert.ok(validation.compatibility.every((item: { status: string }) => item.status === "Untested"));
     assert.equal(validation.cases.length, 1);
     assert.equal(validation.cases[0].passed, true);

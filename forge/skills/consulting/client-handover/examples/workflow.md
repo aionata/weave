@@ -14,6 +14,6 @@ Expected:
 {
   "setupIncluded": true,
   "limitationsIncluded": true,
-  "approvalStatus": "pending"
+  "approvalStatus": "not-recorded"
 }
 ```

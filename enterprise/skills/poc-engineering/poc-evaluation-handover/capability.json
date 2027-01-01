@@ -31,7 +31,7 @@
     {
       "name": "poc-evaluation-handover",
       "type": "object",
-      "description": "Evaluation, demo instructions, limitations, and pending approval decision"
+      "description": "Evaluation, demo instructions, limitations, and sign-off record"
     }
   ],
   "dependencies": {

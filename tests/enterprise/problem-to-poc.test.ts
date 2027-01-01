@@ -59,7 +59,7 @@ test("installed workflow executes on generated Claude, Codex, and Kimi output wi
         assert.equal(validation.status, "POC_COMPLETE_NOT_PRODUCTION_READY");
         assert.equal(validation.implementationExecuted, true);
         assert.equal(validation.deploymentExecuted, false);
-        assert.equal(validation.approval.status, "pending");
+        assert.equal(validation.approval.status, "not-recorded");
         assert.equal(validation.compatibility.every((item: Record<string, unknown>) => item.status === "Untested"), true);
     }
 });

@@ -8,7 +8,7 @@
         "rfp": "tests/fixtures/workflow-inputs/rfp.json"
       },
       "expected": {
-        "status": "PROPOSAL_DRAFT_AWAITING_APPROVAL",
+        "status": "PROPOSAL_DRAFT",
         "externalWrites": false
       }
     }

@@ -8,7 +8,7 @@
         "poc": "tests/fixtures/workflow-inputs/poc.json"
       },
       "expected": {
-        "status": "TRANSITION_PLAN_COMPLETE_AWAITING_APPROVAL",
+        "status": "TRANSITION_PLAN_COMPLETE",
         "externalWrites": false
       }
     }

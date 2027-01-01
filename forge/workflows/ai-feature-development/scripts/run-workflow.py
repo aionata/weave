@@ -136,7 +136,7 @@ All operations are deterministic and make no external writes.
 
 No production provider integration, model deployment, or external launch is executed.
 """)
-    (output / "08-approval.md").write_text("""# AI feature approval: pending
+    (output / "08-approval.md").write_text("""# AI feature sign-off
 
 Human approval is required to confirm retrieval quality, citation correctness, evaluation evidence, cost/latency evidence, and production integration decisions. Planning and synthetic evaluation are not production approval.
 """)
@@ -145,7 +145,7 @@ Human approval is required to confirm retrieval quality, citation correctness, e
         "workflowId": "ai-feature-development",
         "status": "AI_FEATURE_PLAN_COMPLETE_NOT_PRODUCTION_DELIVERED" if not failures else "EVALUATION_FAILED",
         "executedAt": datetime.now(timezone.utc).isoformat(),
-        "stages": [{"id": stage, "result": "passed" if stage != "approve-ai-feature" else "pending"} for stage in STAGES],
+        "stages": [{"id": stage, "result": "passed" if stage != "approve-ai-feature" else "not-recorded"} for stage in STAGES],
         "implementationExecuted": True,
         "productionImplementationExecuted": False,
         "deploymentExecuted": False,
@@ -153,7 +153,7 @@ Human approval is required to confirm retrieval quality, citation correctness, e
         "externalWrites": False,
         "syntheticData": True,
         "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]],
-        "approval": {"status": "pending", "inferred": False},
+        "approval": {"status": "not-recorded", "inferred": False},
     }
     (output / "validation.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps({"status": validation["status"], "stages": len(STAGES), "failures": len(failures), "output": str(output)}))

@@ -4,9 +4,9 @@
 
 - Synthetic brief, PRD, architecture, working API, tests, deployment plan, and security review.
 - Reproducible demo runner and execution evidence.
-- Known limitations and pending human decisions.
+- Known limitations and open human decisions.
 
-## Pending decisions
+## Open decisions
 
 Production host, production authentication, timezone, cancellation policy, notification delivery, data migration, expected volume, and operational ownership.
 

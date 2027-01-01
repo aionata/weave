@@ -32,7 +32,7 @@ test("RFP workflow traces requirements and refuses unsupported compliance claims
     assert.equal(estimate.evidenceType, "estimated");
     assert.equal(estimate.certificationClaimed, false);
     const validation = JSON.parse(readFileSync(join(directory, "validation.json"), "utf8"));
-    assert.equal(validation.status, "PROPOSAL_DRAFT_AWAITING_APPROVAL");
+    assert.equal(validation.status, "PROPOSAL_DRAFT");
     assert.equal(validation.externalWrites, false);
 });
 
@@ -64,7 +64,7 @@ test("production transition exposes failed gates and never deploys automatically
     assert.ok(gaps.openGaps.includes("load-test"));
     const handover = JSON.parse(readFileSync(join(directory, "06-handover.json"), "utf8"));
     assert.equal(handover.productionReady, false);
-    assert.equal(handover.approval.status, "pending");
+    assert.equal(handover.approval.status, "not-recorded");
     const validation = JSON.parse(readFileSync(join(directory, "validation.json"), "utf8"));
     assert.equal(validation.status, "TRANSITION_BLOCKED");
     assert.equal(validation.deploymentExecuted, false);
@@ -86,7 +86,7 @@ test("transition readiness requires real evidence and cannot be inferred from a 
     const result = spawnSync("python3", [transitionRunner, "--poc", candidatePath, "--out", directory], { encoding: "utf8" });
     assert.equal(result.status, 0, result.stderr);
     const validation = JSON.parse(readFileSync(join(directory, "validation.json"), "utf8"));
-    assert.equal(validation.status, "TRANSITION_PLAN_COMPLETE_AWAITING_APPROVAL");
+    assert.equal(validation.status, "TRANSITION_PLAN_COMPLETE");
     assert.equal(validation.productionReady, false);
     assert.equal(validation.deploymentExecuted, false);
 });

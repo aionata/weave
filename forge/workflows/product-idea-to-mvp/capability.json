@@ -265,7 +265,7 @@
           "Test/release/analytics limitations"
         ]
       },
-      "onFailure": "Leave approval pending and do not infer product-market fit"
+      "onFailure": "Leave sign-off blank and do not infer product-market fit"
     }
   ],
   "failureHandling": [
@@ -307,7 +307,7 @@
     },
     {
       "stage": "approve-mvp",
-      "action": "Leave approval pending and do not infer product-market fit"
+      "action": "Leave sign-off blank and do not infer product-market fit"
     }
   ],
   "recovery": {
@@ -328,7 +328,7 @@
       "The deterministic runner refuses existing artifacts and does not automatically resume",
       "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
       "Never overwrite existing artifacts without approval",
-      "Missing approval evidence means pending"
+      "Without approval evidence, nothing is approved"
     ]
   },
   "outputs": [
@@ -370,7 +370,7 @@
     {
       "name": "approval-decision",
       "type": "string",
-      "description": "Approved, changes requested, or pending"
+      "description": "Approved or changes requested"
     }
   ],
   "dependencies": {
@@ -477,10 +477,10 @@
   },
   "validation": {
     "criteria": [
-      "All 10 stages produce durable artifacts or an explicit pending result",
+      "All 10 stages produce durable artifacts or state what is missing",
       "No AI, microservices, users, market evidence, or business baselines are invented",
       "Incomplete ideas and existing artifacts stop without destructive writes",
-      "Validation states planning is not production delivery and approval remains pending"
+      "Validation states planning is not production delivery and sign-off is left to the reviewer"
     ],
     "scenarios": [
       "tests/scenarios.json"

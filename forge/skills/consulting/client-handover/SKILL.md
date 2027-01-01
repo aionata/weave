@@ -7,7 +7,7 @@ description: Use when delivery evidence is ready for client review and you need 
 
 ## Purpose
 
-Produce a reproducible handover with setup, architecture, evidence, known limitations, support boundaries, and a pending human acceptance decision.
+Produce a reproducible handover with setup, architecture, evidence, known limitations, support boundaries, and a place to record human acceptance.
 
 ## Scope
 
@@ -30,7 +30,7 @@ Use when delivery evidence is ready for client review and you need a reproducibl
 
 ## Decision logic
 
-Silence is not approval. Handover is pending until the client confirms acceptance criteria and production decisions.
+Silence is not approval. Handover is not accepted until the client confirms acceptance criteria and production decisions.
 
 ## Outputs
 

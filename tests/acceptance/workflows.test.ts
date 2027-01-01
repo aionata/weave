@@ -28,6 +28,6 @@ test("workflow recovery metadata matches the implemented manual-only behavior", 
             if (stage.type === "approval") assert.ok(diagram[1].includes(`${node}{"${stage.id}"}`), `${workflow.id} approval label syntax`);
             previous = node;
         }
-        assert.match(diagram[1], /Rejected or pending/);
+        assert.match(diagram[1], /Rejected or not signed off/);
     }
 });

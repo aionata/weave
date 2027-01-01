@@ -1301,7 +1301,7 @@
               "adapterVersion": "0.1.0",
               "executedAt": "2026-12-31T05:22:56.007Z",
               "scenarios": [
-                "handover-pending-approval"
+                "handover-awaits-sign-off"
               ],
               "result": "passed",
               "limitations": [
@@ -1333,7 +1333,7 @@
               "adapterVersion": "0.1.0",
               "executedAt": "2026-12-30T19:29:18.036Z",
               "scenarios": [
-                "handover-pending-approval"
+                "handover-awaits-sign-off"
               ],
               "result": "passed",
               "limitations": [
@@ -1348,7 +1348,7 @@
               "adapterVersion": "0.1.0",
               "executedAt": "2026-12-30T19:29:54.792Z",
               "scenarios": [
-                "handover-pending-approval"
+                "handover-awaits-sign-off"
               ],
               "result": "passed",
               "limitations": [

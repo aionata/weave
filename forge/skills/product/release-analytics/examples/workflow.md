@@ -15,6 +15,6 @@ Expected:
   "releaseSlicesPresent": true,
   "rollbackPresent": true,
   "baselineInvented": false,
-  "approvalStatus": "pending"
+  "approvalStatus": "not-recorded"
 }
 ```

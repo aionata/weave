@@ -26,7 +26,7 @@ flowchart LR
     stage_5_evaluation_report["evaluation-report"]
     stage_6_approve_evaluation{"approve-evaluation"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_dataset_thresholds
     stage_0_dataset_thresholds --> stage_1_functional_reliability
@@ -36,7 +36,7 @@ flowchart LR
     stage_4_business_value --> stage_5_evaluation_report
     stage_5_evaluation_report --> stage_6_approve_evaluation
     stage_6_approve_evaluation -->|Accepted| output
-    stage_6_approve_evaluation -.->|Rejected or pending| hold
+    stage_6_approve_evaluation -.->|Rejected or not signed off| hold
 ```
 
 1. `dataset-thresholds`: define repeatable cases and acceptance thresholds.
@@ -56,15 +56,15 @@ Approval requires named reviewer, timestamp, measured execution and failed thres
 - Incomplete candidate: stop without inventing evidence.
 - Existing artifacts: refuse overwrite and preserve content.
 - Failed evaluation: publish failures and stop success claims.
-- Missing approval: leave the evaluation pending.
+- Missing approval: keep the evaluation open.
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Return dataset, functional/reliability, security/auditability, cost/outcomes, business value, evaluation report, validation metadata, and approval decision or pending status.
+Return dataset, functional/reliability, security/auditability, cost/outcomes, business value, evaluation report, validation metadata, and approval decision, if one was recorded.
 
 ## Dependencies
 

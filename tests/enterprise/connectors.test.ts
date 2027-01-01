@@ -65,7 +65,7 @@ test("installed connector workflow executes repeatedly on all generated host lay
         assert.equal(reliability.writeRetries, 0);
         const validation = JSON.parse(readFileSync(join(directory, "validation.json"), "utf8"));
         assert.equal(validation.status, "CONNECTOR_COMPLETE_NOT_PRODUCTION_VERIFIED");
-        assert.equal(validation.approval.status, "pending");
+        assert.equal(validation.approval.status, "not-recorded");
         const secondDirectory = outputRoot(t);
         const second = run(fixture.runner, ["--spec", spec, "--out", secondDirectory]);
         assert.equal(second.status, 0, second.stderr);
@@ -94,7 +94,7 @@ test("copied installed connector executes after the source checkout becomes unav
         assert.equal(result.status, 0, result.stderr);
         const validation = JSON.parse(readFileSync(join(base, "output/validation.json"), "utf8"));
         assert.equal(validation.status, "CONNECTOR_COMPLETE_NOT_PRODUCTION_VERIFIED");
-        assert.equal(validation.approval.status, "pending");
+        assert.equal(validation.approval.status, "not-recorded");
     } finally {
         renameSync(unavailable, sourceCopy);
     }

@@ -27,7 +27,7 @@ flowchart LR
     stage_6_technical_proposal["technical-proposal"]
     stage_7_human_approval{"human-approval"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_requirements
     stage_0_requirements --> stage_1_compliance
@@ -38,7 +38,7 @@ flowchart LR
     stage_5_demo_objections --> stage_6_technical_proposal
     stage_6_technical_proposal --> stage_7_human_approval
     stage_7_human_approval -->|Accepted| output
-    stage_7_human_approval -.->|Rejected or pending| hold
+    stage_7_human_approval -.->|Rejected or not signed off| hold
 ```
 
 1. `requirements`: produce `01-requirements.json`.
@@ -48,7 +48,7 @@ flowchart LR
 5. `vendor-comparison`: produce `05-vendor-comparison.json`.
 6. `demo-objections`: produce `06-demo-objections.md`.
 7. `technical-proposal`: produce `07-technical-proposal.md`.
-8. `human-approval`: record pending human review.
+8. `human-approval`: ask a person to review and sign off.
 
 ## Approval gates
 
@@ -60,11 +60,11 @@ Publish failed or missing evidence, stop success claims, and preserve existing o
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Produce 01-requirements.json, 02-compliance-matrix.json, 03-architecture.md, 04-estimation.json, 05-vendor-comparison.json, 06-demo-objections.md, 07-technical-proposal.md, 08-approval.md, validation.json with status PROPOSAL_DRAFT_AWAITING_APPROVAL.
+Produce 01-requirements.json, 02-compliance-matrix.json, 03-architecture.md, 04-estimation.json, 05-vendor-comparison.json, 06-demo-objections.md, 07-technical-proposal.md, 08-approval.md, validation.json with status PROPOSAL_DRAFT.
 
 ## Dependencies
 
@@ -76,4 +76,4 @@ No external writes, certification, deployment, or production approval occur in t
 
 ## Validation
 
-Run workflow acceptance tests for evidence, open gates, overwrite protection, and pending approval.
+Run workflow acceptance tests for evidence, open gates, overwrite protection, and a sign-off record.

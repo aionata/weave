@@ -185,7 +185,7 @@ Production host, authentication, notifications, data migration, and external lau
 
 **No baseline conversion, retention, revenue, or customer-acquisition cost is assumed.** Metrics and targets are set only after real usage evidence exists.
 """,
-        "09-approval.md": """# MVP approval: pending
+        "09-approval.md": """# MVP sign-off
 
 Human approval is required to confirm problem evidence, MVP scope, architecture, test evidence, release decisions, and analytics assumptions. Planning and generation are not approval or product-market fit.
 """,
@@ -197,13 +197,13 @@ Human approval is required to confirm problem evidence, MVP scope, architecture,
         "workflowId": "product-idea-to-mvp",
         "status": "MVP_PLAN_COMPLETE_NOT_PRODUCTION_DELIVERED",
         "executedAt": datetime.now(timezone.utc).isoformat(),
-        "stages": [{"id": stage, "result": "passed" if stage != "approve-mvp" else "pending"} for stage in STAGES],
+        "stages": [{"id": stage, "result": "passed" if stage != "approve-mvp" else "not-recorded"} for stage in STAGES],
         "implementationExecuted": False,
         "deploymentExecuted": False,
         "externalWrites": False,
         "syntheticData": True,
         "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]],
-        "approval": {"status": "pending", "inferred": False},
+        "approval": {"status": "not-recorded", "inferred": False},
     }
     (output / "validation.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps({"status": validation["status"], "stages": len(STAGES), "output": str(output)}))

@@ -11,7 +11,7 @@ What each component reads, writes, runs and contacts.
 | CLI operation lock | One lock per installation in protected user state | Process liveness check | None | Automatic; unknown locks are preserved |
 | Adapter generator | Writes only inside an empty output directory | None | None | Explicit output path |
 | Registry generator | Registry and catalog files | Validation | None | Explicit run |
-| Workflow example runners | Empty output directory; existing artifacts are refused | Python and local tests | Mocked or loopback only | Approvals are left pending for you |
+| Workflow example runners | Empty output directory; existing artifacts are refused | Python and local tests | Mocked or loopback only | Sign-off is left to you |
 | REST and GraphQL examples | No implicit writes | Local tests | Only the provider you configure | Your configuration |
 | Git and forge skills | Your repository, including commits | Git, Bash and declared CLIs | Forge writes only with separate authorization | Per action |
 | Snyk skill | Dependency and lockfile changes when authorized | Package manager and Snyk | Snyk, when you authenticate it | Per action |

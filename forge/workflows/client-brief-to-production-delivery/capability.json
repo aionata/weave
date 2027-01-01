@@ -257,7 +257,7 @@
           "source": "06-handover.md"
         }
       ],
-      "onFailure": "Keep handover pending and document missing evidence"
+      "onFailure": "Keep the handover open and document missing evidence"
     },
     {
       "id": "approve-handover",
@@ -283,7 +283,7 @@
           "Actual validation and deployment evidence"
         ]
       },
-      "onFailure": "Leave approval pending and do not infer acceptance"
+      "onFailure": "Leave sign-off blank and do not infer acceptance"
     }
   ],
   "failureHandling": [
@@ -325,11 +325,11 @@
     },
     {
       "stage": "handover-client",
-      "action": "Keep handover pending and document missing evidence"
+      "action": "Keep the handover open and document missing evidence"
     },
     {
       "stage": "approve-handover",
-      "action": "Leave approval pending and do not infer acceptance"
+      "action": "Leave sign-off blank and do not infer acceptance"
     }
   ],
   "recovery": {
@@ -348,7 +348,7 @@
       "The deterministic runner refuses existing artifacts and does not automatically resume",
       "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
       "Never overwrite existing artifacts without approval",
-      "Missing approval evidence means pending"
+      "Without approval evidence, nothing is approved"
     ]
   },
   "outputs": [
@@ -385,7 +385,7 @@
     {
       "name": "approval-decision",
       "type": "string",
-      "description": "Accepted, changes requested, or pending"
+      "description": "Accepted or changes requested"
     }
   ],
   "dependencies": {
@@ -492,10 +492,10 @@
   },
   "validation": {
     "criteria": [
-      "All 11 stages produce durable artifacts or an explicit pending result",
+      "All 11 stages produce durable artifacts or state what is missing",
       "Estimates contain no invented delivery date or cost",
       "Incomplete briefs and existing artifacts stop without destructive writes",
-      "Validation states planning is not production delivery and approval remains pending"
+      "Validation states planning is not production delivery and sign-off is left to the reviewer"
     ],
     "scenarios": [
       "tests/scenarios.json"

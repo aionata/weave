@@ -31,7 +31,7 @@ test("executes the synthetic client workflow with every stage and no production-
     assert.equal(validation.implementationExecuted, false);
     assert.equal(validation.deploymentExecuted, false);
     assert.equal(validation.externalWrites, false);
-    assert.equal(validation.approval.status, "pending");
+    assert.equal(validation.approval.status, "not-recorded");
     const estimate = readFileSync(join(directory, "03-estimate.md"), "utf8");
     assert.match(estimate, /No delivery date or cost commitment/);
     const approval = readFileSync(join(directory, "07-approval.md"), "utf8");

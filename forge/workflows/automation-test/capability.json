@@ -205,7 +205,7 @@
     "rules": [
       "The runner refuses existing artifacts in nonempty output directories and does not automatically resume",
       "Review scope-analysis.json and awaiting-human.json, resolve the failed gate, and restart in a new approved empty output directory",
-      "An awaiting-human artifact without exact confirmation is pending and never implies execution or completion",
+      "An awaiting-human artifact without exact confirmation does not imply execution or completion",
       "Temporary storage state and browser profiles are secrets and must be removed rather than recovered or committed"
     ]
   },
@@ -228,7 +228,7 @@
     {
       "name": "validation",
       "type": "object",
-      "description": "validation.json binding every scoped case and its complete evidence to the scope hash, with pending approval, no production readiness, and Untested host compatibility"
+      "description": "validation.json binding every scoped case and its complete evidence to the scope hash, with approval not recorded, no production readiness, and Untested host compatibility"
     }
   ],
   "dependencies": {

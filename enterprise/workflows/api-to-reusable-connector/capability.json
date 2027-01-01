@@ -191,7 +191,7 @@
           "source": "07-handover.md"
         }
       ],
-      "onFailure": "Keep handover pending and document unverified provider behavior"
+      "onFailure": "Keep the handover open and document unverified provider behavior"
     },
     {
       "id": "approve-connector",
@@ -221,7 +221,7 @@
           "Fake-provider tests and live-provider limitations"
         ]
       },
-      "onFailure": "Leave approval pending and do not infer production integration"
+      "onFailure": "Leave sign-off blank and do not infer production integration"
     }
   ],
   "failureHandling": [
@@ -251,11 +251,11 @@
     },
     {
       "stage": "handover",
-      "action": "Keep handover pending and document unverified provider behavior"
+      "action": "Keep the handover open and document unverified provider behavior"
     },
     {
       "stage": "approve-connector",
-      "action": "Leave approval pending and do not infer production integration"
+      "action": "Leave sign-off blank and do not infer production integration"
     }
   ],
   "recovery": {
@@ -275,7 +275,7 @@
       "The deterministic runner refuses existing artifacts and does not automatically resume",
       "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
       "Never overwrite existing artifacts without approval",
-      "Missing approval evidence means pending"
+      "Without approval evidence, nothing is approved"
     ]
   },
   "outputs": [
@@ -317,7 +317,7 @@
     {
       "name": "approval-decision",
       "type": "string",
-      "description": "Approved, changes requested, or pending"
+      "description": "Approved or changes requested"
     }
   ],
   "dependencies": {
@@ -428,7 +428,7 @@
   },
   "validation": {
     "criteria": [
-      "All 8 stages produce durable artifacts or an explicit pending result",
+      "All 8 stages produce durable artifacts or state what is missing",
       "REST/GraphQL contracts and authentication contain no secret values",
       "Retries are idempotent-only and contract tests execute",
       "Validation states fake-provider success is not production verification"

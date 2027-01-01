@@ -98,7 +98,7 @@
           "Review findings or explicit no-findings result"
         ]
       },
-      "onFailure": "Record the pending decision and stop; do not infer approval from silence"
+      "onFailure": "Stop; do not infer approval from silence"
     }
   ],
   "failureHandling": [
@@ -112,7 +112,7 @@
     },
     {
       "stage": "approve-review",
-      "action": "Record the pending decision and stop; do not infer approval from silence"
+      "action": "Stop; do not infer approval from silence"
     }
   ],
   "recovery": {
@@ -128,7 +128,7 @@
       "Use the recorded validation status to determine whether review may run",
       "Resume at the first stage whose required artifact is absent or stale",
       "Do not rerun validation or external writes without confirming that inputs changed or fresh approval exists",
-      "Silence or a missing approval artifact means the decision is still pending"
+      "Silence or a missing approval artifact means no decision has been made"
     ]
   },
   "outputs": [
@@ -150,7 +150,7 @@
     {
       "name": "approval-decision",
       "type": "string",
-      "description": "The recorded human decision or pending state"
+      "description": "The recorded human decision, if one was recorded"
     }
   ],
   "dependencies": {

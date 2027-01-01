@@ -31,7 +31,7 @@ test("builds a solution blueprint without inventing customer facts, metrics, or 
     assert.equal(validation.implementationExecuted, false);
     assert.equal(validation.deploymentExecuted, false);
     assert.equal(validation.externalWrites, false);
-    assert.equal(validation.approval.status, "pending");
+    assert.equal(validation.approval.status, "not-recorded");
     const blueprint = readFileSync(join(directory, "07-solution-blueprint.md"), "utf8");
     for (const text of ["System context", "High-level design", "Low-level design", "API and event design", "Security boundaries", "Deployment architecture"]) assert.match(blueprint, new RegExp(text));
     const adr = readFileSync(join(directory, "08-adr.md"), "utf8");

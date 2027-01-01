@@ -10,7 +10,7 @@
       "expected": {
         "stages": 8,
         "status": "CONNECTOR_COMPLETE_NOT_PRODUCTION_VERIFIED",
-        "approval": "pending"
+        "approval": "not-recorded"
       }
     },
     {

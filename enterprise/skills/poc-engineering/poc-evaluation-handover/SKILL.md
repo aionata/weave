@@ -35,7 +35,7 @@ A successful demonstration proves only the declared POC criteria. Production tra
 
 ## Outputs
 
-- `poc-evaluation-handover`: Evaluation, demo instructions, limitations, and pending approval decision
+- `poc-evaluation-handover`: Evaluation, demo instructions, limitations, and sign-off record
 
 Include actual execution, failures, mocked integrations, and production limitations.
 

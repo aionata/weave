@@ -136,11 +136,11 @@ Synthetic data, local implementation, mocked notification, actual test report, e
 
 No real order API, notification provider, customer data, security, scaling, resilience, deployment, or production readiness was evaluated.
 """)
-    (output / "11-approval.md").write_text("""# POC approval: pending
+    (output / "11-approval.md").write_text("""# POC sign-off
 
 Human approval is required to accept POC scope and evidence and to decide whether production-transition work is justified. POC success is not production approval.
 """)
-    validation = {"schemaVersion": "weave.workflow.execution/v1", "workflowId": "problem-to-poc", "status": "POC_COMPLETE_NOT_PRODUCTION_READY" if evaluation["overallStatus"] == "passed" else "POC_EVALUATION_FAILED", "executedAt": datetime.now(timezone.utc).isoformat(), "stages": [{"id": stage, "result": "passed" if stage != "approve-poc" else "pending"} for stage in STAGES], "implementationExecuted": True, "deploymentExecuted": False, "providerExecuted": False, "externalWrites": False, "syntheticData": True, "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]], "approval": {"status": "pending", "inferred": False}}
+    validation = {"schemaVersion": "weave.workflow.execution/v1", "workflowId": "problem-to-poc", "status": "POC_COMPLETE_NOT_PRODUCTION_READY" if evaluation["overallStatus"] == "passed" else "POC_EVALUATION_FAILED", "executedAt": datetime.now(timezone.utc).isoformat(), "stages": [{"id": stage, "result": "passed" if stage != "approve-poc" else "not-recorded"} for stage in STAGES], "implementationExecuted": True, "deploymentExecuted": False, "providerExecuted": False, "externalWrites": False, "syntheticData": True, "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]], "approval": {"status": "not-recorded", "inferred": False}}
     (output / "validation.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps({"status": validation["status"], "stages": len(STAGES), "tests": test.returncode, "output": str(output)}))
     if evaluation["overallStatus"] != "passed":

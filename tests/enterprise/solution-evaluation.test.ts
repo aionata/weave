@@ -41,7 +41,7 @@ test("evaluates correctness, latency, security, escalation, and business value w
     assert.match(report, /Estimated business inputs/);
     const validation = JSON.parse(readFileSync(join(directory, "validation.json"), "utf8"));
     assert.equal(validation.status, "EVALUATION_COMPLETE_NOT_PRODUCTION_CERTIFIED");
-    assert.equal(validation.approval.status, "pending");
+    assert.equal(validation.approval.status, "not-recorded");
 });
 
 test("failed evaluation cases block a passing report", t => {

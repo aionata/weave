@@ -29,7 +29,7 @@ flowchart LR
     stage_8_analytics["analytics"]
     stage_9_approve_mvp{"approve-mvp"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_problem_validation
     stage_0_problem_validation --> stage_1_user_research
@@ -42,7 +42,7 @@ flowchart LR
     stage_7_release --> stage_8_analytics
     stage_8_analytics --> stage_9_approve_mvp
     stage_9_approve_mvp -->|Accepted| output
-    stage_9_approve_mvp -.->|Rejected or pending| hold
+    stage_9_approve_mvp -.->|Rejected or not signed off| hold
 ```
 
 1. `problem-validation`: frame problem hypotheses and validation plan.
@@ -65,15 +65,15 @@ Approval requires named reviewer, timestamp, problem and MVP evidence, and test/
 - Incomplete idea: stop without inventing requirements.
 - Existing artifacts: refuse overwrite and preserve content.
 - Missing integration: mark implementation/deployment unexecuted rather than simulating delivery.
-- Failed validation or approval: preserve evidence and leave MVP pending.
+- Failed validation or approval: preserve evidence and keep the MVP open.
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Return problem validation, user research, PRD, MVP scope, architecture, delivery plan, release plan, analytics plan, validation metadata, and approval decision or pending status.
+Return problem validation, user research, PRD, MVP scope, architecture, delivery plan, release plan, analytics plan, validation metadata, and approval decision, if one was recorded.
 
 ## Dependencies
 

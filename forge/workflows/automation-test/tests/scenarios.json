@@ -12,7 +12,7 @@
       "expected": {
         "stages": 5,
         "status": "AUTOMATION_TEST_COMPLETE_NOT_PRODUCTION_CERTIFIED",
-        "approval": "pending",
+        "approval": "not-recorded",
         "productionReadiness": false,
         "outputApproved": true,
         "outputOverwrite": false,
@@ -50,7 +50,7 @@
       "expected": {
         "artifact": "awaiting-human.json",
         "runComplete": false,
-        "approval": "pending",
+        "approval": "not-recorded",
         "sessionStateRetained": false
       }
     }

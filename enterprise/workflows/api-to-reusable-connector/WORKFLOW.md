@@ -27,7 +27,7 @@ flowchart LR
     stage_6_handover["handover"]
     stage_7_approve_connector{"approve-connector"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_api_discovery
     stage_0_api_discovery --> stage_1_contract_auth
@@ -38,7 +38,7 @@ flowchart LR
     stage_5_contract_tests --> stage_6_handover
     stage_6_handover --> stage_7_approve_connector
     stage_7_approve_connector -->|Accepted| output
-    stage_7_approve_connector -.->|Rejected or pending| hold
+    stage_7_approve_connector -.->|Rejected or not signed off| hold
 ```
 
 1. `api-discovery`: document provider operations and idempotency.
@@ -60,15 +60,15 @@ Approval requires named reviewer, timestamp, authentication/mapping contracts, f
 - Existing artifacts: refuse overwrite and preserve content.
 - Missing provider: use fake transport and report production behavior unverified.
 - Test failure: publish failures and stop handover.
-- Missing approval: leave the connector pending.
+- Missing approval: keep the connector open.
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Return discovery, contract/auth, data mapping, implementation, reliability, contract tests, handover, validation metadata, and approval decision or pending status.
+Return discovery, contract/auth, data mapping, implementation, reliability, contract tests, handover, validation metadata, and approval decision, if one was recorded.
 
 ## Dependencies
 
