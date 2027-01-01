@@ -1,14 +1,13 @@
 # WEAVE canonical skill standard
 
 **Version:** `weave.skill/v1`
-**Status:** Phase 2 canonical format
-**Applies to:** Core, Forge, Enterprise, and community skills
+**Applies to:** all skills
 
 ## Goals
 
-An WEAVE skill must be focused, reusable, understandable outside its source repository, explicit about dependencies and safety, portable across supported hosts, and testable through declared acceptance criteria.
+A WEAVE skill must be focused, reusable, understandable on its own, explicit about dependencies and safety, portable across supported hosts, and testable through declared acceptance criteria.
 
-The standard separates engineering behavior from host packaging. A skill is not considered portable or verified merely because its Markdown or manifest is valid.
+The standard separates engineering behavior from host packaging.
 
 ## Required structure
 
@@ -134,7 +133,7 @@ Credentials are named in integration declarations but never embedded. Safety ins
 
 `validation.criteria` contains observable acceptance requirements. `validation.scenarios` points to scenario files. Scenario files identify the skill and provide independent success, failure, and unavailable-dependency cases whenever those paths exist.
 
-At least one concrete synthetic example is required. Real customer/employer examples require explicit redistribution approval.
+At least one concrete synthetic example is required. Do not include real customer or employer data without permission to publish it.
 
 ### Compatibility
 
@@ -150,9 +149,9 @@ New skills begin with `Untested` on Claude Code, Codex, and Kimi Code. Schema va
 
 ### Provenance and distribution
 
-Provenance records original/migrated/third-party/mixed origin, source IDs/paths, redistribution status, and generated-source ownership. Generated files are not authoritative sources.
+Provenance records origin, source IDs and paths, redistribution status, and generated-source ownership. Generated files are not authoritative sources.
 
-Distribution records public eligibility, categories, tags, and bundles. `public: true` requires redistribution approval and required notices. The registry consumes this metadata rather than duplicating it.
+Distribution records public eligibility, categories, tags, and bundles. `public: true` requires redistribution status `Safe to proceed` and the required notices. The registry consumes this metadata rather than duplicating it.
 
 ## File and path rules
 
@@ -172,7 +171,7 @@ Use semantic versioning for the public skill contract:
 - **Minor:** backward-compatible inputs, outputs, triggers, dependencies, or behavior additions.
 - **Major:** removed/renamed content, breaking input/output changes, or incompatible safety behavior.
 
-Compatibility evidence does not automatically carry to a new capability, adapter, or host version.
+Compatibility evidence does not carry to a new capability, adapter, or host version.
 
 ## Validation checklist
 

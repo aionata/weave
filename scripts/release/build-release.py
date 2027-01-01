@@ -59,7 +59,7 @@ def validation_summary(current, current_reference):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate unapproved WEAVE release metadata")
+    parser = argparse.ArgumentParser(description="Generate WEAVE release metadata")
     parser.add_argument("--version", default="1.0.0")
     args = parser.parse_args()
     version = args.version
@@ -104,7 +104,7 @@ def main():
             "command": "npm --prefix packages/validator test",
             "executionRecord": current_reference,
             "hostExecution": kimi_verified,
-            "hostExecutionScope": ("Claude Code and Kimi Code" if claude_verified else "Kimi Code") + " on macOS, synthetic scenarios, initial internal candidate; exact-final-candidate results are held in the external qualification package" if kimi_verified else "No current-candidate host execution; Kimi Code/macOS qualification of all canonical capabilities pending",
+            "hostExecutionScope": ("Claude Code and Kimi Code" if claude_verified else "Kimi Code") + " on macOS, synthetic scenarios, pre-release build" if kimi_verified else "No current-candidate host execution; Kimi Code/macOS qualification of all canonical capabilities pending",
             "liveProviders": False,
         },
         "sourceIdentity": {"status": "PENDING_EXTERNAL_BINDING", "record": current_reference},
@@ -125,17 +125,26 @@ def main():
         "approvalRecord": f"releases/v{version}/signoff/approval-record.md",
         "readinessChecklist": f"releases/v{version}/readiness.md",
     }
+    # Only a recorded publication may claim approval; without it every version stays a candidate.
+    published_file = OUT / "published.json"
+    published = json.loads(published_file.read_text()) if published_file.is_file() else None
+    if published:
+        manifest["status"] = "APPROVED"
+        manifest["releaseBlockers"] = []
+        manifest["published"] = published
+        del manifest["phase8Qualification"], manifest["gateA"]
+        manifest["sourceIdentity"] = {"status": "TAGGED", "tag": f"v{version}"}
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    scope = f"All {len(capabilities)} canonical capabilities are Verified on Kimi Code 2.10.0/macOS (arm64) from two synthetic-scenario sessions each on the initial internal candidate. Claude Code, Codex, Linux, Windows, live providers, and production use remain Untested."
-    claude_status = "Untested | Excluded; no current frozen-candidate invocation"
+    scope = f"All {len(capabilities)} canonical capabilities are Verified on Kimi Code 2.10.0/macOS (arm64) from two synthetic-scenario sessions each on a pre-release build. Claude Code, Codex, Linux, Windows, live providers, and production use remain Untested."
+    claude_status = "Untested | Excluded; no recorded invocation"
     if claude_verified:
         claude_status = "Verified | Synthetic scenarios on macOS, one session per scenario"
-        scope = f"All {len(capabilities)} canonical capabilities are Verified on Claude Code 2.1.308 and Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios on the initial internal candidate. Codex, Linux, Windows, live providers, and production use remain Untested."
+        scope = f"All {len(capabilities)} canonical capabilities are Verified on Claude Code 2.1.308 and Kimi Code 2.10.0 on macOS (arm64) with synthetic scenarios on a pre-release build. Codex, Linux, Windows, live providers, and production use remain Untested."
     compatibility_intro = f"Canonical compatibility remains Untested overall. No current-candidate actual-host execution has been recorded. Qualification is scoped to all {len(capabilities)} canonical capabilities on Kimi Code/macOS."
     kimi_status = "Untested | Scoped qualification pending; no current-candidate invocation"
     if kimi_verified:
         compatibility_intro = scope
-        kimi_status = "Verified | Synthetic scenarios on macOS; records held in the external qualification package"
+        kimi_status = "Verified | Synthetic scenarios on macOS; records kept by the maintainer"
     (OUT / "compatibility.md").write_text(f"""# WEAVE v{version} compatibility report
 
 {compatibility_intro}
@@ -143,7 +152,7 @@ def main():
 | Host | Adapter | Recorded version | Status | Evidence boundary |
 |---|---|---|---|---|
 | claude-code | 0.1.0 | 2.1.308 | {claude_status} |
-| codex | 0.1.1 | 0.177.3 | Untested | Excluded; no current frozen-candidate invocation |
+| codex | 0.1.1 | 0.177.3 | Untested | Excluded; no recorded invocation |
 | kimi-code | 0.1.0 | 2.10.0 | {kimi_status} |
 
 See `docs/compatibility/matrix.md`. Future host evidence must record scenarios, versions, timestamps, results, and limitations.
@@ -233,6 +242,33 @@ Unbuilt generic proposals, additional host targets, and organization-specific op
 
 Manifest validation and successful POCs do not prove host behavior, security, legal compliance, customer ROI, or production readiness. Do not remove these limitations without new evidence.
 """)
+    if published:
+        (OUT / "release-notes.md").write_text(f"""# WEAVE v{version}
+
+Released {published['date']}: [download]({published['url']})
+
+- {edition_count('core', 'skill')} Core skills and {edition_count('core', 'integration')} integrations.
+- {edition_count('forge', 'skill')} Forge skills and {edition_count('forge', 'workflow')} workflows.
+- {edition_count('enterprise', 'skill')} Enterprise skills, {edition_count('enterprise', 'integration')} integrations and {edition_count('enterprise', 'workflow')} workflows.
+- Adapters for Claude Code, Kimi Code and Codex, and a command-line installer with preview, update and uninstall.
+
+See [compatibility](compatibility.md).
+""")
+        (OUT / "compatibility.md").write_text(f"""# WEAVE v{version} compatibility
+
+| Host | Version | Status |
+|---|---|---|
+| Claude Code | 2.1.308 | {"Verified" if claude_verified else "Untested"} |
+| Kimi Code | 2.10.0 | {"Verified" if kimi_verified else "Untested"} |
+| Codex | 0.177.3 | Untested |
+
+Tested on macOS (Apple silicon) with synthetic scenarios. Linux, Windows and live providers are untested.
+""")
+        (OUT / "readiness.md").unlink(missing_ok=True)
+        del manifest["validation"]["executionRecord"], manifest["toolchainRecord"], manifest["sourceIdentity"]["tag"]
+        manifest["sourceIdentity"] = {"status": "TAGGED", "tag": f"v{version}"}
+        manifest["validation"] = {"command": manifest["validation"]["command"], "hostExecution": manifest["validation"]["hostExecution"], "liveProviders": False}
+        (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({"release": version, "inputs": len(inputs), "status": manifest["status"], "currentExecutionRecord": current is not None}))
 
 

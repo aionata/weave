@@ -1,36 +1,48 @@
 # Enterprise capability map
 
-**Machine-readable source:** `enterprise/catalog.json`
+## Workflows
 
-## Status meanings
+| ID | What it does |
+|---|---|
+| `weave.enterprise.ai-solution-design-and-evaluation` | Design and evaluate AI or agent solutions with appropriate automation pattern selection and guardrails |
+| `weave.enterprise.api-to-reusable-connector` | Build and test a reusable REST/GraphQL connector from an API specification |
+| `weave.enterprise.discovery-to-solution-blueprint` | Transform enterprise discovery into an evidence-grounded solution blueprint and ADRs |
+| `weave.enterprise.poc-to-production` | Analyze POC-to-production gaps and produce an evidence-backed operational transition plan and handover |
+| `weave.enterprise.problem-to-poc` | Build and evaluate a reproducible POC with synthetic data, explicit integrations, and production boundaries |
+| `weave.enterprise.rfp-to-technical-proposal` | Convert RFP requirements into an evidence-backed technical proposal, estimate, vendor comparison, and demo narrative |
+| `weave.enterprise.solution-evaluation` | Evaluate solution correctness, reliability, security, cost, and business value with explicit evidence labels |
 
-- **Core reuse:** implemented Core capability available for composition.
-- **Proposed new build:** generic identified gap only; not implemented or committed.
-- Organization-specific source candidates and operational runtimes are excluded.
+## Skills
 
-## Capability matrix
+| ID | What it does |
+|---|---|
+| `weave.ai.agent-evaluation` | Evaluate agent or automation correctness, failures, auditability, observability, and operational cost |
+| `weave.ai.agent-solution-design` | Design agent responsibilities, tool contracts, orchestration, memory, guardrails, security, and recovery |
+| `weave.ai.automation-pattern-selection` | Select deterministic workflow, rules, traditional software, LLM, agents, or hybrid patterns with evidence |
+| `weave.architecture.architecture-decisions` | Record ADRs, alternatives, tradeoffs, assumptions, and unresolved architecture decisions |
+| `weave.architecture.solution-blueprint` | Design system context, HLD/LLD, APIs, events, data flows, security, and deployment architecture |
+| `weave.enterprise.discovery-analysis` | Frame enterprise problems, stakeholders, current state, processes, and decision gates |
+| `weave.enterprise.requirements-feasibility` | Define enterprise requirements, NFRs, automation opportunities, feasibility, and open constraints |
+| `weave.evaluation.business-value-analysis` | Evaluate ROI, TCO, savings, business outcomes, and build-versus-buy with measured-versus-estimated labels |
+| `weave.evaluation.evaluation-datasets` | Create repeatable evaluation datasets, procedures, acceptance thresholds, and evidence contracts |
+| `weave.evaluation.solution-scorecard` | Evaluate correctness, reliability, latency, throughput, security, auditability, failures, and human escalation |
+| `weave.industry.ontology-generator` | Generate, review, validate, extend, visualize, and export dynamic industry ontologies |
+| `weave.integration.connector-design` | Design REST/GraphQL connector contracts, OAuth/service authentication, data mappings, and extension points |
+| `weave.integration.connector-reliability` | Implement connector retries, rate limits, webhook security, error handling, and contract tests |
+| `weave.poc.poc-evaluation-handover` | Evaluate POC results, package reproducible demos, document limitations, and hand over decisions |
+| `weave.poc.poc-implementation` | Implement POC architecture, scaffolding, synthetic data, integrations, workflows, and tests |
+| `weave.poc.poc-scope` | Define POC scope, exclusions, success criteria, evaluation thresholds, and production boundaries |
+| `weave.presales.demo-objections` | Prepare evidence-based demo narratives and technical objection handling without fabricated capabilities |
+| `weave.presales.proposal-estimation` | Create technical proposals, architecture narratives, estimates, and vendor comparisons with explicit assumptions |
+| `weave.presales.rfp-compliance` | Extract RFP/RFI requirements and map evidence-backed compliance without unsupported claims |
+| `weave.transition.gap-analysis` | Analyze POC-to-production gaps across code, integrations, data, security, scalability, and operations |
+| `weave.transition.handover` | Create operational runbooks, ownership, on-call, approval, and production handover artifacts |
+| `weave.transition.operational-readiness` | Plan security, scalability, resilience, deployment, observability, and rollback with evidence-backed gates |
 
-| Category | Core reuse | Proposed new-build coverage |
-|---|---|---|
-| Enterprise discovery | `weave.context.context-audit`, `weave.design.find-usage`, `weave.design.review-design-doc` | problem-framing, stakeholder-analysis, current-state-assessment, process-mapping, automation-opportunity |
-| Requirements and process analysis | `weave.design.review-design-doc`, `weave.design.find-usage`, `weave.testing.generate-tests` | requirements-engineering, process-analysis, constraint-analysis, feasibility-analysis |
-| Solution architecture | `weave.design.review-design-doc`, `weave.design.design-patterns`, `weave.design.find-usage`, `weave.testing.test-output-to-logfile` | system-context, hld-lld, integration-design, security-boundaries, adr-tradeoffs |
-| Agentic and AI solutions | `weave.testing.generate-tests`, `weave.testing.incremental-development`, `weave.review.review-for-regressions` | automation-pattern-selection, agent-responsibilities, orchestration-memory, human-guardrails, evaluation-observability |
-| POC engineering | `weave.testing.incremental-development`, `weave.testing.tdd-failing-test`, `weave.testing.tdd-make-it-pass`, `weave.testing.tdd-refactor`, `weave.testing.test-output-to-logfile` | scope-success-criteria, scaffolding, integrations, testing-evaluation, demo-handover |
-| Enterprise integrations | `weave.forge.github`, `weave.forge.gitlab`, `weave.testing.test-output-to-logfile`, `weave.review.review-for-regressions` | rest-graphql, oauth-service-auth, webhooks-events, data-mapping, retry-rate-limit, contract-testing |
-| Solution evaluation | `weave.testing.generate-tests`, `weave.testing.test-output-to-logfile`, `weave.review.review-for-regressions`, `weave.design.review-design-doc` | functional-reliability, security-auditability, cost-outcomes, roi-tco, datasets-thresholds |
-| Presales and proposals | `weave.design.review-design-doc`, `weave.quality.qa-plan`, `weave.testing.test-output-to-logfile` | rfp-extraction, compliance-matrix, technical-proposal, estimation-vendor, demo-objections |
-| Production transition | `weave.testing.clean-changed-files`, `weave.review.review-for-regressions`, `weave.platform.dockerfile-guidelines`, `weave.testing.test-output-to-logfile` | poc-production-gap, security-scalability, deployment-observability, runbooks-handover |
-| Solution accelerators | `weave.design.design-patterns`, `weave.testing.generate-tests`, `weave.platform.dockerfile-guidelines` | reference-architecture, poc-template, evaluation-harness, connector-framework, demo-pack |
+## Integrations
 
-## Composition boundary
-
-Forge and Enterprise consume Core by stable ID and version range. They do not depend on each other or on external organization-specific implementations. External providers use configurable MCP/plugin contracts with no-provider fallbacks.
-
-The implemented capability and workflow lists in the machine-readable catalogue are authoritative. Proposed capabilities remain visibly unimplemented.
-
-## Implemented connectors
-
-- `weave.integration.rest-connector`: reusable vendor-neutral REST transport, authentication, retry and mapping contracts.
-- `weave.integration.graphql-connector`: reusable GraphQL operations and contract tests.
-- `weave.integration.microsoft-graph-connector`: read-only Microsoft Graph profile/message access with OAuth injection and origin-restricted pagination.
+| ID | What it does |
+|---|---|
+| `weave.integration.graphql-connector` | Reusable GraphQL connector with injectable authentication and contract tests |
+| `weave.integration.microsoft-graph-connector` | Read-only Microsoft Graph connector for profiles, messages, safe pagination, and contract tests |
+| `weave.integration.rest-connector` | Reusable REST connector with injectable authentication and contract tests |

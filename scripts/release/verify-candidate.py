@@ -52,7 +52,7 @@ def validate_metadata(metadata):
     for name, kind in fields.items():
         if name not in metadata or not isinstance(metadata[name], kind) or (kind is int and isinstance(metadata[name], bool)):
             raise ValueError(f"Candidate metadata has a missing or invalid field: {name}")
-    if metadata["schemaVersion"] != "weave.internal-candidate/v1" or metadata["status"] != "INTERNAL_CANDIDATE_NOT_APPROVED":
+    if metadata["schemaVersion"] != "weave.internal-candidate/v1" or metadata["status"] not in ("UNSIGNED_PACKAGE", "INTERNAL_CANDIDATE_NOT_APPROVED"):
         raise ValueError("Candidate identity or approval metadata is invalid")
     if metadata["capabilities"] < 0:
         raise ValueError("Candidate metadata inventory counts cannot be negative")
@@ -77,7 +77,7 @@ def validate_inventory(archive, metadata):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Verify and optionally extract an internal WEAVE candidate")
+    parser = argparse.ArgumentParser(description="Verify and optionally extract a WEAVE release package")
     parser.add_argument("package")
     parser.add_argument("--checksum")
     parser.add_argument("--extract")

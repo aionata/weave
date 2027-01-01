@@ -1,11 +1,14 @@
 # Workflows
 
-Workflows compose capabilities in ordered stages. A `workflow.json`-equivalent canonical `capability.json` declares inputs, preconditions, capability and approval stages, outputs, failure handling, recovery, dependencies, safety, validation, and host requirements.
+A workflow runs capabilities in ordered stages. Its `capability.json` declares inputs, preconditions, stages, outputs, dependencies and failure handling.
 
-Stages exchange durable named artifacts. Approval stages record named human decisions; generating an approval document with `pending` status is not approval. Failed required gates remain visible and block success claims. A workflow must not overwrite existing artifacts without authorization.
+- Stages pass named files to each other.
+- Approval stages need a named person. A file marked `pending` is not an approval.
+- A failed required check stays visible and blocks success.
+- Existing output is not overwritten without permission.
+- There is no automatic resume. Review what happened, then continue in a new output folder.
+- Hosts without native orchestration run the stages one after another.
 
-WEAVE examples use deterministic Python runners with synthetic fixtures. These runners demonstrate contracts and failure behavior without live service integrations. Native host orchestration is optional: every workflow has a sequential main-session fallback. Automatic resume is not implemented; all workflows use `manual-recovery-only`, preserve existing outputs, and require reviewed manual continuation in a new output directory. No host is considered compatible merely because a runner works outside that host.
-
-The POC-to-production workflow demonstrates the distinction between demo success and readiness: missing load, rollback, security, or integration evidence blocks transition and never triggers deployment.
+The bundled examples are Python scripts that use synthetic data and no live services.
 
 See [workflow development](../workflow-development/README.md) and the [quickstart](../getting-started/quickstart.md).

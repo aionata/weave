@@ -1,18 +1,20 @@
 # Workflow development
 
-Define the workflow contract and a failing scenario before implementing a runner. Use an existing Enterprise workflow as the structural example.
+Write the workflow contract and a failing scenario before the runner. Use an existing Enterprise workflow as an example.
 
 A workflow needs:
 
-- A Mermaid `flowchart LR` inside **Ordered stages**, with nodes and edges matching the manifest stage order, plus explicit accepted and rejected/pending outcomes.
-- Explicit trigger, inputs, preconditions, and empty-output ownership.
-- Ordered capability and human-approval stages with stable IDs/version ranges.
-- Durable outputs, failure actions, recovery rules, and stale-artifact behavior.
-- Sequential fallback when agents or orchestration are unavailable.
-- Declared tools/integrations, least-privilege writes, and synthetic test data.
-- Validation that proves both successful and blocked paths.
+- A Mermaid `flowchart LR` under **Ordered stages** that matches the manifest stage order and shows accepted and rejected or pending outcomes.
+- A trigger, inputs, preconditions and an empty output directory.
+- Capability and approval stages with IDs and version ranges.
+- Durable outputs, failure actions, recovery rules and stale-artifact behavior.
+- A sequential fallback when agents or orchestration are unavailable.
+- Declared tools and integrations, least-privilege writes and synthetic test data.
+- Tests for both the successful and the blocked path.
 
-Runners must validate all input before writing, refuse destructive overwrites, preserve measured versus estimated labels, and return nonzero for failed required gates. They must never convert POC success, generated reports, or pending approvals into production readiness. Automatic resume is not implemented: declare `manual-recovery-only`, preserve durable evidence, and direct reviewers to continue manually in a new approved output directory.
+A runner must validate all input before writing, refuse to overwrite, keep measured and estimated values labelled, and exit nonzero when a required gate fails. It must not present a successful POC, a generated report or a pending approval as production readiness.
+
+The included runners do not resume automatically. Declare `manual-recovery-only`, keep the evidence, and tell reviewers to continue by hand in a new output directory.
 
 ```sh
 python3 enterprise/workflows/poc-to-production/scripts/run-workflow.py \
@@ -20,6 +22,8 @@ python3 enterprise/workflows/poc-to-production/scripts/run-workflow.py \
   --out /tmp/weave-transition-demo
 ```
 
-The supplied example intentionally exits nonzero with `TRANSITION_BLOCKED`. This is correct evidence of open gates, not a failing test or deployment attempt. Add acceptance tests under `tests/enterprise/` and declare runner scenarios in the workflow manifest.
+This example exits nonzero with `TRANSITION_BLOCKED` because gates are still open. That is the expected result.
 
-See [workflow concepts](../concepts/workflows.md) and [workflow standards](../standards/workflow-standard.md).
+Add tests under `tests/enterprise/` or `tests/forge/` and declare scenarios in the manifest.
+
+See [workflow concepts](../concepts/workflows.md) and the [workflow standard](../standards/workflow-standard.md).

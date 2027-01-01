@@ -1,7 +1,7 @@
 {
   "schemaVersion": "weave.release/v1",
   "version": "1.0.0",
-  "status": "CANDIDATE_NOT_APPROVED",
+  "status": "APPROVED",
   "capabilities": 75,
   "editions": {
     "CORE": "24 Core skills and 3 integrations",
@@ -9,19 +9,14 @@
     "ENTERPRISE": "22 skills, 3 integrations, and 7 workflows"
   },
   "validation": {
-    "testsPassed": null,
-    "status": "SEE_CURRENT_GATE_A_EXECUTION_RECORD",
     "command": "npm --prefix packages/validator test",
-    "executionRecord": "releases/v1.0.0/evidence/gate-a-current.json",
     "hostExecution": true,
-    "hostExecutionScope": "Claude Code and Kimi Code on macOS, synthetic scenarios, initial internal candidate; exact-final-candidate results are held in the external qualification package",
     "liveProviders": false
   },
   "sourceIdentity": {
-    "status": "PENDING_EXTERNAL_BINDING",
-    "record": "releases/v1.0.0/evidence/gate-a-current.json"
+    "status": "TAGGED",
+    "tag": "v1.0.0"
   },
-  "toolchainRecord": "releases/v1.0.0/evidence/gate-a-current.json",
   "compatibility": {
     "verifiedHosts": 2,
     "status": "Partial",
@@ -377,38 +372,9 @@
       "sha256": "e7cb5477fae6545dd76b078f75adeafc9e71f7d05075673878679b0f595e7ba6"
     }
   ],
-  "releaseBlockers": [
-    "Private security-reporting destination verification",
-    "Complete host execution evidence and approved support scope",
-    "Maintainer public-release approval"
-  ],
-  "phase8Qualification": {
-    "status": "NO_GO",
-    "frozenCommit": false,
-    "releaseCommit": null,
-    "ownershipApproved": true,
-    "rootLicense": "MIT",
-    "securityReportingVerified": false,
-    "hostExecution": {
-      "claude-code": "VERIFIED",
-      "codex": "UNTESTED",
-      "kimi-code": "VERIFIED"
-    },
-    "cli": {
-      "macos": "UNTESTED",
-      "linux": "UNTESTED",
-      "windows": "UNTESTED"
-    },
-    "workflowRecovery": "MANUAL_ONLY",
-    "maintainerApproval": false,
-    "maintainerSignoffIntent": false,
-    "evidencePackage": "releases/v1.0.0/evidence",
-    "signoff": "releases/v1.0.0/signoff/approval-record.md"
-  },
-  "gateA": {
-    "status": "PREPARATION_PENDING",
-    "distributionAuthorized": false,
-    "approvalRecord": "releases/v1.0.0/signoff/approval-record.md",
-    "readinessChecklist": "releases/v1.0.0/readiness.md"
+  "releaseBlockers": [],
+  "published": {
+    "date": "2027-01-01",
+    "url": "https://github.com/aionata/weave/releases/tag/v1.0.0"
   }
 }

@@ -1,12 +1,11 @@
 # WEAVE skill quality and maturity
 
 **Version:** `weave.skill.quality/v1`
-**Status:** Phase 2 quality framework
-**Applies to:** Canonical and community skills
+**Applies to:** all skills
 
 ## Principles
 
-Quality is based on evidence, not artifact count. A polished description, valid manifest, successful generation, or passing CI job does not by itself make a skill Verified.
+Quality is based on evidence. A valid manifest, successful generation or passing CI job does not make a skill Verified.
 
 Maturity and host compatibility are separate:
 
@@ -23,7 +22,7 @@ Each dimension receives a score from 0 to 4 and is worth 10% of the overall scor
 |---|---|
 | Correctness | Does the skill produce the intended behavior and truthful results on representative success and failure paths? |
 | Completeness | Are required inputs, outputs, stages, edge cases, errors, and recovery covered without hidden steps? |
-| Clarity | Can a user or agent understand the purpose, procedure, decisions, and outputs without source-repository history? |
+| Clarity | Can a user or agent understand the purpose, procedure, decisions, and outputs without outside context? |
 | Scope discipline | Is this one focused capability with explicit non-goals and no unrelated behavior? |
 | Reusability | Is the behavior valuable across appropriate projects and editions without copying another capability? |
 | Portability | Are host requirements explicit, canonical instructions neutral, and safe fallbacks available? |
@@ -48,7 +47,7 @@ The overall score is:
 round(sum of the ten dimension scores / 40 × 100)
 ```
 
-Scores must link to evidence. A high score cannot waive a failed maturity gate, open blocker, missing redistribution approval, or unavailable required execution.
+Scores must link to evidence. A high score cannot waive a failed maturity gate, open blocker, unclear redistribution rights, or unavailable required execution.
 
 ## Maturity levels
 
@@ -64,7 +63,7 @@ Exit to Reviewed:
 
 - All required canonical sections and a concrete example exist.
 - Acceptance scenarios are defined.
-- Independent domain review is complete.
+- A domain review by someone other than the author is complete.
 - Overall score is at least 60 and no dimension scores 0.
 - No open blocker findings remain.
 
@@ -74,14 +73,14 @@ Entry criteria:
 
 - All Draft exit requirements pass.
 - Dependencies, host requirements, safety, and redistribution concerns are documented.
-- The evaluator is independent of the author or an additional maintainer performs the review.
+- The evaluator is not the author (`evaluator.independent` is `true`).
 
 Exit to Validated:
 
 - Manifest, frontmatter, references, dependencies, and required reviews pass.
 - Automated structural and acceptance-scenario checks pass.
 - Overall score is at least 75 and no dimension scores below 2.
-- Public redistribution is approved where applicable.
+- Redistribution rights are confirmed for public skills.
 - No open blocker or high findings remain.
 
 ### Validated
@@ -98,7 +97,7 @@ Exit to Verified:
 - Overall score is at least 90 and no dimension scores below 3.
 - Every required evaluation environment executes all required scenarios successfully.
 - Host, host version, adapter version, OS/environment, execution time, scenario IDs, results, and limitations are recorded.
-- Safety and redistribution approvals are complete.
+- Safety and redistribution checks are complete.
 - No open blocker or high findings remain.
 
 ### Verified
@@ -124,9 +123,9 @@ Manifest validation and adapter generation can support structural review but can
 
 ## Findings and blocking rules
 
-- **Blocker:** unsafe behavior, missing rights, fabricated results, or fundamental inability to perform the capability. Blocks every maturity level beyond Draft and public distribution.
+- **Blocker:** unsafe behavior, missing redistribution rights, fabricated results, or fundamental inability to perform the capability. Blocks every maturity level beyond Draft and public distribution.
 - **High:** material correctness, security, dependency, or reproducibility defect. Blocks Validated and Verified.
-- **Medium:** significant but bounded gap. Must be resolved or explicitly accepted before score/maturity approval.
+- **Medium:** significant but bounded gap. Must be resolved or explicitly accepted before raising maturity.
 - **Low:** minor improvement that does not undermine the capability's contract.
 
 A score cannot compensate for an open blocking finding or unavailable required scenario. Accepted limitations identify the decision maker, reason, affected scope, and review date.
@@ -143,7 +142,7 @@ A regression is a previously working behavior that now fails, or new evidence sh
 6. Restore maturity/compatibility only after the corresponding evidence passes again.
 7. Assign the appropriate semantic-version bump and document affected dependents.
 
-Security, confidentiality, or takedown issues follow the immediate exclusion process in governance policy rather than the normal regression window.
+Remove skills with security, confidentiality or ownership problems immediately.
 
 ## Deprecation and removal
 
@@ -154,10 +153,10 @@ Before deprecation:
 - Update dependency constraints, registry/catalog entries, and compatibility claims.
 - Use the appropriate semantic-version boundary.
 
-Deprecated skills receive no new Verified claim. Removal occurs only after dependent migration or an approved exception. Security, confidentiality, or ownership takedowns may be immediate.
+Deprecated skills receive no new Verified claim. Removal occurs only after dependent migration unless there is a security, confidentiality or ownership problem.
 
 ## Evaluation record
 
 Every maturity decision produces a record conforming to `schemas/skill-quality.schema.json`. The record includes evaluator, criterion evidence, overall score, gates, findings, environments, compatibility, regressions, and deprecation state.
 
-`templates/skill/evaluation-checklist.md` is the working template. It must be completed with actual evidence rather than copied with unchecked boxes or hypothetical results.
+`templates/skill/evaluation-checklist.md` is the working template. Fill it with real evidence, not hypothetical results.

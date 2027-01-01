@@ -1,14 +1,6 @@
-# WEAVE Core capability catalog
+# Core capabilities
 
-**Task:** WEAVE Task 3.5 — Core capability coverage
-**Date:** 2026-12-12
-**Registry:** `core/registry.json`
-
-## Baseline
-
-Core contains **24 migrated and refined skills plus three integrations**. All capabilities are `Verified` on Claude Code and Kimi Code on macOS only; Codex remains `Untested` (see the [compatibility matrix](../compatibility/matrix.md)).
-
-The registry is generated from canonical manifests by `core/scripts/build-registry.mjs` and preserves dependency versions, requirements, operations, credential names, and fallbacks.
+Core has 24 skills and 3 integrations. See the [compatibility matrix](../compatibility/matrix.md) for tested hosts.
 
 ## Git capabilities
 
@@ -71,11 +63,3 @@ The registry is generated from canonical manifests by `core/scripts/build-regist
 | `weave.forge.github` | PR create, view, comments, diff | Authenticated CLI, approved writes, readback |
 | `weave.forge.gitlab` | MR create, view, comments, diff | Authenticated CLI, approved writes, readback |
 | `weave.security.snyk` | Dependency test and authentication status | Missing CLI/auth means no scan occurred |
-
-## Provenance and validation
-
-All 24 skills retain original source IDs and source paths in `provenance`. The external source repository remains unchanged.
-
-There are **51 concrete scenario definitions** across the P0 skills. The complete suite currently reports **37 passing tests**, including schema/dependency validation, real merge-base and signoff behavior, red-green-refactor execution, Ruff invocation, safe Snyk rollback, and browser-only QA expectations.
-
-`templates/skill/command-output-log` is a Phase 2 format example, not a separate production registry capability. The production counterpart is `weave.testing.test-output-to-logfile`; their shared behavior is not counted as two Core capabilities.
