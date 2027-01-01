@@ -39,7 +39,7 @@ test("selects deterministic automation and documents agent contracts without unj
     const validation = JSON.parse(readFileSync(join(directory, "validation.json"), "utf8"));
     assert.equal(validation.status, "AI_SOLUTION_DESIGN_COMPLETE_NOT_PRODUCTION_DELIVERED");
     assert.equal(validation.providerExecuted, false);
-    assert.equal(validation.approval.status, "pending");
+    assert.equal(validation.approval.status, "not-recorded");
 });
 
 test("evaluation failure remains visible and blocks success", t => {

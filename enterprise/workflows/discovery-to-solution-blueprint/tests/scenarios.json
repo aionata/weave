@@ -10,7 +10,7 @@
       "expected": {
         "stages": 9,
         "status": "SOLUTION_BLUEPRINT_COMPLETE_NOT_PRODUCTION_DELIVERED",
-        "approval": "pending"
+        "approval": "not-recorded"
       }
     },
     {

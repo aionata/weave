@@ -34,7 +34,7 @@ A claim requires source evidence. Missing or failed evidence remains an open gap
 
 ## Outputs
 
-- `reviewed-artifact`: traceable results, gaps, assumptions, recommendations, and pending approval.
+- `reviewed-artifact`: traceable results, gaps, assumptions, recommendations, and a sign-off record.
 
 ## Dependencies
 

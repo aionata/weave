@@ -3,14 +3,14 @@
   "skillId": "weave.delivery.client-handover",
   "scenarios": [
     {
-      "id": "handover-pending-approval",
+      "id": "handover-awaits-sign-off",
       "input": {
         "deliveryEvidence": "synthetic planning and validation evidence"
       },
       "expected": {
         "setupIncluded": true,
         "limitationsIncluded": true,
-        "approvalStatus": "pending"
+        "approvalStatus": "not-recorded"
       }
     }
   ]

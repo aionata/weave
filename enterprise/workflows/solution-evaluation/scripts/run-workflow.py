@@ -92,12 +92,12 @@ def main():
 
 {'The candidate meets the declared synthetic thresholds. Collect production evidence before certification or rollout.' if overall and security['overallStatus'] == 'passed' else 'Resolve failed evaluation thresholds before rollout or approval.'}
 """)
-    (output / "07-approval.md").write_text("""# Evaluation approval: pending
+    (output / "07-approval.md").write_text("""# Evaluation sign-off
 
 Human approval is required to accept measured results, estimated business assumptions, security/auditability evidence, and production-transition decisions. Synthetic evaluation is not production certification.
 """)
     success = overall and security["overallStatus"] == "passed"
-    validation = {"schemaVersion": "weave.workflow.execution/v1", "workflowId": "solution-evaluation", "status": "EVALUATION_COMPLETE_NOT_PRODUCTION_CERTIFIED" if success else "EVALUATION_FAILED", "executedAt": datetime.now(timezone.utc).isoformat(), "stages": [{"id": stage, "result": "passed" if stage != "approve-evaluation" else "pending"} for stage in STAGES], "implementationExecuted": True, "productionCertified": False, "deploymentExecuted": False, "providerExecuted": False, "externalWrites": False, "syntheticData": True, "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]], "approval": {"status": "pending", "inferred": False}}
+    validation = {"schemaVersion": "weave.workflow.execution/v1", "workflowId": "solution-evaluation", "status": "EVALUATION_COMPLETE_NOT_PRODUCTION_CERTIFIED" if success else "EVALUATION_FAILED", "executedAt": datetime.now(timezone.utc).isoformat(), "stages": [{"id": stage, "result": "passed" if stage != "approve-evaluation" else "not-recorded"} for stage in STAGES], "implementationExecuted": True, "productionCertified": False, "deploymentExecuted": False, "providerExecuted": False, "externalWrites": False, "syntheticData": True, "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]], "approval": {"status": "not-recorded", "inferred": False}}
     (output / "validation.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps({"status": validation["status"], "stages": len(STAGES), "output": str(output)}))
     if not success:

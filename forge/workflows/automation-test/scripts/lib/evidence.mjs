@@ -250,7 +250,7 @@ export function writeReports({ output, scope, analysis, report, authentication, 
         manualAuthenticationConfirmed: Boolean(authentication),
         productionReadiness: false,
         compatibility: ["claude-code", "codex", "kimi-code"].map(host => ({ host, status: "Untested" })),
-        approval: { status: "pending", inferred: false },
+        approval: { status: "not-recorded", inferred: false },
     }, output);
     const persistedReport = sanitizeReportValue(report ?? { suites: [], errors: diagnostics.map(message => ({ message })) }, output);
     writeFileSync(join(output, "test-report.json"), JSON.stringify(persistedReport, null, 2) + "\n");

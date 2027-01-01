@@ -1,90 +1,28 @@
 # Security policy
 
-## Scope
+## Report a vulnerability
 
-This policy applies to WEAVE-owned skills, agents, workflows, scripts, runtimes, generators, adapters, CLI tooling, registry/catalog generation, tests, and distributed configuration.
+GitHub private vulnerability reporting is enabled: [report a vulnerability](https://github.com/aionata/weave/security/advisories/new). Please do not open a public issue.
 
-Security issues include, for example:
+Include what you can:
 
-- Credential or secret exposure.
-- Path traversal, unsafe symbolic-link handling, or writes outside approved boundaries.
-- Command injection or unsafe handling of repository, MCP, hook, or user input.
-- Permission or trust escalation.
-- Bypass of approval gates, read-only guarantees, sandbox boundaries, or workflow safety checks.
-- Malicious or compromised dependencies and generated artifacts.
-- Data exfiltration through logs, prompts, MCP calls, publication, or telemetry.
-- Incorrect compatibility or execution claims that conceal a safety-relevant failure.
+- The affected capability or file, version and host.
+- What an attacker could do, and how to reproduce it.
+- Logs with secrets and personal data removed.
+- A suggested fix, if you have one.
 
-Vulnerabilities in coding hosts, MCP servers, external services, or third-party dependencies should also be reported to their respective owners. WEAVE maintainers will coordinate when an WEAVE adapter or configuration increases exposure.
+We aim to acknowledge reports within 3 business days and assess them within 7. We will keep you updated and agree a disclosure date with you. We credit reporters who want it.
 
-## Report privately
+## What counts
 
-Do not open a public issue, merge request, discussion, or catalog entry for a suspected vulnerability.
+Credential exposure, writing outside the intended folder, command injection, permission escalation, bypassing an approval step or sandbox, compromised dependencies or generated files, and data leaks.
 
-GitHub private vulnerability reporting is enabled for `aionata/weave`. Submit confidential reports through [Report a vulnerability](https://github.com/aionata/weave/security/advisories/new). This route keeps the report private while maintainers triage it; do not use public issues for sensitive details.
+Problems in a coding host or external service should also go to its owner.
 
-The **WEAVE maintainer** (`NasigariJitesh`) is the project-owner-assigned public security and support coordinator. Ordinary defects and non-sensitive support requests use [GitHub Issues](https://github.com/aionata/weave/issues).
+## Testing safely
 
-The reporting facility was enabled and a synthetic maintainer-created advisory was created and closed without real vulnerability content. Independent external reporter submission has not been exercised. If the private form is unavailable, report only the availability problem through the ordinary channel without sensitive details; do not disclose the vulnerability publicly.
+Test only systems and data you own or may use. Use synthetic data, stop once the impact is shown, and do not disrupt services.
 
-Public release remains subject to the scoped approval and distribution gates. The exact reporting URL and instructions must remain available here and in the repository README for every published candidate.
+## Using WEAVE safely
 
-Include, where possible:
-
-- Affected capability, path, version, host, and host version.
-- Impact and the conditions required to trigger it.
-- Minimal reproduction steps or proof of concept.
-- Relevant logs with credentials, customer data, personal data, and secret values removed.
-- Suggested mitigation, if known.
-- Whether the issue is already being exploited or publicly known.
-
-Do not include live tokens, customer records, production data, or proprietary exploit payloads beyond what maintainers need to reproduce the issue safely.
-
-## Response process
-
-Maintainers aim to:
-
-1. Acknowledge receipt within **3 business days**.
-2. Complete initial severity and scope triage within **7 business days**.
-3. Agree on a remediation and disclosure plan with the reporter.
-4. Provide progress updates until the issue is resolved or accepted with documented limitations.
-
-These are response targets, not guaranteed fix deadlines. Severity, exploitability, affected installations, availability of mitigations, and required upstream coordination determine remediation timing.
-
-Fixes are developed privately when public work would increase risk. Release notes disclose enough information for users to understand and mitigate the issue without publishing unnecessary exploitation detail.
-
-## Coordinated disclosure
-
-Reporters and maintainers should agree on a disclosure date after a fix or practical mitigation is available. Earlier disclosure may be appropriate when exploitation is active, users cannot protect themselves without information, or the issue is already public. Maintainers may request additional time for complex upstream or native-host fixes and will explain why.
-
-Credit is optional and is given only with the reporter's consent.
-
-## Safe research boundaries
-
-Good-faith research must:
-
-- Use only systems and data the researcher owns or has explicit permission to test.
-- Stop at the minimum access needed to demonstrate impact.
-- Avoid service disruption, persistence, privilege abuse, or destructive operations.
-- Avoid accessing, copying, modifying, or disclosing another party's data.
-- Use synthetic credentials and data wherever possible.
-- Preserve any evidence needed for remediation without redistributing it.
-
-This policy does not authorize testing against organization-owned, customer, host-vendor, or other third-party production systems.
-
-## User security responsibilities
-
-WEAVE capabilities execute through coding assistants and external tools with the user's permissions. Users must:
-
-- Review install previews, generated permissions, hooks, MCP configuration, and external-write steps.
-- Keep hosts, adapters, runtimes, CLIs, and dependencies on supported versions.
-- Protect credentials and restrict them to required scopes.
-- Use synthetic data for evaluation and demonstrations.
-- Treat a working proof of concept and production readiness as different states.
-- Report suspected leaked credentials to the credential owner and rotate them through the appropriate service.
-
-WEAVE documentation must not tell users to disable trust controls, bypass secret scanning, broaden permissions without review, or paste secrets into chat, issues, manifests, or generated files.
-
-## Security-sensitive changes
-
-Changes to hooks, permissions, sandbox behavior, native locking, publication, credential handling, MCP configuration, installation ownership, or generated configuration require the security review defined in `docs/governance/review-policy.md`. Structural validation alone is insufficient for those changes.
+Capabilities run with your permissions. Review each install preview and any step that writes to an external system, keep tools up to date, and keep secrets out of files, prompts and issues.

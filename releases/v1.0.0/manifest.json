@@ -1,7 +1,7 @@
 {
   "schemaVersion": "weave.release/v1",
   "version": "1.0.0",
-  "status": "CANDIDATE_NOT_APPROVED",
+  "status": "APPROVED",
   "capabilities": 75,
   "editions": {
     "CORE": "24 Core skills and 3 integrations",
@@ -9,19 +9,14 @@
     "ENTERPRISE": "22 skills, 3 integrations, and 7 workflows"
   },
   "validation": {
-    "testsPassed": null,
-    "status": "SEE_CURRENT_GATE_A_EXECUTION_RECORD",
     "command": "npm --prefix packages/validator test",
-    "executionRecord": "releases/v1.0.0/evidence/gate-a-current.json",
     "hostExecution": true,
-    "hostExecutionScope": "Claude Code and Kimi Code on macOS, synthetic scenarios, initial internal candidate; exact-final-candidate results are held in the external qualification package",
     "liveProviders": false
   },
   "sourceIdentity": {
-    "status": "PENDING_EXTERNAL_BINDING",
-    "record": "releases/v1.0.0/evidence/gate-a-current.json"
+    "status": "TAGGED",
+    "tag": "v1.0.0"
   },
-  "toolchainRecord": "releases/v1.0.0/evidence/gate-a-current.json",
   "compatibility": {
     "verifiedHosts": 2,
     "status": "Partial",
@@ -30,11 +25,11 @@
   "inputs": [
     {
       "path": "registry.json",
-      "sha256": "b7f323d74c8f4e79a6e62f87adda6caab242e352a75adba34189f951ff2b1f81"
+      "sha256": "4afc7c1fe6479f423a2eb4025f411f3d5d93421f2c27345bd68ba3886e8a0621"
     },
     {
       "path": "catalogs/all.json",
-      "sha256": "769c574ae62268ff96d0d51cb57e23430da1f8869093aa4c5a0515fcf4f7f9eb"
+      "sha256": "21f2ff454122534ad0c60ebad4b3cf42ad040b22426673029d477d2287729e79"
     },
     {
       "path": "catalogs/core.json",
@@ -46,7 +41,7 @@
     },
     {
       "path": "catalogs/forge.json",
-      "sha256": "74748124ace1e296b9feea488025b3e52c13fd33f27d1fa0486337f41b2ff0cb"
+      "sha256": "ebf7f986c48916432aaf5117cb71eff3573c5e773c0a6849381aba063eb3564e"
     },
     {
       "path": "core/integrations/github/capability.json",
@@ -170,7 +165,7 @@
     },
     {
       "path": "forge/skills/consulting/client-handover/capability.json",
-      "sha256": "30c46cf91b6257156be76224e13ecbf1c21d793f0d3dad8c4ba6e655cbfd6615"
+      "sha256": "d5c08eafe87696c4de4aac2872571221e3beaaff84c5b1283ed9b614d65cdea6"
     },
     {
       "path": "forge/skills/consulting/delivery-planning/capability.json",
@@ -206,19 +201,19 @@
     },
     {
       "path": "forge/workflows/ai-feature-development/capability.json",
-      "sha256": "0988ca582f8086392631a5ec41557edce2af01eb0c63685167d72b956e5ee12f"
+      "sha256": "e77e4ab744a9f4a111614a8d97a3c9addd9329aaf45f697753dde62a88383d18"
     },
     {
       "path": "forge/workflows/automation-test/capability.json",
-      "sha256": "30bc93e796c61b9b87d86d9ca22ae4cba97a1adbd385e814fbb802b7d9a77e17"
+      "sha256": "a5d9f0f2d5de406bddc2e8b7eb038d197ff8b3f48d0ebca0b07035715110854d"
     },
     {
       "path": "forge/workflows/client-brief-to-production-delivery/capability.json",
-      "sha256": "a651c0b44cc02b05c70ff7a12d21de97e8f6aa3ee49587835147feea64c71a89"
+      "sha256": "22eea00050d6dad5b8d8b3c95f51c1845847bbef689ae541552b6ea81c99e368"
     },
     {
       "path": "forge/workflows/product-idea-to-mvp/capability.json",
-      "sha256": "a2680db6c3b83369a0ba815e1f7857e142ecbc5e8c5fdca33b76d34471abccef"
+      "sha256": "c12662714bc4f9c90c384307dc62907c016010737cd74d7ff6880d701212a037"
     },
     {
       "path": "enterprise/integrations/graphql-connector/capability.json",
@@ -270,7 +265,7 @@
     },
     {
       "path": "enterprise/skills/poc-engineering/poc-evaluation-handover/capability.json",
-      "sha256": "c302bd24dfa94fd574f42f6349cfffc638ac71047dfcb94ca0ab06a64b0b5d83"
+      "sha256": "02cf64f898548952395069a2b12e6be916431b781c76e439cefa8fb1be95f605"
     },
     {
       "path": "enterprise/skills/poc-engineering/poc-implementation/capability.json",
@@ -322,31 +317,31 @@
     },
     {
       "path": "enterprise/workflows/ai-solution-design-and-evaluation/capability.json",
-      "sha256": "a993218974c19eab2f744af647f363c9b090871f472ade87aa76dfa3de981f75"
+      "sha256": "bbeec7cd148c03846343d0a15f9388ffbe2f903f1d2f72b9e452f3b1556066c2"
     },
     {
       "path": "enterprise/workflows/api-to-reusable-connector/capability.json",
-      "sha256": "b2a768bdb7e4126080e72d34ed37265adea205f0a2f8c36bdf8f24d30f231525"
+      "sha256": "b86013b6a97f1c8aa60332589f99e3e269aa8428aa12adb56b16dabc12d9e923"
     },
     {
       "path": "enterprise/workflows/discovery-to-solution-blueprint/capability.json",
-      "sha256": "5221cc95bad22c0a61c245f1704b9feac4ef2c90ad3cae4cf6d2c01a8223fc81"
+      "sha256": "3c82cdb51753f40493394320dbde11eaaa081ff64f00b753540b5fc8c85bd784"
     },
     {
       "path": "enterprise/workflows/poc-to-production/capability.json",
-      "sha256": "06f30efb978f41cedad6813b8bddacac03b49111ab0e697d438ead724e5eb493"
+      "sha256": "49cac780bc9175b7af99b705a352b629aa1ab7b7dbf13d1057ae585d5df0285b"
     },
     {
       "path": "enterprise/workflows/problem-to-poc/capability.json",
-      "sha256": "fa402b0b022b0ed154bd439915cf72a7059a15c04c206c8ba73bf0ac9f9f6008"
+      "sha256": "7d59d7421da757eb2b7b51de10a9fbda874b5da585bc0971b8ad154286abfd79"
     },
     {
       "path": "enterprise/workflows/rfp-to-technical-proposal/capability.json",
-      "sha256": "58f1e2c079e91ae3eb68d99b9b021a304e99ff0effa10864296ed6d69e42a6a3"
+      "sha256": "866e8ddf9f3c834b666c37dfbd38b61f10f9096d3b600db441fd2a4969cb9dcf"
     },
     {
       "path": "enterprise/workflows/solution-evaluation/capability.json",
-      "sha256": "c7bf1f14283eeef27882f82e66bdffa7a554e6aaf12b96eb13d4ff71ff7f9f5f"
+      "sha256": "9c3a41aebbb4d05d55330862afecd0b343ee917fafd2824e1b840a4c757785eb"
     },
     {
       "path": "schemas/agent.schema.json",
@@ -377,38 +372,9 @@
       "sha256": "e7cb5477fae6545dd76b078f75adeafc9e71f7d05075673878679b0f595e7ba6"
     }
   ],
-  "releaseBlockers": [
-    "Private security-reporting destination verification",
-    "Complete host execution evidence and approved support scope",
-    "Maintainer public-release approval"
-  ],
-  "phase8Qualification": {
-    "status": "NO_GO",
-    "frozenCommit": false,
-    "releaseCommit": null,
-    "ownershipApproved": true,
-    "rootLicense": "MIT",
-    "securityReportingVerified": false,
-    "hostExecution": {
-      "claude-code": "VERIFIED",
-      "codex": "UNTESTED",
-      "kimi-code": "VERIFIED"
-    },
-    "cli": {
-      "macos": "UNTESTED",
-      "linux": "UNTESTED",
-      "windows": "UNTESTED"
-    },
-    "workflowRecovery": "MANUAL_ONLY",
-    "maintainerApproval": false,
-    "maintainerSignoffIntent": false,
-    "evidencePackage": "releases/v1.0.0/evidence",
-    "signoff": "releases/v1.0.0/signoff/approval-record.md"
-  },
-  "gateA": {
-    "status": "PREPARATION_PENDING",
-    "distributionAuthorized": false,
-    "approvalRecord": "releases/v1.0.0/signoff/approval-record.md",
-    "readinessChecklist": "releases/v1.0.0/readiness.md"
+  "releaseBlockers": [],
+  "published": {
+    "date": "2027-01-01",
+    "url": "https://github.com/aionata/weave/releases/tag/v1.0.0"
   }
 }

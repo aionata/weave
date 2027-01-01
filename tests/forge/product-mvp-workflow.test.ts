@@ -31,7 +31,7 @@ test("executes the hypothetical startup lifecycle without AI defaults or invente
     assert.equal(validation.implementationExecuted, false);
     assert.equal(validation.deploymentExecuted, false);
     assert.equal(validation.externalWrites, false);
-    assert.equal(validation.approval.status, "pending");
+    assert.equal(validation.approval.status, "not-recorded");
     const research = readFileSync(join(directory, "02-user-research.md"), "utf8");
     assert.match(research, /No user interviews or usage metrics have been performed/);
     const architecture = readFileSync(join(directory, "05-architecture.md"), "utf8");

@@ -1,11 +1,10 @@
 # WEAVE integration standard
 
 **Version:** `weave.integration/v1`
-**Status:** Phase 2 canonical format
 
 ## Purpose
 
-An WEAVE integration describes an external provider's required capabilities without binding canonical skills to a particular MCP namespace or host tool name. Adapters map integration operations to MCP tools, CLIs, SDKs, or manual fallbacks.
+A WEAVE integration describes an external provider's required capabilities without binding canonical skills to a particular MCP namespace or host tool name. Adapters map integration operations to MCP tools, CLIs, SDKs, or manual fallbacks.
 
 ## Required structure
 
@@ -34,7 +33,7 @@ Each integration declares:
 - Failure modes and recovery behavior.
 - Data classification, TLS, redaction, and audit requirements.
 
-Do not hardcode credentials, customer-specific identifiers, or unapproved private endpoints. Configuration references environment variables or user-managed settings instead.
+Do not hardcode credentials, customer-specific identifiers, or private endpoints. Configuration references environment variables or user-managed settings instead.
 
 ## Operations
 
@@ -50,7 +49,7 @@ Canonical skills request operation IDs such as `issues.get` or `records.search`.
 
 ## Authentication and configuration
 
-Authentication metadata includes credential names and scopes, never values. Configuration declares base URLs, timeouts, retry behavior, and provider-specific settings through environment names or approved configuration references.
+Authentication metadata includes credential names and scopes, never values. Configuration declares base URLs, timeouts, retry behavior, and provider-specific settings through environment names or user-managed configuration references.
 
 External writes require explicit approval and, where the provider supports it, readback verification. Record actual remote state when create/update behavior is ambiguous.
 
@@ -63,8 +62,6 @@ Canonical capabilities must not require an organization-specific package, plugin
 - **No-provider:** use local or manual steps and report unavailable operations without simulating success.
 
 Configuration must identify the operation mapping, required scopes, external-write behavior, and fallback. A provider is optional unless the capability explicitly fails closed for a documented safety reason. Installing an MCP server or plugin does not prove operation availability or compatibility.
-
-Organization-specific dependencies may remain in excluded source-audit records as historical evidence, but must not appear in canonical runtime dependencies, generated adapter defaults, installation steps, or future target replacement contracts.
 
 ## Failure modes
 

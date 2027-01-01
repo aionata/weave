@@ -19,6 +19,6 @@ Expected:
 {
   "evaluationStatus": "passed",
   "productionReady": false,
-  "approvalStatus": "pending"
+  "approvalStatus": "not-recorded"
 }
 ```

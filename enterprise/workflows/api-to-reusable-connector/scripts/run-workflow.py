@@ -114,12 +114,12 @@ Salesforce, Dynamics, ServiceNow, Jira Service Management, SAP, Oracle, Microsof
 
 No live provider call, production credential, external write, or production availability verification occurred.
 """)
-    (output / "08-approval.md").write_text("""# Connector approval: pending
+    (output / "08-approval.md").write_text("""# Connector sign-off
 
 Human approval is required to accept API contracts, authentication scopes, data mappings, failure behavior, and production integration decisions. Fake-provider tests are not production approval.
 """)
     status = "CONNECTOR_COMPLETE_NOT_PRODUCTION_VERIFIED" if all(report["status"] == 0 for report in reports) else "CONNECTOR_TESTS_FAILED"
-    validation = {"schemaVersion": "weave.workflow.execution/v1", "workflowId": "api-to-reusable-connector", "status": status, "executedAt": datetime.now(timezone.utc).isoformat(), "stages": [{"id": stage, "result": "passed" if stage != "approve-connector" else "pending"} for stage in STAGES], "implementationExecuted": True, "providerExecuted": False, "deploymentExecuted": False, "externalWrites": False, "syntheticData": True, "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]], "approval": {"status": "pending", "inferred": False}}
+    validation = {"schemaVersion": "weave.workflow.execution/v1", "workflowId": "api-to-reusable-connector", "status": status, "executedAt": datetime.now(timezone.utc).isoformat(), "stages": [{"id": stage, "result": "passed" if stage != "approve-connector" else "not-recorded"} for stage in STAGES], "implementationExecuted": True, "providerExecuted": False, "deploymentExecuted": False, "externalWrites": False, "syntheticData": True, "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]], "approval": {"status": "not-recorded", "inferred": False}}
     (output / "validation.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps({"status": status, "stages": len(STAGES), "output": str(output)}))
     if status != "CONNECTOR_COMPLETE_NOT_PRODUCTION_VERIFIED":

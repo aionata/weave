@@ -28,7 +28,7 @@ flowchart LR
     stage_7_adr_tradeoffs["adr-tradeoffs"]
     stage_8_approve_blueprint{"approve-blueprint"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_problem_framing
     stage_0_problem_framing --> stage_1_stakeholder_analysis
@@ -40,7 +40,7 @@ flowchart LR
     stage_6_solution_architecture --> stage_7_adr_tradeoffs
     stage_7_adr_tradeoffs --> stage_8_approve_blueprint
     stage_8_approve_blueprint -->|Accepted| output
-    stage_8_approve_blueprint -.->|Rejected or pending| hold
+    stage_8_approve_blueprint -.->|Rejected or not signed off| hold
 ```
 
 1. `problem-framing`: define problem, outcome, and evidence gaps.
@@ -62,15 +62,15 @@ Approval requires named operations, IT, security, and support reviewers plus fac
 - Incomplete brief: stop without inventing customer facts.
 - Existing artifacts: refuse overwrite and preserve content.
 - Missing integration: mark implementation/deployment unexecuted rather than simulating delivery.
-- Failed approval: preserve evidence and leave the blueprint pending.
+- Failed approval: preserve evidence and keep the blueprint open.
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Return problem framing, stakeholders, current state, process map, requirements, feasibility, solution blueprint, ADR, validation metadata, and approval decision or pending status.
+Return problem framing, stakeholders, current state, process map, requirements, feasibility, solution blueprint, ADR, validation metadata, and approval decision, if one was recorded.
 
 ## Dependencies
 

@@ -217,7 +217,7 @@
           "Open gaps and limitations"
         ]
       },
-      "onFailure": "Leave approval pending"
+      "onFailure": "Leave sign-off blank"
     }
   ],
   "failureHandling": [
@@ -251,7 +251,7 @@
     },
     {
       "stage": "human-approval",
-      "action": "Leave approval pending"
+      "action": "Leave sign-off blank"
     }
   ],
   "recovery": {
@@ -271,7 +271,7 @@
       "The deterministic runner refuses existing artifacts and does not automatically resume",
       "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
       "Never overwrite existing artifacts without approval",
-      "Missing approval evidence means pending"
+      "Without approval evidence, nothing is approved"
     ]
   },
   "outputs": [
@@ -313,7 +313,7 @@
     {
       "name": "human-approval",
       "type": "object",
-      "description": "Leave approval pending"
+      "description": "Leave sign-off blank"
     }
   ],
   "dependencies": {

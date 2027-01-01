@@ -132,7 +132,7 @@ No real customer data or notification delivery is used. Coordinator authenticati
 5. Run unit, integration, and browser checks and record actual results.
 6. Prepare one deployment artifact, rollback procedure, and synthetic demonstration.
 
-Deployment, notifications, production authentication, and production migration remain pending explicit approval. A working plan is not production delivery.
+Deployment, notifications, production authentication, and production migration need explicit approval. A working plan is not production delivery.
 """
     handover = """# Client handover package
 
@@ -150,7 +150,7 @@ No production SLA, customer outcome, or unimplemented integration is promised. O
 
 The client must confirm acceptance criteria, production decisions, and any remaining work before handover is complete.
 """
-    approval = """# Approval decision: pending
+    approval = """# Sign-off
 
 Human approval is required before this handover can be considered accepted. Planning and generation are not approval.
 
@@ -172,13 +172,13 @@ The reviewer must verify requirements, test evidence, deployment choices, and op
         "workflowId": "client-brief-to-production-delivery",
         "status": "PLANNING_COMPLETE_NOT_PRODUCTION_DELIVERED",
         "executedAt": datetime.now(timezone.utc).isoformat(),
-        "stages": [{"id": stage, "result": "passed" if stage != "approve-handover" else "pending"} for stage in STAGES],
+        "stages": [{"id": stage, "result": "passed" if stage != "approve-handover" else "not-recorded"} for stage in STAGES],
         "implementationExecuted": False,
         "deploymentExecuted": False,
         "externalWrites": False,
         "syntheticData": True,
         "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]],
-        "approval": {"status": "pending", "inferred": False},
+        "approval": {"status": "not-recorded", "inferred": False},
     }
     (output / "validation.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps({"status": validation["status"], "stages": len(STAGES), "output": str(output)}))

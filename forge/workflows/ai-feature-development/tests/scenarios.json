@@ -10,7 +10,7 @@
       "expected": {
         "stages": 8,
         "status": "AI_FEATURE_PLAN_COMPLETE_NOT_PRODUCTION_DELIVERED",
-        "approval": "pending"
+        "approval": "not-recorded"
       }
     },
     {

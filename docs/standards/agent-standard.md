@@ -1,11 +1,10 @@
 # WEAVE agent standard
 
 **Version:** `weave.agent/v1`
-**Status:** Phase 2 canonical format
 
 ## Purpose
 
-An WEAVE agent is a specialist role with bounded responsibility, expertise, tools, constraints, and escalation behavior. Agents are used only when isolated context, independent review, specialist permissions, or parallel execution adds value. A skill that can run correctly in the main session should not require an agent.
+A WEAVE agent is a specialist role with bounded responsibility, expertise, tools, constraints, and escalation behavior. Agents are used only when isolated context, independent review, specialist permissions, or parallel execution adds value. A skill that can run correctly in the main session should not require an agent.
 
 ## Required structure
 

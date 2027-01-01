@@ -35,7 +35,7 @@ flowchart LR
     stage_0_analyse_scope --> stage_1_prepare_browser_suite
     stage_1_prepare_browser_suite --> stage_2_manual_authentication
     stage_2_manual_authentication --> stage_3_execute_browser_tests
-    stage_2_manual_authentication -.->|Rejected or pending| hold
+    stage_2_manual_authentication -.->|Rejected or not signed off| hold
     stage_3_execute_browser_tests --> stage_4_record_test_evidence
     stage_4_record_test_evidence --> output
     stage_3_execute_browser_tests -.->|Failed| hold
@@ -77,14 +77,14 @@ The `manual-authentication` gate requires decision `Confirm only manual authenti
 
 ## Recovery
 
-The runner does not automatically resume and refuses nonempty output directories. Manual recovery starts by reviewing `scope-analysis.json` and `awaiting-human.json`, resolving the failed gate, and restarting in a new approved empty output directory. Pending manual authentication remains pending. Do not recover, reuse, report, or commit temporary storage state or browser profiles.
+The runner does not automatically resume and refuses nonempty output directories. Manual recovery starts by reviewing `scope-analysis.json` and `awaiting-human.json`, resolving the failed gate, and restarting in a new approved empty output directory. Unconfirmed manual authentication stays unconfirmed. Do not recover, reuse, report, or commit temporary storage state or browser profiles.
 
 ## Outputs
 
 - `scope-analysis.json`: scope hash, suite mode, counts, manual actions, and one-time project-write token.
 - `test-report.json`: actual Playwright report with storage-state fields removed.
 - `TEST_REPORT.md`: human-readable status, per-case descriptions and execution exit status, expected/actual assertions, steps, browser errors, policy failures, timings, and evidence links.
-- `validation.json`: scope-bound per-case results with descriptions, execution exit status, and structured policy failures, plus process diagnostics, pending approval, no production readiness, and Untested host compatibility.
+- `validation.json`: scope-bound per-case results with descriptions, execution exit status, and structured policy failures, plus process diagnostics, approval not recorded, no production readiness, and Untested host compatibility.
 - `evidence/`: each case's executed steps, expectations, observations, console/page errors, screenshot, DOM snapshot, timestamps, and duration.
 - `RUN_COMPLETE`: emitted only for complete passing execution; failure reports never receive this marker.
 

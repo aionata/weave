@@ -30,7 +30,7 @@ flowchart LR
     stage_9_demo_handover["demo-handover"]
     stage_10_approve_poc{"approve-poc"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_scope
     stage_0_scope --> stage_1_success_criteria
@@ -44,7 +44,7 @@ flowchart LR
     stage_8_evaluation --> stage_9_demo_handover
     stage_9_demo_handover --> stage_10_approve_poc
     stage_10_approve_poc -->|Accepted| output
-    stage_10_approve_poc -.->|Rejected or pending| hold
+    stage_10_approve_poc -.->|Rejected or not signed off| hold
 ```
 
 1. `scope`: define problem, exclusions, and production boundaries.
@@ -69,15 +69,15 @@ Approval requires named reviewer, timestamp, actual tests, expected-result compa
 - Existing artifacts: refuse overwrite and preserve content.
 - Missing provider: use declared mock and label provider behavior unverified.
 - Test/evaluation failure: publish failures and stop success claims.
-- Missing approval: leave the POC pending.
+- Missing approval: keep the POC open.
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Return scope, success criteria, architecture, implementation, test report, evaluation, demo/handover, validation metadata, and approval decision or pending status.
+Return scope, success criteria, architecture, implementation, test report, evaluation, demo/handover, validation metadata, and approval decision, if one was recorded.
 
 ## Dependencies
 

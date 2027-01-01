@@ -135,7 +135,7 @@
     }
   ],
   "approval": {
-    "status": "pending",
+    "status": "not-recorded",
     "inferred": false
   }
 }

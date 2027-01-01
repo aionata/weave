@@ -38,7 +38,7 @@ test("RAG workflow answers with citations, rejects unknowns, and measures cost a
     assert.equal(metrics.providerCostUsd, 0);
     const validation = JSON.parse(readFileSync(join(directory, "validation.json"), "utf8"));
     assert.equal(validation.status, "AI_FEATURE_PLAN_COMPLETE_NOT_PRODUCTION_DELIVERED");
-    assert.equal(validation.approval.status, "pending");
+    assert.equal(validation.approval.status, "not-recorded");
 });
 
 test("evaluation failure is not reported as a pass", t => {

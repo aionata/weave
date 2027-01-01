@@ -2,4 +2,4 @@
 
 Input: `tests/fixtures/workflow-inputs/discovery-brief.md`.
 
-The runner produces discovery, feasibility, architecture, ADR, pending approval, and validation metadata. It does not implement or deploy LogiTrack.
+The runner produces discovery, feasibility, architecture, ADR, a blank sign-off, and validation metadata. It does not implement or deploy LogiTrack.

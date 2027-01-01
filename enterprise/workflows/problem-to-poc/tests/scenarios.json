@@ -10,7 +10,7 @@
       "expected": {
         "stages": 11,
         "status": "POC_COMPLETE_NOT_PRODUCTION_READY",
-        "approval": "pending"
+        "approval": "not-recorded"
       }
     },
     {

@@ -257,7 +257,7 @@
           "source": "10-demo-handover.md"
         }
       ],
-      "onFailure": "Keep handover pending and document limitations"
+      "onFailure": "Keep the handover open and document limitations"
     },
     {
       "id": "approve-poc",
@@ -287,7 +287,7 @@
           "Mocked integrations and production limitations"
         ]
       },
-      "onFailure": "Leave approval pending and do not infer production readiness"
+      "onFailure": "Leave sign-off blank and do not infer production readiness"
     }
   ],
   "failureHandling": [
@@ -329,11 +329,11 @@
     },
     {
       "stage": "demo-handover",
-      "action": "Keep handover pending and document limitations"
+      "action": "Keep the handover open and document limitations"
     },
     {
       "stage": "approve-poc",
-      "action": "Leave approval pending and do not infer production readiness"
+      "action": "Leave sign-off blank and do not infer production readiness"
     }
   ],
   "recovery": {
@@ -356,7 +356,7 @@
       "The deterministic runner refuses existing artifacts and does not automatically resume",
       "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
       "Never overwrite existing artifacts without approval",
-      "Missing approval evidence means pending"
+      "Without approval evidence, nothing is approved"
     ]
   },
   "outputs": [
@@ -398,7 +398,7 @@
     {
       "name": "approval-decision",
       "type": "string",
-      "description": "Accepted, changes requested, or pending"
+      "description": "Accepted or changes requested"
     }
   ],
   "dependencies": {
@@ -490,10 +490,10 @@
   },
   "validation": {
     "criteria": [
-      "All 11 stages produce durable artifacts or an explicit pending result",
+      "All 11 stages produce durable artifacts or state what is missing",
       "Synthetic data, local integrations, and mocked providers are labelled",
       "Tests and expected-result evaluation actually execute",
-      "Validation states POC completion is not production readiness and approval remains pending"
+      "Validation states POC completion is not production readiness and sign-off is left to the reviewer"
     ],
     "scenarios": [
       "tests/scenarios.json"

@@ -1,32 +1,27 @@
 # Forge capability map
 
-**Machine-readable source:** `forge/catalog.json`
+## Workflows
 
-## Status meanings
+| ID | What it does |
+|---|---|
+| `weave.ai.ai-feature-development` | Develop and evaluate an AI feature with grounded retrieval, provider contracts, evaluation, and cost/latency evidence |
+| `weave.delivery.client-brief-to-production-delivery` | Guide a client brief through requirements, architecture, TDD delivery, deployment planning, and handover |
+| `weave.product.product-idea-to-mvp` | Guide a hypothetical startup idea through validation, PRD, architecture, delivery, release, and analytics |
+| `weave.quality.automation-test` | Execute a controlled Playwright browser-testing scope with manual authentication, complete evidence, and honest reports |
 
-- **Core reuse:** implemented Core capability available for composition.
-- **Proposed new build:** generic identified gap only; not implemented or committed.
-- Organization-specific source candidates and operational runtimes are excluded.
+## Skills
 
-## Capability matrix
-
-| Category | Core reuse | Proposed new-build coverage |
-|---|---|---|
-| Project discovery | `weave.context.context-audit`, `weave.design.find-usage`, `weave.design.review-design-doc` | client-brief-analysis, clarification-questions, scope-estimation, problem-validation |
-| Requirements and specifications | `weave.design.review-design-doc`, `weave.design.design-patterns`, `weave.design.find-usage` | prd, personas-journeys, functional-nfr, mvp-prioritization, user-story-acceptance |
-| Product engineering | `weave.testing.incremental-development`, `weave.design.design-patterns`, `weave.testing.tdd-failing-test`, `weave.testing.tdd-make-it-pass`, `weave.testing.tdd-refactor` | architecture, mvp-scope, analytics-plan, release-plan |
-| Frontend engineering | `weave.design.find-usage`, `weave.testing.generate-tests`, `weave.quality.qa-plan` | architecture, implementation, accessibility, design-system |
-| Backend and API engineering | `weave.design.find-usage`, `weave.design.refactor`, `weave.review.review-for-regressions`, `weave.testing.incremental-development` | architecture, api-contracts, authentication-authorization, background-jobs, caching |
-| Database engineering | `weave.review.review-for-regressions`, `weave.design.find-usage`, `weave.testing.generate-tests` | schema-design, migrations, query-performance, data-safety |
-| AI application engineering | `weave.testing.incremental-development`, `weave.testing.generate-tests`, `weave.design.review-design-doc` | feasibility, llm-integration, rag, tool-calling, evaluation, cost-latency |
-| Testing and QA | `weave.testing.clean-changed-files`, `weave.testing.incremental-development`, `weave.testing.test-output-to-logfile`, `weave.testing.fix-test-contexts`, `weave.testing.generate-tests`, `weave.testing.tdd-failing-test`, `weave.testing.tdd-make-it-pass`, `weave.testing.tdd-refactor`, `weave.quality.qa-plan`, `weave.review.review-your-work` | strategy, e2e, coverage-evaluation, regression-gates |
-| Security | `weave.review.review-for-regressions`, `weave.quality.snyk-js`, `weave.git.git-commit` | application-review, threat-model, secrets-supply-chain, secure-defaults |
-| Platform and DevOps | `weave.platform.dockerfile-guidelines`, `weave.git.create-mr`, `weave.testing.clean-changed-files` | infrastructure-design, ci-pipeline, environment-configuration, observability |
-| Deployment and reliability | `weave.testing.clean-changed-files`, `weave.testing.test-output-to-logfile`, `weave.git.create-mr`, `weave.review.review-for-regressions` | planning, rollback-recovery, readiness, runbooks |
-| Client delivery and documentation | `weave.design.review-design-doc`, `weave.quality.qa-plan`, `weave.testing.test-output-to-logfile` | estimation-proposal, documentation, demo-package, client-handover |
-
-## Composition boundary
-
-Forge and Enterprise consume Core by stable ID and version range. They do not depend on each other or on external organization-specific implementations. External providers use configurable MCP/plugin contracts with no-provider fallbacks.
-
-The implemented capability and workflow lists in the machine-readable catalogue are authoritative. Proposed capabilities remain visibly unimplemented.
+| ID | What it does |
+|---|---|
+| `weave.ai.llm-integration` | Implement LLM/provider integrations, structured output, tool contracts, retries, and grounded fallback |
+| `weave.ai.rag-evaluation` | Build RAG retrieval, citation evaluation, cost/latency measurement, and automation pattern selection |
+| `weave.delivery.client-handover` | Package documentation, demo, support boundaries, and approval evidence for client handover |
+| `weave.delivery.delivery-planning` | Plan architecture, scaffolding, TDD implementation, deployment, and rollback around the existing stack |
+| `weave.discovery.client-brief-analysis` | Analyze a client brief and separate facts, assumptions, unknowns, and clarification decisions |
+| `weave.discovery.problem-validation` | Validate problem framing, users, journeys, demand assumptions, and evidence gaps |
+| `weave.discovery.scope-estimation` | Estimate scope and effort with explicit assumptions rather than invented dates or costs |
+| `weave.fullstack.application-architecture` | Design frontend, backend, API, and database architecture around requirements and the existing stack |
+| `weave.fullstack.backend-reliability` | Implement authentication, background jobs, caching, idempotency, and failure-safe backend behavior |
+| `weave.product.mvp-architecture` | Design MVP architecture, APIs, data models, and AI feasibility from requirements and constraints |
+| `weave.product.release-analytics` | Plan release slices, rollback, analytics events, and learning metrics without invented baselines |
+| `weave.requirements.product-requirements` | Create PRDs, user stories, acceptance criteria, and evidence-based MVP priorities |

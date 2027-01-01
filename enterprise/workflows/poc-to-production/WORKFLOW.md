@@ -26,7 +26,7 @@ flowchart LR
     stage_5_handover["handover"]
     stage_6_human_approval{"human-approval"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_gap_analysis
     stage_0_gap_analysis --> stage_1_security_scalability
@@ -36,7 +36,7 @@ flowchart LR
     stage_4_runbook --> stage_5_handover
     stage_5_handover --> stage_6_human_approval
     stage_6_human_approval -->|Accepted| output
-    stage_6_human_approval -.->|Rejected or pending| hold
+    stage_6_human_approval -.->|Rejected or not signed off| hold
 ```
 
 1. `gap-analysis`: produce `01-gap-analysis.json`.
@@ -45,7 +45,7 @@ flowchart LR
 4. `observability-rollback`: produce `04-observability-rollback.json`.
 5. `runbook`: produce `05-runbook.md`.
 6. `handover`: produce `06-handover.json`.
-7. `human-approval`: record pending human review.
+7. `human-approval`: ask a person to review and sign off.
 
 ## Approval gates
 
@@ -57,11 +57,11 @@ Publish failed or missing evidence, stop success claims, and preserve existing o
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Produce 01-gap-analysis.json, 02-security-scalability.json, 03-resilience-deployment.json, 04-observability-rollback.json, 05-runbook.md, 06-handover.json, 07-approval.md, validation.json with status TRANSITION_PLAN_COMPLETE_AWAITING_APPROVAL.
+Produce 01-gap-analysis.json, 02-security-scalability.json, 03-resilience-deployment.json, 04-observability-rollback.json, 05-runbook.md, 06-handover.json, 07-approval.md, validation.json with status TRANSITION_PLAN_COMPLETE.
 
 ## Dependencies
 
@@ -73,4 +73,4 @@ No external writes, certification, deployment, or production approval occur in t
 
 ## Validation
 
-Run workflow acceptance tests for evidence, open gates, overwrite protection, and pending approval.
+Run workflow acceptance tests for evidence, open gates, overwrite protection, and a sign-off record.

@@ -1,11 +1,10 @@
 # WEAVE workflow standard
 
 **Version:** `weave.workflow/v1`
-**Status:** Phase 2 canonical format
 
 ## Purpose
 
-An WEAVE workflow composes skills, agents, integrations, other workflows, and human decisions into a reproducible outcome. Workflows reference capability IDs and versions; they do not copy the procedures of those capabilities.
+A WEAVE workflow composes skills, agents, integrations, other workflows, and human decisions into a reproducible outcome. Workflows reference capability IDs and versions; they do not copy the procedures of those capabilities.
 
 Sequential main-session execution is the portable baseline. Parallel agents, native orchestration, and lifecycle hooks may optimize execution but must not change approval or safety semantics.
 
@@ -88,7 +87,7 @@ Workflow scenarios cover:
 - Agent/orchestration-unavailable sequential fallback.
 - External-write failure and actual remote-state reporting where applicable.
 
-`Verified` requires execution of the workflow's stages in the declared environment. Simulated stages must be labelled and cannot prove real integrations or production readiness.
+`Verified` requires execution of the workflow's stages in the declared environment. Simulated stages must be labelled and prove nothing about real integrations or production readiness.
 
 ## Template
 

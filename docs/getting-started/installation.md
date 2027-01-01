@@ -1,16 +1,77 @@
 # Installation
 
-Requirements: Node.js 20.19 or newer and a local WEAVE checkout. Python 3 is needed only for workflow examples that declare it.
+You need Node.js 20.19 or newer and npm. Some workflows also need Python 3.
+
+Verified on Claude Code 2.1.308 and Kimi Code 2.10.0 (adapter 0.1.0) on macOS (Apple silicon), with synthetic scenarios. Codex, Linux, Windows and live providers are untested. See the [compatibility matrix](../compatibility/matrix.md).
+
+## From the release download
+
+Download `weave-1.0.0.zip` and `weave-1.0.0.zip.sha256` from the [v1.0.0 release](https://github.com/aionata/weave/releases/tag/v1.0.0). The package is prebuilt.
 
 ```sh
-npm --prefix packages/validator ci
-npm --prefix packages/validator run build
-node packages/validator/dist/packages/cli/src/cli.js doctor --host kimi-code --target /path/to/project
-node packages/validator/dist/packages/cli/src/cli.js install --host kimi-code --target /path/to/project --id weave.design.find-usage
+shasum -a 256 -c weave-1.0.0.zip.sha256
+unzip weave-1.0.0.zip -d weave-1.0.0
+cd weave-1.0.0
+npm --prefix packages/validator ci --ignore-scripts
 ```
 
-The last command is a dry run. Review the file list, then repeat with `--yes`. Omit `--id` to install Core skills. Pin a selected capability with `--version 1.0.0`.
+## From a source checkout
 
-Use `update` after reviewing a newer checkout and `uninstall` to remove unchanged WEAVE-owned files. Recovery uses `recover --host HOST --target PROJECT` to preview and `--yes` to apply a validated original transaction. Its authoritative record is outside the project in the current user's state directory; set `WEAVE_STATE_HOME` when an isolated state directory is required. The CLI will not overwrite unowned or user-modified files. Claude generates `skills/` with its native plugin manifest, Codex generates `.agents/skills/` with its native plugin manifest, and Kimi uses `.kimi-code/skills` and `.kimi-code/agents`.
+```sh
+git clone https://github.com/aionata/weave.git
+cd weave
+npm --prefix packages/validator ci --ignore-scripts
+npm --prefix packages/validator run build
+```
 
-All 75 canonical capabilities are Verified on Claude Code 2.1.308 and Kimi Code 2.10.0 (adapter 0.1.0) on macOS arm64, against synthetic scenarios and fake providers on the initial v1.0.0 internal candidate. Claude Code: all 120 declared scenarios passed, one session each (three after a rerun that followed two test-check fixes and one clarified field). Kimi Code: two sessions per capability. Records are held in the external qualification package, not in this repository. Codex, Linux, Windows, live providers, and production use remain Untested. Installation and generation success alone do not establish compatibility. See `docs/cli/commands.md` and `docs/compatibility/matrix.md`.
+## Install into a project
+
+Run these from the WEAVE folder. `HOST` is `claude-code`, `codex` or `kimi-code`.
+
+```sh
+CLI=packages/validator/dist/packages/cli/src/cli.js
+node "$CLI" install --host kimi-code --target /path/to/project
+```
+
+This only previews the files. Add `--yes` to write them.
+
+With no `--id`, `install` adds the Core skills and their dependencies. To pick capabilities, repeat `--id`:
+
+```sh
+node "$CLI" install --host kimi-code --target /path/to/project --id weave.design.find-usage --yes
+```
+
+## Install a whole edition
+
+There is no `--edition` option on `install`. This bash/zsh helper turns edition names into `--id` flags:
+
+```sh
+ids() { node "$CLI" list | node -e 'for (const c of JSON.parse(require("fs").readFileSync(0))) if (process.argv.includes(c.edition)) console.log("--id", c.id)' "$@"; }
+```
+
+Pick one:
+
+```sh
+node "$CLI" install --host kimi-code --target /path/to/project $(ids CORE)
+node "$CLI" install --host kimi-code --target /path/to/project $(ids FORGE)
+node "$CLI" install --host kimi-code --target /path/to/project $(ids ENTERPRISE)
+node "$CLI" install --host kimi-code --target /path/to/project $(ids CORE FORGE ENTERPRISE)
+```
+
+Add `--yes` after reviewing the preview. Required dependencies are included.
+
+## Change or remove an installation
+
+A project holds one installation, so a second `install` is refused. Use `update`. Its `--id` list **replaces** the current selection, so name everything you want to keep:
+
+```sh
+node "$CLI" update --host kimi-code --target /path/to/project $(ids CORE FORGE) --yes
+```
+
+`update` without `--id` keeps the current selection. To remove WEAVE:
+
+```sh
+node "$CLI" uninstall --host kimi-code --target /path/to/project --yes
+```
+
+Both preview unless you pass `--yes`, and neither overwrites or deletes files you have changed. If an operation is interrupted, see `recover` in [CLI commands](../cli/commands.md).

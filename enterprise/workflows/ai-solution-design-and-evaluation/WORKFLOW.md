@@ -26,7 +26,7 @@ flowchart LR
     stage_5_cost_observability["cost-observability"]
     stage_6_approve_ai_solution{"approve-ai-solution"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_pattern_selection
     stage_0_pattern_selection --> stage_1_responsibilities_tools
@@ -36,7 +36,7 @@ flowchart LR
     stage_4_evaluation --> stage_5_cost_observability
     stage_5_cost_observability --> stage_6_approve_ai_solution
     stage_6_approve_ai_solution -->|Accepted| output
-    stage_6_approve_ai_solution -.->|Rejected or pending| hold
+    stage_6_approve_ai_solution -.->|Rejected or not signed off| hold
 ```
 
 1. `pattern-selection`: compare deterministic workflow, rules, traditional software, LLM, agents, and hybrid patterns.
@@ -57,15 +57,15 @@ Approval requires named reviewer, timestamp, automation and guardrail evidence, 
 - Existing artifacts: refuse overwrite and preserve content.
 - Provider unavailability: use declared fallback or report unavailable without provider success claims.
 - Evaluation failure: publish failures and stop release.
-- Missing approval: leave the solution pending.
+- Missing approval: keep the solution open.
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Return pattern decision, agent design, orchestration/memory, guardrails, evaluation, cost/observability, validation metadata, and approval decision or pending status.
+Return pattern decision, agent design, orchestration/memory, guardrails, evaluation, cost/observability, validation metadata, and approval decision, if one was recorded.
 
 ## Dependencies
 

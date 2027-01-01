@@ -10,7 +10,7 @@
       "expected": {
         "stages": 7,
         "status": "EVALUATION_COMPLETE_NOT_PRODUCTION_CERTIFIED",
-        "approval": "pending"
+        "approval": "not-recorded"
       }
     },
     {

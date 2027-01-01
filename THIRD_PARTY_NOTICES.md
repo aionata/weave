@@ -1,10 +1,8 @@
 # Third-party notices
 
-WEAVE v1.0.0 does not bundle `node_modules` or other third-party package source in its canonical release asset set. No bundled third-party source requiring a separate attribution notice was identified in the ownership inventory.
+WEAVE does not bundle third-party source code. These packages are installed from `packages/validator/package-lock.json` and keep their own licences.
 
-The development toolchain references the following packages through `packages/validator/package-lock.json`; they remain under their own licenses:
-
-| Package | Locked version | License |
+| Package | Version | License |
 |---|---:|---|
 | ajv | 8.20.0 | MIT |
 | fast-deep-equal | 3.1.3 | MIT |
@@ -16,8 +14,4 @@ The development toolchain references the following packages through `packages/va
 | undici-types | 6.21.0 | MIT |
 | typescript | 5.9.3 | Apache-2.0 |
 
-If these packages are redistributed in a future bundled artifact, their original copyright, license and notice files must accompany that artifact. TypeScript's `ThirdPartyNoticeText.txt` must also be retained when its package is redistributed.
-
-External coding hosts, CLIs, MCP servers and provider integrations are separate user-installed dependencies. WEAVE grants no rights to those products.
-
-This notice document does not relicense third-party material and does not replace the root license for approved WEAVE first-party assets.
+Coding hosts, command-line tools, MCP servers and service providers are installed separately under their own terms.

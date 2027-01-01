@@ -202,7 +202,7 @@ Use a **Deterministic integration workflow** with API/event adapters and a share
 
 Transaction volume, cloud region, availability, RTO/RPO, event bus availability, OAuth scopes, retention, budget, and deployment ownership remain unresolved.
 """,
-        "09-approval.md": """# Solution blueprint approval: pending
+        "09-approval.md": """# Solution blueprint sign-off
 
 Human approval is required from operations, IT integration, security, and support stakeholders. The blueprint is a proposed design with explicit unknowns, not production approval or customer evidence.
 """,
@@ -214,13 +214,13 @@ Human approval is required from operations, IT integration, security, and suppor
         "workflowId": "discovery-to-solution-blueprint",
         "status": "SOLUTION_BLUEPRINT_COMPLETE_NOT_PRODUCTION_DELIVERED",
         "executedAt": datetime.now(timezone.utc).isoformat(),
-        "stages": [{"id": stage, "result": "passed" if stage != "approve-blueprint" else "pending"} for stage in STAGES],
+        "stages": [{"id": stage, "result": "passed" if stage != "approve-blueprint" else "not-recorded"} for stage in STAGES],
         "implementationExecuted": False,
         "deploymentExecuted": False,
         "externalWrites": False,
         "syntheticData": True,
         "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]],
-        "approval": {"status": "pending", "inferred": False},
+        "approval": {"status": "not-recorded", "inferred": False},
     }
     (output / "validation.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps({"status": validation["status"], "stages": len(STAGES), "output": str(output)}))

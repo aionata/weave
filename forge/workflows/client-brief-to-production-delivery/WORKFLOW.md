@@ -30,7 +30,7 @@ flowchart LR
     stage_9_handover_client["handover-client"]
     stage_10_approve_handover{"approve-handover"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_brief_analysis
     stage_0_brief_analysis --> stage_1_clarify_requirements
@@ -44,7 +44,7 @@ flowchart LR
     stage_8_plan_deployment --> stage_9_handover_client
     stage_9_handover_client --> stage_10_approve_handover
     stage_10_approve_handover -->|Accepted| output
-    stage_10_approve_handover -.->|Rejected or pending| hold
+    stage_10_approve_handover -.->|Rejected or not signed off| hold
 ```
 
 1. `brief-analysis`: separate facts, assumptions, and unknowns.
@@ -68,15 +68,15 @@ Approval requires the named reviewer, decision timestamp, requirements and open 
 - Incomplete brief: stop without inventing requirements.
 - Existing artifacts: refuse overwrite and preserve content.
 - Missing integration: mark implementation/deployment unexecuted rather than simulating delivery.
-- Failed validation or approval: preserve evidence and leave handover pending.
+- Failed validation or approval: preserve evidence and keep the handover open.
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Return discovery, requirements, estimate, architecture, delivery plan, handover package, validation metadata, and approval decision or pending status.
+Return discovery, requirements, estimate, architecture, delivery plan, handover package, validation metadata, and approval decision, if one was recorded.
 
 ## Dependencies
 

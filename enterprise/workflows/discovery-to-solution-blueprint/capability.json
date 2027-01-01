@@ -243,7 +243,7 @@
           "Production and implementation boundaries"
         ]
       },
-      "onFailure": "Leave approval pending and do not infer production readiness"
+      "onFailure": "Leave sign-off blank and do not infer production readiness"
     }
   ],
   "failureHandling": [
@@ -281,7 +281,7 @@
     },
     {
       "stage": "approve-blueprint",
-      "action": "Leave approval pending and do not infer production readiness"
+      "action": "Leave sign-off blank and do not infer production readiness"
     }
   ],
   "recovery": {
@@ -302,7 +302,7 @@
       "The deterministic runner refuses existing artifacts and does not automatically resume",
       "Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory",
       "Never overwrite existing artifacts without approval",
-      "Missing approval evidence means pending"
+      "Without approval evidence, nothing is approved"
     ]
   },
   "outputs": [
@@ -349,7 +349,7 @@
     {
       "name": "approval-decision",
       "type": "string",
-      "description": "Approved, changes requested, or pending"
+      "description": "Approved or changes requested"
     }
   ],
   "dependencies": {
@@ -446,7 +446,7 @@
   },
   "validation": {
     "criteria": [
-      "All 9 stages produce durable artifacts or an explicit pending result",
+      "All 9 stages produce durable artifacts or state what is missing",
       "Facts, assumptions, unknowns, and recommendations remain separate",
       "No AI, ROI, volume, capacity, production topology, or approval is invented",
       "Incomplete briefs and existing artifacts stop without destructive writes"

@@ -27,7 +27,7 @@ flowchart LR
     stage_6_release["release"]
     stage_7_approve_ai_feature{"approve-ai-feature"}
     output(["Durable artifacts"])
-    hold["Failed gate / rejected or pending: preserve evidence"]
+    hold["Failed gate / rejected or not signed off: preserve evidence"]
 
     input --> stage_0_feasibility
     stage_0_feasibility --> stage_1_architecture
@@ -38,7 +38,7 @@ flowchart LR
     stage_5_optimize_cost_latency --> stage_6_release
     stage_6_release --> stage_7_approve_ai_feature
     stage_7_approve_ai_feature -->|Accepted| output
-    stage_7_approve_ai_feature -.->|Rejected or pending| hold
+    stage_7_approve_ai_feature -.->|Rejected or not signed off| hold
 ```
 
 1. `feasibility`: select deterministic workflow, rules, LLM assistance, or agents with justification.
@@ -60,15 +60,15 @@ Approval requires named reviewer, timestamp, retrieval/citation evidence, and co
 - Existing artifacts: refuse overwrite and preserve content.
 - Provider unavailability: use declared fallback or report unavailable without provider success claims.
 - Evaluation failure: publish failures and stop release.
-- Missing approval: leave the feature pending.
+- Missing approval: keep the feature open.
 
 ## Recovery
 
-The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing approval remains pending.
+The deterministic example runner refuses existing artifacts; automatic resume is not implemented. Review durable outputs and perform manual recovery from the first missing or stale stage in a new approved output directory. Never overwrite existing artifacts; missing sign-off is left to the reviewer.
 
 ## Outputs
 
-Return feasibility, architecture, API/data design, implementation, evaluation, cost/latency, release plan, validation metadata, and approval decision or pending status.
+Return feasibility, architecture, API/data design, implementation, evaluation, cost/latency, release plan, validation metadata, and approval decision, if one was recorded.
 
 ## Dependencies
 

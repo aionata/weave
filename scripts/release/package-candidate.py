@@ -71,7 +71,7 @@ def main():
     metadata = {
         "schemaVersion": "weave.internal-candidate/v1",
         "version": version,
-        "status": "INTERNAL_CANDIDATE_NOT_APPROVED",
+        "status": "UNSIGNED_PACKAGE",
         "capabilities": len(registry["capabilities"]),
         "toolchain": {"node": ">=20.19.0", "python": "3 required for workflow runners"},
         "files": [{"path": path.relative_to(root).as_posix(), "sha256": digest(path)} for path in files],

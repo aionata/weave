@@ -19,7 +19,7 @@ test("executes the QueueLess demo with implementation, security, deployment, and
     assert.equal(execution.implementationExecuted, true);
     assert.equal(execution.deploymentExecuted, false);
     assert.equal(execution.externalWrites, false);
-    assert.equal(execution.approval.status, "pending");
+    assert.equal(execution.approval.status, "not-recorded");
     assert.ok(execution.checks.every(item => item.result === "passed"));
     const invoked = execution.invokedCapabilities.map(item => item.id);
     for (const id of ["weave.discovery.client-brief-analysis", "weave.requirements.product-requirements", "weave.fullstack.application-architecture", "weave.fullstack.backend-reliability", "weave.testing.tdd-failing-test", "weave.testing.tdd-make-it-pass", "weave.testing.tdd-refactor", "weave.review.review-for-regressions", "weave.quality.qa-plan", "weave.platform.dockerfile-guidelines", "weave.delivery.client-handover"]) {

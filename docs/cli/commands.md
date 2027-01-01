@@ -1,23 +1,38 @@
-# WEAVE CLI commands
+# CLI commands
 
-Run from this repository after `npm --prefix packages/validator ci`:
+Run from the WEAVE folder after [installation](../getting-started/installation.md):
 
 ```sh
-npm --prefix packages/validator run build
-node packages/validator/dist/packages/cli/src/cli.js list --edition CORE
+node packages/validator/dist/packages/cli/src/cli.js <command> [options]
 ```
 
-- `list [--edition CORE|FORGE|ENTERPRISE] [--tag TAG]`: list registry entries.
-- `search QUERY [--tag TAG]`: search IDs, descriptions, and tags.
-- `info ID`: show version, dependencies, license review status, and compatibility.
-- `install --host HOST --target PROJECT [--id ID ...] [--version X.Y.Z] [--yes]`: dry-run by default; `--yes` writes the displayed files.
-- `update --host HOST --target PROJECT [--id ID ...] [--yes]`: update only unchanged WEAVE-owned files. Omitting `--id` preserves the exact installed capability selection; explicit IDs replace that selection with the requested capabilities and their required dependencies.
-- `uninstall --host HOST --target PROJECT [--yes]`: remove only unchanged WEAVE-owned files from the whole host installation; individual `--id` removal is explicitly rejected as unsupported.
-- `validate`: validate all canonical manifests and dependencies.
-- `doctor --host HOST --target PROJECT`: detect local tools, report Untested compatibility, and inspect active and protected transaction state without modifying files. `recoveryStatus` is `none`, `recovery-required`, or `manual-review-required`; `manualReviewRequired` distinguishes unverifiable exact-layout protected artifacts from automatically recoverable transactions, and `recoveryDiagnostic` includes the relevant artifact path and guidance. A validated active journal is associated with its exact protected main record, so its legitimate `applying` status requires recovery rather than manual review; unrelated main-less orphans are still discovered and take precedence. Malformed JSON diagnostics retain parser type/location metadata without echoing untrusted content.
-- `recover --host HOST --target PROJECT [--yes]`: validate an interrupted transaction and preview every restore/deletion; only `--yes` performs recovery.
-- `compatibility [--host HOST]`: show per-capability compatibility evidence states.
+| Command | What it does |
+|---|---|
+| `list [--edition CORE\|FORGE\|ENTERPRISE] [--tag TAG]` | List capabilities |
+| `search QUERY [--edition EDITION] [--tag TAG]` | Search IDs, names, descriptions and tags |
+| `info ID` | Show one capability |
+| `install --host HOST --target PROJECT [--id ID ...] [--version X.Y.Z] [--yes]` | Install. Without `--id`, installs Core skills and their dependencies |
+| `update --host HOST --target PROJECT [--id ID ...] [--yes]` | Update. Without `--id`, keeps the selection; with `--id`, replaces it |
+| `uninstall --host HOST --target PROJECT [--yes]` | Remove the whole installation for a host |
+| `recover --host HOST --target PROJECT [--yes]` | Undo an interrupted install, update or uninstall |
+| `validate` | Check all capability manifests and dependencies |
+| `doctor --host HOST --target PROJECT` | Report host and installation state. Changes nothing |
+| `compatibility [--host HOST]` | Show recorded compatibility per capability |
+| `help` | Show usage |
 
-Hosts are `claude-code`, `codex`, and `kimi-code`. Installation defaults to Core skills; repeat `--id` to select workflows or other capabilities. Dependencies are resolved from the registry. No network download, provider call, global settings change, or credential setup is performed.
+`HOST` is `claude-code`, `codex` or `kimi-code`.
 
-The CLI refuses unowned collisions, unsafe lock/journal paths, symlinked path components, and user-modified installed files. Updates reconcile the selected capability set and remove only unchanged WEAVE-owned files. Transactions keep recovery data under `.weave/recovery` and an authoritative original transaction record in the current user's state directory outside the project; `WEAVE_STATE_HOME` overrides that root for isolated testing. `doctor` and all dry runs are read-only. An interrupted install, update, or uninstall stops with instructions to run `recover`: first preview the validated restoration/deletion plan, then repeat with `--yes`. The complete journal must match the protected transaction; managed paths, current content, backups, and exact temporary paths must validate before any mutation. Invalid journals remain preserved for manual review. Approved install, update, uninstall, and recovery operations use a per-installation protected-state lock. A competing live process fails the operation; after both concurrent processes exit, run one reviewed recovery retry if an active journal remains. A dead-process lock can be recovered after validation, while unknown, changed, or legacy lexical locks are preserved. Lock identity uses the canonical real path, including canonicalized missing-target parents. See `docs/security/recovery-threat-model.md` for trust boundaries, concurrency, permissions, and limitations.
+## Safety
+
+- `install`, `update`, `uninstall` and `recover` only preview unless you pass `--yes`.
+- `--version` does not fetch an old release. It fails if the selected capability is not at that version.
+- WEAVE does not overwrite files it does not own, or files you have changed.
+- The CLI makes no provider calls and changes no global settings or credentials.
+
+## Recovery
+
+If an operation is interrupted, run `recover`, check the plan, then run it again with `--yes`. Recovery data is kept in `.weave/recovery` in the project and in your user state folder. Set `WEAVE_STATE_HOME` to move the latter.
+
+## Notes on `doctor`
+
+`doctor` and the install preview always print `Untested`: they do not test your host. See the [compatibility matrix](../compatibility/matrix.md). For Claude Code, `doctor` looks for a `claude-code` executable, so it can report the host as not installed even when `claude` is.

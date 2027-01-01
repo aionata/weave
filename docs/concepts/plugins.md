@@ -1,11 +1,13 @@
-# Plugins and composition
+# Plugins
 
-WEAVE capabilities are the canonical source. A plugin is a generated host-distribution bundle containing selected skills and their required dependencies, not an independent copy of skill content. This avoids maintaining one implementation per coding assistant.
+A plugin is a generated bundle of the skills you select, plus their dependencies, in the layout your host expects. You maintain one copy of each capability, not one per assistant.
 
-Claude Code generation includes `.claude-plugin/plugin.json` and `skills/`. Codex generation includes `.agents/skills/` and `.codex-plugin/plugin.json` with `skills: "./.agents/skills"`, discovered as namespaced project skills by Codex 0.177.3. Kimi Code generation uses documented project discovery under `.kimi-code/skills/` and `.kimi-code/agents/` rather than inventing a plugin manifest.
+| Host | Generated files |
+|---|---|
+| Claude Code | `skills/` and `.claude-plugin/plugin.json` |
+| Codex | `.agents/skills/` and `.codex-plugin/plugin.json` |
+| Kimi Code | `.kimi-code/skills/` and `.kimi-code/agents/` |
 
-Select individual capabilities or edition defaults through the CLI. The generator resolves required capabilities, includes workflow stage dependencies, emits integration contracts without credentials, and reports unsupported features and sequential fallbacks.
+Do not edit generated files. Change the capability and generate again.
 
-A plugin manifest describes distribution metadata; it does not replace each capability manifest or prove host compatibility. Generated plugin files must not be edited manually. Change canonical content or adapter generation and rebuild.
-
-See [plugin development](../plugin-development/README.md), [adapter architecture](../architecture/adapter-contract.md), and [CLI commands](../cli/commands.md).
+See [plugin development](../plugin-development/README.md), the [adapter contract](../architecture/adapter-contract.md) and [CLI commands](../cli/commands.md).

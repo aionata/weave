@@ -24,24 +24,24 @@ Agent and native orchestration are optional. Execute the same stages sequentiall
 
 ## Approval gates
 
-Approval requires the named reviewer, timestamp, validation log/status, and review findings or explicit no-findings result. Silence and missing artifacts leave the decision pending.
+Approval requires the named reviewer, timestamp, validation log/status, and review findings or explicit no-findings result. Silence and missing artifacts keep the decision open.
 
 ## Failure handling
 
 - Validation failure: stop before review or approval and report the actual status.
 - Review failure: report incomplete review without treating validation or review as complete.
 - Missing agent/orchestration: use sequential execution and disclose loss of independent review context.
-- Pending decision: stop without inferring approval.
+- No decision: stop without inferring approval.
 
 ## Recovery
 
 Persist `validation-log`, `validation-status`, `review-findings`, `review-coverage`, and `approval-decision`.
 
-Resume at the first stage whose required artifact is absent or stale. Do not rerun validation unless inputs changed or fresh approval exists. Missing approval evidence always means pending.
+Resume at the first stage whose required artifact is absent or stale. Do not rerun validation unless inputs changed or fresh approval exists. Without approval evidence, nothing is approved.
 
 ## Outputs
 
-Return the validation log, actual exit status, findings/coverage, and recorded approval decision or pending state. Include any unassessed behavior and unavailable dependencies.
+Return the validation log, actual exit status, findings/coverage, and recorded approval decision, if one was recorded. Include any unassessed behavior and unavailable dependencies.
 
 ## Dependencies
 

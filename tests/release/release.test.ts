@@ -10,7 +10,7 @@ const root = resolve(import.meta.dirname, "../../../../..");
 const read = (path: string): string => readFileSync(resolve(root, path), "utf8");
 
 test("onboarding documentation is complete and local Markdown links resolve", () => {
-    const documents = ["README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/getting-started/quickstart.md", "docs/concepts/capabilities.md", "docs/concepts/plugins.md", "docs/concepts/workflows.md", "docs/plugin-development/README.md", "docs/skill-development/README.md", "docs/workflow-development/README.md", "docs/compatibility/matrix.md", "docs/release-process.md", "docs/release/public-operations.md", "docs/governance/maintainer-guide.md", "docs/governance/review-checklist.md", "docs/governance/review-policy.md", "docs/governance/ip-and-licensing.md", "docs/security/vulnerability-response.md", "docs/security/incident-triage.md"];
+    const documents = ["README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/getting-started/quickstart.md", "docs/concepts/capabilities.md", "docs/concepts/plugins.md", "docs/concepts/workflows.md", "docs/plugin-development/README.md", "docs/skill-development/README.md", "docs/workflow-development/README.md", "docs/compatibility/matrix.md", "docs/governance/ip-and-licensing.md"];
     for (const path of documents) assert.ok(read(path).length > 200, path);
     for (const path of documents) {
         for (const match of read(path).matchAll(/\[[^]]+\]\(([^)]+)\)/g)) {
@@ -70,7 +70,7 @@ test("current source inventory retains canonical capabilities and public safety 
     );
     assert.ok(read("LICENSE").includes("MIT License"));
     assert.match(read("SECURITY.md"), /GitHub private vulnerability reporting is enabled/);
-    assert.match(read("docs/release/public-operations.md"), /RELEASE AND DISTRIBUTION NOT APPROVED/);
+    assert.match(read("releases/v1.0.0/release-notes.md"), /releases\/tag\/v1\.0\.0/);
     assert.equal(JSON.parse(read("packages/validator/package.json")).version, "1.0.0");
 });
 

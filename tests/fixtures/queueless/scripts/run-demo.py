@@ -94,7 +94,7 @@ def main():
         "externalWrites": False,
         "syntheticData": True,
         "compatibility": [{"host": host, "status": "Untested"} for host in ["claude-code", "codex", "kimi-code"]],
-        "approval": {"status": "pending", "inferred": False},
+        "approval": {"status": "not-recorded", "inferred": False},
     }
     target.write_text(json.dumps(execution, indent=2) + "\n")
     print(json.dumps({"status": execution["status"], "checks": len(checks), "capabilities": len(invoked), "output": str(output)}))
